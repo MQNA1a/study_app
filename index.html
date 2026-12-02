@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学習アプリ ポータル</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    color: #333;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 800px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.15s, box-shadow 0.15s;
+    border-left: 6px solid #4a90e2;
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  }
+  .card.eng { border-left-color: #e74c3c; }
+  .card.phy { border-left-color: #3498db; }
+  .card.kob { border-left-color: #9b59b6; }
+  .card.kan { border-left-color: #2ecc71; }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #666;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 0 0 8px 0;
+  }
+  .desc {
+    font-size: 0.85rem;
+    color: #555;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+  <h1>📚 学習アプリ ランチャー</h1>
+
+  <div class="grid">
+    <!-- 英語 -->
+    <a href="nextstage_complete_186.html" class="card eng">
+      <span class="tag">英語 / 全186問</span>
+      <p class="title">Next Stage 英文法・語法 演習</p>
+      <p class="desc">第11章 接続詞・第17章 動詞の語法</p>
+    </a>
+
+    <!-- 物理 -->
+    <a href="高校物理_公式例題クイズアプリ.html" class="card phy">
+      <span class="tag">理科 / 全28問</span>
+      <p class="title">高校物理 公式＆例題クイズ</p>
+      <p class="desc">電磁誘導・交流・電子と光・原子</p>
+    </a>
+
+    <!-- 古文 -->
+    <a href="kobun_8choice_quiz.html" class="card kob">
+      <span class="tag">国語 / 8択形式</span>
+      <p class="title">古文・枕詞＆掛詞マスター道場</p>
+      <p class="desc">枕詞12問・頻出掛詞21選</p>
+    </a>
+
+    <!-- 漢字 -->
+    <a href="kanji_double_clear_2kyu.html" class="card kan">
+      <span class="tag">漢字 / 全126問</span>
+      <p class="title">常用漢字ダブルクリア 2級</p>
+      <p class="desc">第57〜59回 フラッシュカード</p>
+    </a>
+  </div>
+
+</body>
+</html>

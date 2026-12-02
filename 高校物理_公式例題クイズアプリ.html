@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高校物理 公式＆例題クイズアプリ</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #15803d;
+    --wrong-bg: #fee2e2;
+    --wrong-border: #dc2626;
+    --wrong-text: #b91c1c;
+    --border: #cbd5e1;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .container {
+    width: 100%;
+    max-width: 720px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: 1.35rem;
+    color: #0f172a;
+  }
+  header p {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+  .filter-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: bold;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .progress-bar-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .topic-badge {
+    background: #e0e7ff;
+    color: #1e40af;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.8rem;
+  }
+  .question-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #0f172a;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option-btn {
+    text-align: left;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+    font-family: inherit;
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eff6ff;
+  }
+  .option-btn:disabled {
+    cursor: default;
+  }
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: var(--correct-text);
+    font-weight: bold;
+  }
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: var(--wrong-text);
+  }
+  .hint-area {
+    margin-top: 14px;
+  }
+  .hint-btn {
+    background: none;
+    border: 1px dashed var(--muted);
+    color: var(--muted);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .hint-text {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #fefce8;
+    border-left: 4px solid #eab308;
+    font-size: 0.9rem;
+    color: #713f12;
+    display: none;
+  }
+  .feedback {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    display: none;
+    font-size: 0.95rem;
+  }
+  .feedback.correct {
+    background: var(--correct-bg);
+    border-left: 4px solid var(--correct-border);
+    color: #14532d;
+  }
+  .feedback.wrong {
+    background: var(--wrong-bg);
+    border-left: 4px solid var(--wrong-border);
+    color: #7f1d1d;
+  }
+  .feedback-title {
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-size: 1rem;
+  }
+  .nav-buttons {
+    margin-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--primary-hover);
+  }
+  .result-box {
+    text-align: center;
+    padding: 20px 10px;
+  }
+  .score-big {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 10px 0;
+  }
+  .review-list {
+    text-align: left;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .review-item {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+  }
+  .review-item .badge-ng {
+    color: var(--wrong-text);
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>高校物理 公式＆例題クイズアプリ</h1>
+    <p>電磁誘導・交流と電気振動・電子と光・原子と原子核（全28問）</p>
+  </header>
+
+  <div class="controls" id="filter-controls">
+    <button class="filter-btn active" onclick="setFilter('ALL', this)">全単元 (28問)</button>
+    <button class="filter-btn" onclick="setFilter('電磁誘導', this)">電磁誘導</button>
+    <button class="filter-btn" onclick="setFilter('交流', this)">交流・電気振動</button>
+    <button class="filter-btn" onclick="setFilter('光', this)">電子と光</button>
+    <button class="filter-btn" onclick="setFilter('原子', this)">原子と原子核</button>
+    <button class="filter-btn" onclick="setFilter('例題', this)">例題のみ</button>
+  </div>
+
+  <div class="card" id="quiz-card">
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="meta">
+      <span class="topic-badge" id="topic-badge">単元</span>
+      <span id="counter">1 / 28</span>
+    </div>
+    <div class="question-text" id="question-text">問題文</div>
+    <div class="options" id="options-container"></div>
+
+    <div class="hint-area">
+      <button class="hint-btn" id="hint-btn" onclick="toggleHint()">💡 ヒントを見る</button>
+      <div class="hint-text" id="hint-text"></div>
+    </div>
+
+    <div class="feedback" id="feedback">
+      <div class="feedback-title" id="feedback-title"></div>
+      <div id="feedback-exp"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">次の問題へ →</button>
+    </div>
+  </div>
+
+  <div class="card result-box" id="result-card" style="display:none;">
+    <h2>演習終了！</h2>
+    <div class="score-big" id="score-text">0 / 0</div>
+    <p id="score-comment"></p>
+    <div style="margin-top: 18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-primary" onclick="restartQuiz(false)">最初からもう一度</button>
+      <button class="btn-primary" id="retry-wrong-btn" style="background:#dc2626; display:none;" onclick="restartQuiz(true)">間違えた問題だけ復習</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </div>
+</div>
+
+<script>
+const allQuestions = [{"topic": "電磁誘導（ファラデーの法則）", "q": "巻数 N のコイルを貫く磁束が Δt の間に ΔΦ だけ変化したとき、生じる誘導起電力 V の式はどれか。", "options": ["V = -N (ΔΦ / Δt)", "V = -ΔΦ / (N Δt)", "V = -N (Δt / ΔΦ)", "V = -(N Δt) / ΔΦ"], "answer": 0, "hint": "コイルの巻数が多く、磁束が短時間で大きく変化するほど大きな起電力が発生します。", "explanation": "ファラデーの電磁誘導の法則により、誘導起電力は巻数 N と磁束の時間変化率 ΔΦ/Δt に比例します（負号はレンツの法則）。"}, {"topic": "電磁誘導（動く導体棒）", "q": "磁束密度 B の一様な磁場に垂直に置かれた長さ l の導体棒を、磁場にも棒にも垂直な向きに速さ v で動かしたときに生じる誘導起電力 V の大きさはどれか。", "options": ["V = vB / l", "V = vBl", "V = Bl / v", "V = (1/2) vBl²"], "answer": 1, "hint": "導体棒内の自由電子が受けるローレンツ力 f = evB と静電気力 eE = e(V/l) のつり合いからも導けます。", "explanation": "導体棒が単位時間に掃く面積は vl なので、磁束の変化率から V = vBl が導かれます。"}, {"topic": "電磁誘導（例題）", "q": "【例題】磁束密度 0.50 T の一様な磁場に垂直に置かれた長さ 0.40 m の導体棒を、磁場にも棒にも垂直に速さ 3.0 m/s で動かした。導体棒に生じる誘導起電力の大きさは何 V か。", "options": ["0.20 V", "0.60 V", "1.5 V", "6.0 V"], "answer": 1, "hint": "公式 V = vBl に v = 3.0、B = 0.50、l = 0.40 をそのまま代入して計算します。", "explanation": "V = vBl = 3.0 × 0.50 × 0.40 = 0.60 V です。"}, {"topic": "自己誘導・ソレノイド", "q": "透磁率 μ、単位長さあたりの巻数 n、断面積 S、長さ l の長いソレノイドの自己インダクタンス L を表す式はどれか。", "options": ["L = μ n S l", "L = μ n² S l", "L = μ n² S / l", "L = μ n S / l²"], "answer": 1, "hint": "ソレノイド内部の磁束密度 B = μnI と、全巻数 nl から磁束鎖交数 NΦ = LI を計算します。", "explanation": "全巻数 nl、1巻きあたりの磁束 Φ = BS = μnIS より、nlΦ = μn²SlI = LI となるため L = μn²Sl です。"}, {"topic": "自己誘導と磁気エネルギー", "q": "自己インダクタンス L のコイルに電流 I が流れているとき、コイルに蓄えられる磁気エネルギー U を表す式はどれか。", "options": ["U = L I²", "U = (1/2) L² I", "U = (1/2) L I²", "U = I² / (2L)"], "answer": 2, "hint": "コンデンサに蓄えられる静電エネルギー U = (1/2)CV² と対比して覚えましょう。", "explanation": "コイルに蓄えられる磁気エネルギーは U = (1/2)LI² で表されます。"}, {"topic": "自己誘導・相互誘導（例題）", "q": "【例題】相互インダクタンス 0.20 H の2つのコイルがある。1次コイルの電流を 0.050 s の間に 4.0 A だけ一定の割合で減少させたとき、2次コイルに生じる誘導起電力の大きさは何 V か。", "options": ["4.0 V", "0.040 V", "16 V", "80 V"], "answer": 2, "hint": "相互誘導の公式 V₂ = -M (ΔI₁ / Δt) を使い、大きさ（絶対値）を求めます。", "explanation": "|V₂| = M |ΔI₁ / Δt| = 0.20 × (4.0 / 0.050) = 0.20 × 80 = 16 V となります。"}, {"topic": "交流（実効値と最大値）", "q": "正弦波交流の電圧の最大値を V₀、電流の最大値を I₀ とするとき、それぞれの実効値 Ve, Ie を表す式はどれか。", "options": ["Ve = V₀ / √2,  Ie = I₀ / √2", "Ve = V₀ / 2,  Ie = I₀ / 2", "Ve = √2 V₀,  Ie = √2 I₀", "Ve = 2 V₀,  Ie = 2 I₀"], "answer": 0, "hint": "実効値は最大値より小さくなり、約0.707倍（1/√2倍）です。", "explanation": "正弦波交流の二乗平均平方根をとることで、Ve = V₀ / √2、Ie = I₀ / √2 が導かれます。"}, {"topic": "交流（リアクタンス）", "q": "角周波数 ω の交流電源に、自己インダクタンス L のコイルと電気容量 C のコンデンサを接続した。誘導リアクタンス XL と容量リアクタンス XC の正しい組み合わせはどれか。", "options": ["XL = ωL,  XC = 1 / (ωC)", "XL = 1 / (ωL),  XC = ωC", "XL = ωL,  XC = ωC", "XL = L / ω,  XC = C / ω"], "answer": 0, "hint": "直流（ω = 0）のとき、コイルは抵抗 0、コンデンサは抵抗 ∞ になることを考えると区別できます。", "explanation": "コイルは周波数が高いほど電流を通しにくく（XL = ωL）、コンデンサは周波数が高いほど電流を通しやすくなります（XC = 1/ωC）。"}, {"topic": "交流（RLC直列回路のインピーダンス）", "q": "抵抗値 R の抵抗、誘導リアクタンス XL のコイル、容量リアクタンス XC のコンデンサを直列に接続した回路全体のインピーダンス Z を表す式はどれか。", "options": ["Z = R + XL + XC", "Z = √(R² + XL² + XC²)", "Z = √(R² + (XL - XC)²)", "Z = 1 / √(R² + (XL - XC)²)"], "answer": 2, "hint": "コイルの電圧とコンデンサの電圧は位相が逆向き（π ずれ）のため、互いに打ち消し合います。", "explanation": "ベクトル図で横軸に R、縦軸に XL - XC をとったときの斜辺の長さがインピーダンス Z = √(R² + (XL - XC)²) になります。"}, {"topic": "交流（位相差と消費電力）", "q": "実効電圧 Ve、実効電流 Ie の交流回路において、電圧に対する電流の位相差が φ であるとき、回路で消費される平均電力 P を表す式はどれか。", "options": ["P = Ve Ie", "P = Ve Ie cosφ", "P = Ve Ie sinφ", "P = (1/2) Ve Ie cosφ"], "answer": 1, "hint": "力率と呼ばれる cosφ を実効電圧と実効電流の積に掛け合わせます。", "explanation": "コイルやコンデンサは電力を消費せず、抵抗成分に相当する力率 cosφ = R/Z を掛けた P = Ve Ie cosφ だけ電力が消費されます。"}, {"topic": "交流（例題）", "q": "【例題】抵抗値 30 Ω の抵抗、誘導リアクタンス 60 Ω のコイル、容量リアクタンス 20 Ω のコンデンサを直列に接続し、実効値 100 V の交流電源につないだ。回路に流れる電流の実効値は何 A か。", "options": ["1.0 A", "2.0 A", "2.5 A", "5.0 A"], "answer": 1, "hint": "まず Z = √(R² + (XL - XC)²) でインピーダンスを求め、次にオームの法則 Ie = Ve / Z を使います。", "explanation": "Z = √(30² + (60 - 20)²) = √(30² + 40²) = 50 Ω となるため、実効電流は Ie = 100 / 50 = 2.0 A です。"}, {"topic": "変圧器（トランス）", "q": "1次コイルの巻数が N₁、2次コイルの巻数が N₂ の理想変圧器において、1次側の電圧・電流を V₁, I₁、2次側の電圧・電流を V₂, I₂ とするとき、成り立つ関係式はどれか。", "options": ["V₁ / V₂ = N₁ / N₂ = I₁ / I₂", "V₁ / V₂ = N₁ / N₂ = I₂ / I₁", "V₁ / V₂ = N₂ / N₁ = I₁ / I₂", "V₁ N₁ = V₂ N₂"], "answer": 1, "hint": "エネルギー損失がないとき、1次側の電力 V₁I₁ と2次側の電力 V₂I₂ が等しくなります。", "explanation": "電圧は巻数に比例し（V₁/V₂ = N₁/N₂）、電力保存 V₁I₁ = V₂I₂ より電流は巻数に反比例（I₂/I₁）します。"}, {"topic": "電気振動と共振", "q": "自己インダクタンス L のコイルと電気容量 C のコンデンサからなる LC 振動回路の固有周期 T と共振周波数 f₀ の正しい組み合わせはどれか。", "options": ["T = 1 / (2π√(LC)),  f₀ = 2π√(LC)", "T = 2π√(LC),  f₀ = 1 / (2π√(LC))", "T = 2π√(L/C),  f₀ = (1/2π)√(C/L)", "T = 2πLC,  f₀ = 1 / (2πLC)"], "answer": 1, "hint": "共振条件 XL = XC（2πf₀L = 1/(2πf₀C)）を f₀ について解くと導けます。", "explanation": "固有周期は T = 2π√(LC) であり、共振周波数 f₀ はその逆数 f₀ = 1 / (2π√(LC)) になります。"}, {"topic": "電気振動（例題）", "q": "【例題】自己インダクタンス L のコイルと電気容量 C のコンデンサからなる振動回路の共振周波数が f₀ である。コイルを 4L に、コンデンサを 9C に変えると、共振周波数は元の何倍になるか。", "options": ["1/6 倍", "6 倍", "1/36 倍", "1/13 倍"], "answer": 0, "hint": "共振周波数 f₀ は √(LC) に反比例します。", "explanation": "LC が 4 × 9 = 36 倍になると、分母の √(LC) は √36 = 6 倍になるため、共振周波数は 1/6 倍になります。"}, {"topic": "電磁波の速さ", "q": "真空中の誘電率を ε₀、透磁率を μ₀ とするとき、真空中を伝わる電磁波の速さ c を表す式はどれか。", "options": ["c = √(ε₀μ₀)", "c = 1 / √(ε₀μ₀)", "c = 1 / (ε₀μ₀)", "c = √(ε₀ / μ₀)"], "answer": 1, "hint": "マクスウェルが導いた公式で、c ≒ 3.0 × 10⁸ m/s に一致します。", "explanation": "真空中の電磁波（光）の速さは c = 1 / √(ε₀μ₀) で与えられます。"}, {"topic": "電子と光（光子のエネルギーと運動量）", "q": "プランク定数を h、真空中の光速を c とするとき、波長 λ の光子1個がもつエネルギー E と運動量 p の正しい組み合わせはどれか。", "options": ["E = hλ,  p = h / λ", "E = hc / λ,  p = hλ", "E = hc / λ,  p = h / λ", "E = h / λ,  p = hc / λ"], "answer": 2, "hint": "振動数 ν と波長 λ の関係 c = νλ を使って E = hν を書き換え、p = E/c に代入します。", "explanation": "光子のエネルギーは E = hν = hc/λ、運動量は p = E/c = h/λ です。"}, {"topic": "光電効果と阻止電圧", "q": "仕事関数 W の金属に振動数 ν の光を当てたところ、光電子が飛び出した。阻止電圧を V₀、電気素量を e、プランク定数を h とするとき、成り立つ関係式はどれか。", "options": ["eV₀ = hν - W", "eV₀ = hν + W", "V₀ = hν - W", "eV₀ = W - hν"], "answer": 0, "hint": "光電効果の式 hν = W + Kmax と、最大運動エネルギーを阻止電圧で止める条件 Kmax = eV₀ を組み合わせます。", "explanation": "光電子の最大運動エネルギー Kmax = hν - W が、阻止電圧による仕事 eV₀ と等しくなります（eV₀ = hν - W）。"}, {"topic": "光電効果（例題）", "q": "【例題】仕事関数が 2.2 eV の金属に、光子1個のエネルギーが 3.8 eV の光を照射した。飛び出す光電子を完全に止めるのに必要な阻止電圧は何 V か。", "options": ["6.0 V", "1.6 V", "2.56 × 10⁻¹⁹ V", "3.8 V"], "answer": 1, "hint": "単位「eV（電子ボルト）」は、電気素量 e を持つ電子が 1 V の電位差で加速されるときのエネルギーです。", "explanation": "最大運動エネルギーは Kmax = 3.8 - 2.2 = 1.6 eV です。1.6 eV の電子を止める電圧は 1.6 V となります。"}, {"topic": "連続X線の最短波長", "q": "X線管において、電圧 V で加速された電子が陽極に衝突して発生する連続X線の最短波長 λmin を表す式はどれか（電気素量 e、プランク定数 h、光速 c）。", "options": ["λmin = eV / (hc)", "λmin = hc / (eV)", "λmin = h / (eV)", "λmin = hcV / e"], "answer": 1, "hint": "電子がもつ運動エネルギー eV と、光子のエネルギー E = hc/λ が等しくなる条件を立てます。", "explanation": "電子の運動エネルギー eV がすべて1個のX線光子のエネルギー hc/λmin に変わるとき、最短波長 λmin = hc / (eV) になります。"}, {"topic": "ブラッグの反射条件", "q": "格子面間隔 d の結晶に波長 λ のX線を格子面と角 θ で入射させたとき、強い反射X線が観測される条件（ブラッグの反射条件）はどれか（n = 1, 2, 3...）。", "options": ["d sinθ = nλ", "2d cosθ = nλ", "2d sinθ = nλ", "d tanθ = nλ"], "answer": 2, "hint": "上の面で反射するX線と、下の面で反射するX線の光路差が作図で 2d sinθ になることを思い出しましょう。", "explanation": "隣り合う格子面で反射するX線の光路差 2d sinθ が波長 λ の整数倍 nλ のときに強め合います。"}, {"topic": "コンプトン効果", "q": "波長 λ のX線を電子に衝突させて散乱角 θ の方向に散乱されたX線の波長が λ' になった。コンプトン効果による波長の伸び λ' - λ を表す式はどれか。", "options": ["λ' - λ = (h / mc)(1 - cosθ)", "λ' - λ = (h / mc)(1 + cosθ)", "λ' - λ = (h / mc) sinθ", "λ' - λ = (mc / h)(1 - cosθ)"], "answer": 0, "hint": "散乱角 θ = 0 のときはX線が電子と衝突せずそのまま進むので、λ' - λ = 0 になる式を選びます。", "explanation": "電子にエネルギーの一部を与えるため、散乱後のX線は波長が λ' - λ = (h/mc)(1 - cosθ) だけ長くなります。"}, {"topic": "ド・ブロイ波長（例題）", "q": "【例題】質量 m の電子を電圧 V で加速したとき、この電子に伴うド・ブロイ波長 λ を表す式はどれか（電気素量 e、プランク定数 h）。", "options": ["λ = h / (2meV)", "λ = h / √(2meV)", "λ = h / √(meV)", "λ = h√(2meV)"], "answer": 1, "hint": "まず (1/2)mv² = eV から運動量 p = mv を求め、λ = h/p に代入します。", "explanation": "p²/(2m) = eV より運動量は p = √(2meV) となるため、ド・ブロイ波長は λ = h / √(2meV) です。"}, {"topic": "原子（ボーアの量子条件と振動数条件）", "q": "ボーアの水素原子モデルにおいて、量子数 n（n=1, 2, 3...）の定常状態にある電子の角運動量 mvr が満たす「量子条件」はどれか。", "options": ["mvr = n (h / 2π)", "mvr = n h", "mv²r = n (h / 2π)", "mvr = h / (2πn)"], "answer": 0, "hint": "円軌道1周の長さ 2πr の中に、電子の物質波の波長 λ = h/(mv) がちょうど n 個入る式から変形します。", "explanation": "2πr = n(h/mv) を変形すると、角運動量の量子条件 mvr = n(h/2π) が得られます。"}, {"topic": "水素原子のエネルギー準位とスペクトル", "q": "リュードベリ定数 R を用いて、水素原子の電子が n 番目の準位から n' 番目の準位（n > n'）へ遷移する際に放出される光の波長 λ を表す式（リュードベリの式）はどれか。", "options": ["λ = R (1/n'² - 1/n²)", "1/λ = R (1/n'² - 1/n²)", "1/λ = R (1/n² - 1/n'²)", "1/λ = R (1/n' - 1/n)"], "answer": 1, "hint": "ボーアの振動数条件 hc/λ = En - En' と、エネルギー準位が n² に反比例することから導かれます。", "explanation": "光の波数 1/λ は 1/λ = R (1/n'² - 1/n²) で与えられます（n > n' なので 1/n'² > 1/n²）。"}, {"topic": "原子（エネルギー準位の例題）", "q": "【例題】水素原子のエネルギー準位が En = -13.6 / n² [eV] で与えられるとき、電子が n = 2 の状態から n = 1 の基底状態へ遷移するときに放出される光子のエネルギーは何 eV か。", "options": ["3.4 eV", "10.2 eV", "13.6 eV", "17.0 eV"], "answer": 1, "hint": "ボーアの振動数条件 hν = E₂ - E₁ に n=2 と n=1 のエネルギー準位を代入します。", "explanation": "E₂ - E₁ = (-13.6 / 2²) - (-13.6 / 1²) = -3.4 - (-13.6) = 10.2 eV です。"}, {"topic": "原子核（放射性崩壊と半減期）", "q": "最初の原子核の数が N₀、半減期が T の放射性同位体について、時間 t が経過したときに崩壊せずに残っている原子核の数 N を表す式はどれか。", "options": ["N = N₀ (1/2)^(T/t)", "N = N₀ (1/2)^(t/T)", "N = N₀ (1 - t/(2T))", "N = (N₀/2) × (t/T)"], "answer": 1, "hint": "t = T のとき N = (1/2)N₀、t = 2T のとき N = (1/4)N₀ となる式を選びましょう。", "explanation": "時間 t の間に半減期 T を t/T 回迎えるため、残る原子核数は N = N₀ (1/2)^(t/T) になります。"}, {"topic": "原子核（半減期の例題）", "q": "【例題】半減期が 8.0 日の放射性同位体がある。24 日後に崩壊せずに残っている原子核の数は、最初の数の何倍になるか。", "options": ["1/3 倍", "1/6 倍", "1/8 倍", "1/16 倍"], "answer": 2, "hint": "経過時間 24 日の中に、半減期 8.0 日が何回含まれているかをまず計算します。", "explanation": "N = N₀ (1/2)^(24 / 8.0) = N₀ (1/2)³ = (1/8) N₀ となります。"}, {"topic": "原子核（質量欠損とエネルギーの例題）", "q": "【例題】ある核反応において、反応前の総質量が反応後の総質量より Δm = 2.0 × 10⁻³⁰ kg だけ減少した。この反応で放出されるエネルギーは何 J か（光速 c = 3.0 × 10⁸ m/s）。", "options": ["6.0 × 10⁻²² J", "1.8 × 10⁻¹³ J", "1.8 × 10⁻¹⁴ J", "6.0 × 10⁻¹⁴ J"], "answer": 1, "hint": "質量とエネルギーの等価性の公式 ΔE = Δm c² に数値を代入して計算します。", "explanation": "ΔE = Δm c² = (2.0 × 10⁻³⁰) × (3.0 × 10⁸)² = 2.0 × 10⁻³⁰ × 9.0 × 10¹⁶ = 1.8 × 10⁻¹³ J です。"}];
+
+let currentList = [...allQuestions];
+let currentIndex = 0;
+let score = 0;
+let wrongQuestions = [];
+let answered = false;
+
+function setFilter(category, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (category === 'ALL') {
+    currentList = [...allQuestions];
+  } else if (category === '電磁誘導') {
+    currentList = allQuestions.filter(q => q.topic.includes('電磁誘導') || q.topic.includes('自己誘導'));
+  } else if (category === '交流') {
+    currentList = allQuestions.filter(q => q.topic.includes('交流') || q.topic.includes('変圧器') || q.topic.includes('電気振動') || q.topic.includes('電磁波'));
+  } else if (category === '光') {
+    currentList = allQuestions.filter(q => q.topic.includes('光') || q.topic.includes('X線') || q.topic.includes('ブラッグ') || q.topic.includes('コンプトン') || q.topic.includes('ド・ブロイ'));
+  } else if (category === '原子') {
+    currentList = allQuestions.filter(q => q.topic.includes('原子'));
+  } else if (category === '例題') {
+    currentList = allQuestions.filter(q => q.q.includes('【例題】'));
+  }
+
+  currentIndex = 0;
+  score = 0;
+  wrongQuestions = [];
+  document.getElementById('result-card').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = currentList[currentIndex];
+  document.getElementById('topic-badge').textContent = q.topic;
+  document.getElementById('counter').textContent = `${currentIndex + 1} / ${currentList.length}`;
+  document.getElementById('progress-bar').style.width = `${(currentIndex / currentList.length) * 100}%`;
+  document.getElementById('question-text').textContent = q.q;
+
+  const hintText = document.getElementById('hint-text');
+  hintText.textContent = q.hint;
+  hintText.style.display = 'none';
+  document.getElementById('hint-btn').style.display = 'inline-block';
+
+  const feedback = document.getElementById('feedback');
+  feedback.style.display = 'none';
+  feedback.className = 'feedback';
+
+  document.getElementById('next-btn').style.display = 'none';
+
+  const optionsContainer = document.getElementById('options-container');
+  optionsContainer.innerHTML = '';
+
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.textContent = opt;
+    btn.onclick = () => selectOption(idx, btn);
+    optionsContainer.appendChild(btn);
+  });
+}
+
+function toggleHint() {
+  const hintText = document.getElementById('hint-text');
+  hintText.style.display = hintText.style.display === 'none' ? 'block' : 'none';
+}
+
+function selectOption(selectedIdx, clickedBtn) {
+  if (answered) return;
+  answered = true;
+
+  const q = currentList[currentIndex];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const feedback = document.getElementById('feedback');
+  const feedbackTitle = document.getElementById('feedback-title');
+  const feedbackExp = document.getElementById('feedback-exp');
+
+  if (selectedIdx === q.answer) {
+    score++;
+    clickedBtn.classList.add('correct');
+    feedback.classList.add('correct');
+    feedbackTitle.textContent = '⭕ 正解！';
+  } else {
+    clickedBtn.classList.add('wrong');
+    buttons[q.answer].classList.add('correct');
+    feedback.classList.add('wrong');
+    feedbackTitle.textContent = '❌ 不正解...';
+    wrongQuestions.push(q);
+  }
+
+  feedbackExp.textContent = q.explanation;
+  feedback.style.display = 'block';
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.textContent = currentIndex === currentList.length - 1 ? '結果を見る' : '次の問題へ →';
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < currentList.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-card').style.display = 'none';
+  const resultCard = document.getElementById('result-card');
+  resultCard.style.display = 'block';
+
+  const total = currentList.length;
+  document.getElementById('score-text').textContent = `${score} / ${total}`;
+
+  const rate = Math.round((score / total) * 100);
+  let comment = '';
+  if (rate === 100) comment = 'パーフェクトです！すべての公式・例題を完全にマスターしています。';
+  else if (rate >= 80) comment = '素晴らしい成績です！間違えた問題を復習して完璧にしましょう。';
+  else if (rate >= 50) comment = '基本は身についています。間違えた公式を中心に再確認しましょう。';
+  else comment = 'まずはヒントを活用しながら、公式の形と意味をじっくり確認しましょう。';
+  document.getElementById('score-comment').textContent = comment;
+
+  const retryWrongBtn = document.getElementById('retry-wrong-btn');
+  const reviewList = document.getElementById('review-list');
+  reviewList.innerHTML = '';
+
+  if (wrongQuestions.length > 0) {
+    retryWrongBtn.style.display = 'inline-block';
+    const title = document.createElement('h3');
+    title.textContent = '復習リスト（間違えた問題）';
+    title.style.marginBottom = '10px';
+    title.style.fontSize = '1rem';
+    reviewList.appendChild(title);
+
+    wrongQuestions.forEach(wq => {
+      const item = document.createElement('div');
+      item.className = 'review-item';
+      item.innerHTML = `<div class="badge-ng">【${wq.topic}】</div>
+        <div style="font-weight:bold; margin:4px 0;">${wq.q}</div>
+        <div style="color:#15803d; font-weight:bold;">正解：${wq.options[wq.answer]}</div>
+        <div style="color:#475569; margin-top:4px;">${wq.explanation}</div>`;
+      reviewList.appendChild(item);
+    });
+  } else {
+    retryWrongBtn.style.display = 'none';
+  }
+}
+
+function restartQuiz(onlyWrong) {
+  if (onlyWrong && wrongQuestions.length > 0) {
+    currentList = [...wrongQuestions];
+  }
+  currentIndex = 0;
+  score = 0;
+  wrongQuestions = [];
+  document.getElementById('result-card').style.display = 'none';
+  document.getElementById('quiz-card').style.display = 'block';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>

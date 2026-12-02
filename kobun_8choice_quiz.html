@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>古文・枕詞＆掛詞 8択マスター道場</title>
+<style>
+  :root {
+    --primary: #2b5b84;
+    --primary-dark: #1d3f5e;
+    --accent: #d97706;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --border: #cbd5e1;
+    --correct: #16a34a;
+    --wrong: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 16px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  header {
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    padding: 20px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.5rem; }
+  header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 16px;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  .btn-outline:hover { background: #eff6ff; }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: #b45309; }
+  .btn-small { padding: 6px 12px; font-size: 0.85rem; }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .question-box {
+    text-align: center;
+    padding: 20px 12px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .question-label { font-size: 0.85rem; color: #64748b; margin-bottom: 6px; }
+  .question-word { font-size: 1.8rem; font-weight: bold; color: var(--primary-dark); }
+  .sub-instruction { font-size: 0.9rem; color: #334155; margin-top: 8px; }
+
+  .choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 500px) {
+    .choices-grid { grid-template-columns: 1fr; }
+  }
+  .choice-btn {
+    padding: 14px 12px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f0f9ff;
+  }
+  .choice-btn.selected {
+    border-color: var(--primary);
+    background: #dbeafe;
+  }
+  .choice-btn.correct {
+    border-color: var(--correct);
+    background: #dcfce7;
+    color: #14532d;
+  }
+  .choice-btn.wrong {
+    border-color: var(--wrong);
+    background: #fee2e2;
+    color: #7f1d1d;
+  }
+  .choice-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .selected .choice-num { background: var(--primary); color: white; }
+  .correct .choice-num { background: var(--correct); color: white; }
+  .wrong .choice-num { background: var(--wrong); color: white; }
+
+  .feedback-box {
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 16px;
+    display: none;
+  }
+  .feedback-box.ok { background: #f0fdf4; border: 1px solid #86efac; }
+  .feedback-box.ng { background: #fef2f2; border: 1px solid #fca5a5; }
+  .feedback-title { font-size: 1.15rem; font-weight: bold; margin-bottom: 8px; }
+  .feedback-box.ok .feedback-title { color: var(--correct); }
+  .feedback-box.ng .feedback-title { color: var(--wrong); }
+
+  .exp-section {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    border: 1px solid #e2e8f0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+  }
+  th { background: #f1f5f9; }
+  .hidden { display: none !important; }
+  .mask-text {
+    background: #cbd5e1;
+    color: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 6px;
+  }
+  .mask-text.revealed {
+    background: transparent;
+    color: inherit;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>古文・枕詞＆掛詞 8択マスター道場</h1>
+    <p>すべての問題を【8択形式】でスピード演習！</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-makura" onclick="switchCourse('makura')">枕詞マスター道場 (全12問)</button>
+    <button class="tab-btn" id="tab-kake" onclick="switchCourse('kake')">頻出掛詞 21選 (全21問)</button>
+  </div>
+
+  <div id="view-home" class="card">
+    <div id="home-makura">
+      <h2>枕詞 8択演習（全12問）</h2>
+      <p>提示される「導かれる語」に対応する<strong>枕詞（歴史的仮名遣い）</strong>を8つの選択肢から1つ選んでください。</p>
+      <div class="mode-grid">
+        <button class="btn" onclick="startQuiz('makura', 'order')">順番に出題 (①〜⑫)</button>
+        <button class="btn" onclick="startQuiz('makura', 'random')">ランダムに出題</button>
+        <button class="btn btn-accent" id="btn-retry-makura" onclick="startQuiz('makura', 'wrong')">間違えた問題だけ再挑戦</button>
+      </div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button class="btn btn-outline btn-small" onclick="toggleList('makura')">枕詞と導かれる語 一覧表を見る</button>
+      </div>
+    </div>
+
+    <div id="home-kake" class="hidden">
+      <h2>頻出掛詞 21選（8択トレーニング）</h2>
+      <p>提示されたひらがなの掛詞が持つ<strong>複数の意味すべて（2つまたは3つ）</strong>を、8つの選択肢の中から選び抜いてください。</p>
+      <div class="mode-grid">
+        <button class="btn" onclick="startQuiz('kake', 'random')">全21問ランダム</button>
+        <button class="btn" onclick="startQuiz('kake', 'test10')">10問テスト</button>
+        <button class="btn btn-accent" id="btn-retry-kake" onclick="startQuiz('kake', 'wrong')">間違えた問題だけ (<span id="kake-wrong-count">0</span>問)</button>
+      </div>
+      <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <button class="btn btn-outline btn-small" onclick="resetWrong('kake')">間違い履歴をリセット</button>
+        <button class="btn btn-outline btn-small" onclick="toggleList('kake')">全21語の暗記シートを見る</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-quiz" class="card hidden">
+    <div class="status-bar">
+      <button class="btn btn-outline btn-small" onclick="goHome()">← 中断して戻る</button>
+      <span id="quiz-progress">第 1 問 / 全 12 問</span>
+      <span id="quiz-score">現在の正解数: 0</span>
+    </div>
+
+    <div class="question-box">
+      <div class="question-label" id="q-label">導かれる語</div>
+      <div class="question-word" id="q-word">山・峰</div>
+      <div class="sub-instruction" id="q-sub">対応する枕詞を1つ選択してください</div>
+    </div>
+
+    <div class="choices-grid" id="choices-container"></div>
+
+    <div id="kake-submit-area" class="hidden" style="text-align: center; margin-bottom: 12px;">
+      <button class="btn" style="width: 100%; max-width: 300px;" onclick="judgeKake()">解答を判定する</button>
+    </div>
+
+    <div id="feedback-box" class="feedback-box">
+      <div class="feedback-title" id="fb-title">正解！</div>
+      <div id="fb-answer" style="font-weight: bold; margin-bottom: 6px;"></div>
+      <div class="exp-section" id="fb-exp1"></div>
+      <div class="exp-section" id="fb-exp2"></div>
+      <div style="margin-top: 16px; text-align: right;">
+        <button class="btn" onclick="nextQuestion()">次の問題へ →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-result" class="card hidden">
+    <h2 style="text-align: center;">演習完了！</h2>
+    <p style="text-align: center; font-size: 1.2rem;">最終スコア: <strong id="res-score" style="font-size: 1.6rem; color: var(--primary);">0 / 12 問</strong></p>
+
+    <div id="res-wrong-section">
+      <h3>復習が必要な項目</h3>
+      <ul id="res-wrong-list"></ul>
+    </div>
+
+    <div class="mode-grid">
+      <button class="btn btn-accent" id="res-retry-btn" onclick="retryCurrentWrong()">間違えた問題だけ再挑戦</button>
+      <button class="btn btn-outline" onclick="goHome()">トップ画面へ戻る</button>
+    </div>
+  </div>
+
+  <div id="view-list" class="card hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2 id="list-title" style="margin: 0;">一覧表</h2>
+      <button class="btn btn-outline btn-small" onclick="goHome()">× 閉じる</button>
+    </div>
+    <p id="list-hint" class="hidden" style="font-size: 0.85rem; color: #64748b;">※ グレーの部分をタップすると意味を表示/非表示できます。</p>
+    <div id="list-content"></div>
+  </div>
+</div>
+
+<script>
+const makuraData = [
+  { id: 1, target: "山・峰", answer: "あしひきの", exp: "【解説・由来】山の裾が長く引いている様子や、山へ行くときに足を引きずるほど険しいことから。", ex: "【用例】あしひきの 山鳥の尾の しだり尾の ながながし夜を ひとりかも寝む（柿本人麻呂）" },
+  { id: 2, target: "月・夜・闇・黒", answer: "ぬばたまの", exp: "【解説・由来】「ぬばたま」はヒオウギアヤメの黒い実のこと。その真っ黒な色から「黒・夜・月」などにかかる。", ex: "【用例】ぬばたまの 夜の更けゆけば 久木生ふる 清き川原に 千鳥しば鳴く（山部赤人）" },
+  { id: 3, target: "衣・袖・雪・雲", answer: "しろたへの", exp: "【解説・由来】「白妙（しろたへ）」はコウゾなどの樹皮で織った白い布のこと。白さから「衣・袖・雪・雲」にかかる。", ex: "【用例】春過ぎて 夏来にけらし しろたへの 衣ほすてふ 天の香具山（持統天皇）" },
+  { id: 4, target: "草・旅・露・仮", answer: "くさまくら", exp: "【解説・由来】昔の旅は野宿が多く、草を束ねて枕にして寝たことから「旅・露・仮」などにかかる。", ex: "【用例】くさまくら 旅にしあれば 椎の葉に 盛る飯（いひ）を 草に寝（ぬ）るかな（有間皇子）" },
+  { id: 5, target: "日・光・命・朝", answer: "たまきはる", exp: "【解説・由来】「魂極まる（たまきはる）」の意で、魂の極みである「命」や「世・内」などにかかる。", ex: "【用例】たまきはる 宇智の大野に 馬並めて 朝踏ますらむ その草深野（中皇命）" },
+  { id: 6, target: "舟・波・漕ぐ", answer: "そほぶねの", exp: "【解説・由来】「赭舟（そほぶね）」は魔除けのために赤い土（赭）を塗った舟のこと。", ex: "【用例】そほぶねの 泊まりし泊（とまり） 舟留め ゆたにたゆたに 物思ひ痩せぬ" },
+  { id: 7, target: "大和（やまと）", answer: "しきしまの", exp: "【解説・由来】崇神天皇・欽明天皇の都が奈良の磯城島（しきしま）にあったことから「大和」にかかる。", ex: "【用例】しきしまの 大和心を 人問はば 朝日に匂ふ 山桜花（本居宣長）" },
+  { id: 8, target: "垂（た）る・滝・岩", answer: "いはばしる", exp: "【解説・由来】水が岩の上を激しく走り流れる様子から「滝・垂水（たるみ）」などにかかる。", ex: "【用例】いはばしる 垂水の上の さわらびの 萌え出づる春に なりにかけるかも（志貴皇子）" },
+  { id: 9, target: "母・親", answer: "たらちねの", exp: "【解説・由来】乳を与えて子を立派に育て上げる意の「足らし乳根」から「母・親」にかかる。", ex: "【用例】たらちねの 母が飼ふ蚕（こ）の 繭ごもり いぶせくもあるか 妹に逢はずて" },
+  { id: 10, target: "父", answer: "たらちをの", exp: "【解説・由来】「たらちねの（母）」に対して、男親を表す「足らし男」から「父」にかかる。", ex: "【用例】たらちをの 父の命（みこと）の 大きなる 恵みを受けて 育ちけるかな" },
+  { id: 11, target: "春・霞・鶯", answer: "はるがすみ", exp: "【解説・由来】春になると霞が立つことから、同音の「立つ」や「春日（かすが）」にかかる。", ex: "【用例】はるがすみ 立つを見捨てて 行く雁は 花なき里に 住みやならへる（伊勢）" },
+  { id: 12, target: "奈良・青葉", answer: "あをによし", exp: "【解説・由来】奈良の都の美しい土（青土・丹土）が栄える意から「奈良」にかかる。", ex: "【用例】あをによし 奈良の都は 咲く花の 薫ふがごとく 今盛りなり（小野老）" }
+];
+
+const makuraDistractors = [
+  "ひさかたの", "ちはやぶる", "あかねさす", "うつせみの", "たまぼこの",
+  "みづくきの", "むらさきの", "しろがねの", "あまざかる", "やすみしし",
+  "かぜをいたみ", "あし原の", "たまくしげ", "ころもでの", "ささなみの"
+];
+
+const kakeData = [
+  { id: 1, word: "ながめ", meanings: ["眺め", "長雨"], hint: "物思いにふけってぼんやり見つめる「眺め」と、長く降り続く「長雨」を掛ける。" },
+  { id: 2, word: "まつ", meanings: ["松", "待つ"], hint: "常緑樹の「松」と、人を「待つ」を掛ける。和歌の定番。" },
+  { id: 3, word: "あき", meanings: ["秋", "飽き"], hint: "季節の「秋」と、愛情が冷める「飽き」を掛ける。" },
+  { id: 4, word: "ふる", meanings: ["降る", "古る", "経る"], hint: "雨や雪が「降る」、年老いる「古る」、月日が「経る」を掛ける。" },
+  { id: 5, word: "うし", meanings: ["憂し", "牛"], hint: "つらい・悲しいの「憂し」と、動物の「牛」を掛ける。" },
+  { id: 6, word: "かひ", meanings: ["甲斐", "貝", "峡"], hint: "効果・価値の「甲斐」、海の「貝」、山と山の間の「峡」を掛ける。" },
+  { id: 7, word: "かり", meanings: ["雁", "仮", "刈り"], hint: "鳥の「雁」、一時的の「仮」、草木を「刈り」を掛ける。" },
+  { id: 8, word: "きる", meanings: ["着る", "切る", "霧る"], hint: "衣服を「着る」、断ち切る「切る」、霧が立ち込める「霧る」を掛ける。" },
+  { id: 9, word: "くる", meanings: ["来る", "暮る", "繰る"], hint: "やって「来る」、日が「暮る」、糸を「繰る」を掛ける。" },
+  { id: 10, word: "こふ", meanings: ["恋ふ", "請ふ"], hint: "人を慕う「恋ふ」と、願い求める「請ふ」を掛ける。" },
+  { id: 11, word: "しる", meanings: ["知る", "領る"], hint: "理解する「知る」と、領有する・治める「領る」を掛ける。" },
+  { id: 12, word: "たつ", meanings: ["立つ", "裁つ", "断つ"], hint: "立ち上がる「立つ」、布を「裁つ」、関係を「断つ」を掛ける。" },
+  { id: 13, word: "つゆ", meanings: ["露", "露（副詞）"], hint: "草葉におく水滴の「露」と、打消しを伴って「少しも〜ない」を表す副詞の「露」を掛ける。" },
+  { id: 14, word: "とふ", meanings: ["問ふ", "訪ふ"], hint: "質問する「問ふ」と、訪問する「訪ふ」を掛ける。" },
+  { id: 15, word: "なげき", meanings: ["嘆き", "投げ木"], hint: "悲しみ嘆く「嘆き」と、薪（たきぎ）を意味する「投げ木」を掛ける。" },
+  { id: 16, word: "ね", meanings: ["音", "根", "寝"], hint: "泣く声・音色の「音」、植物の「根」、睡眠の「寝」を掛ける。" },
+  { id: 17, word: "はる", meanings: ["春", "張る", "晴る"], hint: "季節の「春」、弓や氷が「張る」、空や心が「晴る」を掛ける。" },
+  { id: 18, word: "ひ", meanings: ["日", "火", "氷"], hint: "太陽・一日の「日」、炎の「火」、氷（ひ）を掛ける。" },
+  { id: 19, word: "みる", meanings: ["見る", "海松"], hint: "目で「見る」と、海藻の一種である「海松（みる）」を掛ける。" },
+  { id: 20, word: "よ", meanings: ["夜", "世", "節"], hint: "夜間の「夜」、世の中・男女の仲の「世」、竹の節（よ）を掛ける。" },
+  { id: 21, word: "わびし", meanings: ["侘びし", "詫びし"], hint: "やりきれない・寂しいの「侘びし」と、謝罪する「詫びし」を掛ける。" }
+];
+
+const kakeDistractors = [
+  "花", "風", "雲", "山", "川", "波", "夢", "涙", "袖", "心",
+  "道", "影", "声", "色", "香", "月", "星", "霜", "雪", "霧",
+  "咲く", "散る", "吹く", "流る", "渡る", "帰る", "思ふ", "忘る", "忍ぶ", "迷ふ"
+];
+
+let currentCourse = 'makura';
+let quizQueue = [];
+let currentIndex = 0;
+let score = 0;
+let sessionWrong = [];
+let currentChoices = [];
+let selectedIndices = new Set();
+let isAnswered = false;
+
+function getStoredWrong(course) {
+  const raw = localStorage.getItem('kobun_wrong_' + course);
+  return raw ? JSON.parse(raw) : [];
+}
+function saveStoredWrong(course, ids) {
+  localStorage.setItem('kobun_wrong_' + course, JSON.stringify([...new Set(ids)]));
+  updateWrongCounts();
+}
+function updateWrongCounts() {
+  const kakeWrong = getStoredWrong('kake');
+  document.getElementById('kake-wrong-count').textContent = kakeWrong.length;
+}
+function resetWrong(course) {
+  if (confirm('間違い履歴をリセットしますか？')) {
+    localStorage.removeItem('kobun_wrong_' + course);
+    updateWrongCounts();
+  }
+}
+
+function switchCourse(course) {
+  currentCourse = course;
+  document.getElementById('tab-makura').classList.toggle('active', course === 'makura');
+  document.getElementById('tab-kake').classList.toggle('active', course === 'kake');
+  goHome();
+}
+
+function goHome() {
+  hideAllViews();
+  document.getElementById('view-home').classList.remove('hidden');
+  document.getElementById('home-makura').classList.toggle('hidden', currentCourse !== 'makura');
+  document.getElementById('home-kake').classList.toggle('hidden', currentCourse !== 'kake');
+  updateWrongCounts();
+}
+
+function hideAllViews() {
+  ['view-home', 'view-quiz', 'view-result', 'view-list'].forEach(id => {
+    document.getElementById(id).classList.add('hidden');
+  });
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz(course, mode) {
+  currentCourse = course;
+  const sourceData = course === 'makura' ? makuraData : kakeData;
+  let targetList = [];
+
+  if (mode === 'order') {
+    targetList = [...sourceData];
+  } else if (mode === 'random') {
+    targetList = shuffle(sourceData);
+  } else if (mode === 'test10') {
+    targetList = shuffle(sourceData).slice(0, 10);
+  } else if (mode === 'wrong') {
+    const wrongIds = getStoredWrong(course);
+    if (wrongIds.length === 0) {
+      alert('現在、間違えた問題の記録はありません！');
+      return;
+    }
+    targetList = shuffle(sourceData.filter(item => wrongIds.includes(item.id)));
+  }
+
+  quizQueue = targetList;
+  currentIndex = 0;
+  score = 0;
+  sessionWrong = [];
+
+  hideAllViews();
+  document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  isAnswered = false;
+  selectedIndices.clear();
+  const q = quizQueue[currentIndex];
+  const total = quizQueue.length;
+
+  document.getElementById('quiz-progress').textContent = `第 ${currentIndex + 1} 問 / 全 ${total} 問`;
+  document.getElementById('quiz-score').textContent = `現在の正解数: ${score}`;
+  document.getElementById('feedback-box').style.display = 'none';
+
+  const choicesContainer = document.getElementById('choices-container');
+  choicesContainer.innerHTML = '';
+
+  if (currentCourse === 'makura') {
+    document.getElementById('q-label').textContent = '導かれる語';
+    document.getElementById('q-word').textContent = q.target;
+    document.getElementById('q-sub').textContent = '対応する枕詞（歴史的仮名遣い）を8択から1つ選んでください';
+    document.getElementById('kake-submit-area').classList.add('hidden');
+
+    const otherAnswers = makuraData.filter(item => item.id !== q.id).map(item => item.answer);
+    const pool = [...new Set([...otherAnswers, ...makuraDistractors])].filter(w => w !== q.answer);
+    const wrongChoices = shuffle(pool).slice(0, 7);
+    currentChoices = shuffle([q.answer, ...wrongChoices]);
+
+    currentChoices.forEach((choiceText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${choiceText}</span>`;
+      btn.onclick = () => judgeMakura(idx);
+      choicesContainer.appendChild(btn);
+    });
+
+  } else {
+    document.getElementById('q-label').textContent = '次の掛詞が持つ意味をすべて選択せよ';
+    document.getElementById('q-word').textContent = q.word;
+    document.getElementById('q-sub').textContent = `当てはまる意味を【${q.meanings.length}つ】すべて選んで判定を押してください`;
+    document.getElementById('kake-submit-area').classList.remove('hidden');
+
+    const allOtherMeanings = kakeData
+      .filter(item => item.id !== q.id)
+      .flatMap(item => item.meanings);
+    const pool = [...new Set([...allOtherMeanings, ...kakeDistractors])]
+      .filter(m => !q.meanings.includes(m));
+    const neededWrongCount = 8 - q.meanings.length;
+    const wrongChoices = shuffle(pool).slice(0, neededWrongCount);
+    currentChoices = shuffle([...q.meanings, ...wrongChoices]);
+
+    currentChoices.forEach((choiceText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.id = `choice-btn-${idx}`;
+      btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${choiceText}</span>`;
+      btn.onclick = () => toggleKakeChoice(idx);
+      choicesContainer.appendChild(btn);
+    });
+  }
+}
+
+function judgeMakura(selectedIdx) {
+  if (isAnswered) return;
+  isAnswered = true;
+
+  const q = quizQueue[currentIndex];
+  const selectedText = currentChoices[selectedIdx];
+  const isCorrect = (selectedText === q.answer);
+
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    if (currentChoices[idx] === q.answer) {
+      btn.classList.add('correct');
+    } else if (idx === selectedIdx && !isCorrect) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  processResult(isCorrect, q);
+}
+
+function toggleKakeChoice(idx) {
+  if (isAnswered) return;
+  const btn = document.getElementById(`choice-btn-${idx}`);
+  if (selectedIndices.has(idx)) {
+    selectedIndices.delete(idx);
+    btn.classList.remove('selected');
+  } else {
+    selectedIndices.add(idx);
+    btn.classList.add('selected');
+  }
+}
+
+function judgeKake() {
+  if (isAnswered) return;
+  const q = quizQueue[currentIndex];
+
+  if (selectedIndices.size === 0) {
+    alert('選択肢を選んでください！');
+    return;
+  }
+
+  isAnswered = true;
+  document.getElementById('kake-submit-area').classList.add('hidden');
+
+  const selectedTexts = [...selectedIndices].map(idx => currentChoices[idx]);
+  const isCorrect = (
+    selectedTexts.length === q.meanings.length &&
+    q.meanings.every(m => selectedTexts.includes(m))
+  );
+
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach((btn, idx) => {
+    btn.disabled = true;
+    btn.classList.remove('selected');
+    const text = currentChoices[idx];
+    if (q.meanings.includes(text)) {
+      btn.classList.add('correct');
+    } else if (selectedIndices.has(idx)) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  processResult(isCorrect, q);
+}
+
+function processResult(isCorrect, q) {
+  const fbBox = document.getElementById('feedback-box');
+  const fbTitle = document.getElementById('fb-title');
+  const fbAnswer = document.getElementById('fb-answer');
+  const fbExp1 = document.getElementById('fb-exp1');
+  const fbExp2 = document.getElementById('fb-exp2');
+
+  let storedWrong = getStoredWrong(currentCourse);
+
+  if (isCorrect) {
+    score++;
+    document.getElementById('quiz-score').textContent = `現在の正解数: ${score}`;
+    fbBox.className = 'feedback-box ok';
+    fbTitle.textContent = '〇 正解！';
+    storedWrong = storedWrong.filter(id => id !== q.id);
+  } else {
+    sessionWrong.push(q);
+    fbBox.className = 'feedback-box ng';
+    fbTitle.textContent = '× 不正解…';
+    storedWrong.push(q.id);
+  }
+  saveStoredWrong(currentCourse, storedWrong);
+
+  if (currentCourse === 'makura') {
+    fbAnswer.textContent = `正解の枕詞： ${q.answer} （→ ${q.target}）`;
+    fbExp1.textContent = q.exp;
+    fbExp2.textContent = q.ex;
+    fbExp2.classList.remove('hidden');
+  } else {
+    fbAnswer.textContent = `正解の意味： ${q.meanings.join(' ・ ')}`;
+    fbExp1.textContent = `💡 連想の仕組み・覚え方： ${q.hint}`;
+    fbExp2.classList.add('hidden');
+  }
+
+  fbBox.style.display = 'block';
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < quizQueue.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  hideAllViews();
+  document.getElementById('view-result').classList.remove('hidden');
+
+  const total = quizQueue.length;
+  const rate = Math.round((score / total) * 100);
+  document.getElementById('res-score').textContent = `${score} / ${total} 問（正答率 ${rate}%）`;
+
+  const wrongSec = document.getElementById('res-wrong-section');
+  const wrongList = document.getElementById('res-wrong-list');
+  const retryBtn = document.getElementById('res-retry-btn');
+
+  wrongList.innerHTML = '';
+  if (sessionWrong.length === 0) {
+    wrongSec.classList.add('hidden');
+    retryBtn.classList.add('hidden');
+  } else {
+    wrongSec.classList.remove('hidden');
+    retryBtn.classList.remove('hidden');
+    sessionWrong.forEach(item => {
+      const li = document.createElement('li');
+      if (currentCourse === 'makura') {
+        li.textContent = `${item.target} → ${item.answer}`;
+      } else {
+        li.textContent = `${item.word} → ${item.meanings.join('・')}`;
+      }
+      wrongList.appendChild(li);
+    });
+  }
+}
+
+function retryCurrentWrong() {
+  quizQueue = shuffle(sessionWrong);
+  currentIndex = 0;
+  score = 0;
+  sessionWrong = [];
+  hideAllViews();
+  document.getElementById('view-quiz').classList.remove('hidden');
+  renderQuestion();
+}
+
+function toggleList(course) {
+  hideAllViews();
+  document.getElementById('view-list').classList.remove('hidden');
+  const content = document.getElementById('list-content');
+  const hint = document.getElementById('list-hint');
+
+  if (course === 'makura') {
+    document.getElementById('list-title').textContent = '枕詞と導かれる語 一覧表（全12語）';
+    hint.classList.add('hidden');
+    let html = '<table><tr><th>番号</th><th>枕詞</th><th>導かれる語</th></tr>';
+    makuraData.forEach(item => {
+      html += `<tr><td>${item.id}</td><td><strong>${item.answer}</strong></td><td>${item.target}</td></tr>`;
+    });
+    html += '</table>';
+    content.innerHTML = html;
+  } else {
+    document.getElementById('list-title').textContent = '入試頻出・掛詞21語 確認シート';
+    hint.classList.remove('hidden');
+    let html = '<table><tr><th>番号</th><th>掛詞</th><th>意味（タップで表示）</th></tr>';
+    kakeData.forEach(item => {
+      html += `<tr>
+        <td>${item.id}</td>
+        <td><strong>${item.word}</strong></td>
+        <td><span class="mask-text" onclick="this.classList.toggle('revealed')">${item.meanings.join(' ・ ')}</span></td>
+      </tr>`;
+    });
+    html += '</table>';
+    content.innerHTML = html;
+  }
+}
+
+updateWrongCounts();
+</script>
+</body>
+</html>

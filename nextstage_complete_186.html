@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Stage 英文法・語法 演習（全186問収録版）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #16a34a;
+      --wrong: #dc2626;
+      --border: #e2e8f0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      padding: 24px 32px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-top: 0;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .section { margin-bottom: 24px; }
+    .section-title { font-weight: bold; margin-bottom: 10px; }
+    .radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .radio-label:hover { background: #f1f5f9; }
+    .radio-label input { margin-right: 12px; transform: scale(1.2); }
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .range-inputs input[type="number"] {
+      width: 90px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    button.secondary:hover { background: #cbd5e1; }
+    .hidden { display: none; }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .abort-btn {
+      background: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      width: auto;
+      font-size: 0.85rem;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: bold;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .choices { display: flex; flex-direction: column; gap: 10px; }
+    .choice-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      text-align: left;
+      font-weight: normal;
+      padding: 14px 16px;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .choice-btn.correct { border-color: var(--correct); background: #dcfce7; color: #14532d; font-weight: bold; }
+    .choice-btn.wrong { border-color: var(--wrong); background: #fee2e2; color: #7f1d1d; }
+    .explanation {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+    .score-box {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 20px 0;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Next Stage 英文法・語法 演習（全186問収録）</h1>
+  <div class="subtitle">対象範囲：第11章 接続詞 (#327〜385) ／ 第17章 動詞の語法 (#515〜641)</div>
+
+  <!-- 設定画面 -->
+  <div id="setup-screen">
+    <div class="section">
+      <div class="section-title">1. 出題範囲を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="category" value="all" checked> 全範囲 (#327〜385 & #515〜641 / 全186問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="conj"> 第11章 接続詞 (#327〜385 / 全59問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="verb"> 第17章 動詞の語法 (#515〜641 / 全127問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="custom"> 問題番号を指定して出題</label>
+      </div>
+      <div id="custom-range-box" class="range-inputs hidden">
+        <span>No.</span>
+        <input type="number" id="start-id" value="327" min="327" max="641">
+        <span>〜 No.</span>
+        <input type="number" id="end-id" value="385" min="327" max="641">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. 出題数を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="count" value="10" checked> 10問（サクッと演習）</label>
+        <label class="radio-label"><input type="radio" name="count" value="30"> 30問（しっかり演習）</label>
+        <label class="radio-label"><input type="radio" name="count" value="all"> 全問挑戦（選択範囲のすべて）</label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. 出題順を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="order" value="random" checked> ランダム出題</label>
+        <label class="radio-label"><input type="radio" name="order" value="seq"> 番号順に出題</label>
+      </div>
+    </div>
+
+    <button onclick="startQuiz()">演習を開始する</button>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header-bar">
+      <span id="progress-text">第 1 問 / 10 問</span>
+      <span id="category-tag" class="badge">接続詞</span>
+      <button class="abort-btn" onclick="resetToSetup()">中断する</button>
+    </div>
+    <div id="question-text" class="question-text"></div>
+    <div id="choices" class="choices"></div>
+    <div id="explanation" class="explanation hidden"></div>
+    <button id="next-btn" class="hidden" style="margin-top: 20px;" onclick="nextQuestion()">次の問題へ</button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="result-screen" class="hidden">
+    <h2>演習結果</h2>
+    <div id="score-box" class="score-box"></div>
+    <button id="retry-wrong-btn" onclick="retryWrong()">間違えた問題だけ再挑戦する</button>
+    <button class="secondary" onclick="resetToSetup()">設定画面に戻る</button>
+    <div id="review-section" style="margin-top: 30px;">
+      <h3>間違えた問題の復習</h3>
+      <div id="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {
+    "id": 327,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Make haste, ( ) you will miss the last train.",
+    "choices": [
+      "and",
+      "or",
+      "but",
+      "so"
+    ],
+    "ans": 1,
+    "exp": "「命令文, or 〜」で「〜しなさい、さもなければ…」を表します。"
+  },
+  {
+    "id": 328,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Study hard, ( ) you will pass the entrance exam.",
+    "choices": [
+      "and",
+      "or",
+      "but",
+      "nor"
+    ],
+    "ans": 0,
+    "exp": "「命令文, and 〜」で「〜しなさい、そうすれば…」を表します。"
+  },
+  {
+    "id": 329,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Not only he ( ) also his sister can speak French.",
+    "choices": [
+      "and",
+      "or",
+      "but",
+      "so"
+    ],
+    "ans": 2,
+    "exp": "「not only A but also B」で「AだけでなくBも」を表します。"
+  },
+  {
+    "id": 330,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I didn't realize how important health was ( ) I fell seriously ill.",
+    "choices": [
+      "by",
+      "until",
+      "since",
+      "while"
+    ],
+    "ans": 1,
+    "exp": "「not 〜 until ...」で「…して初めて〜する」を表します。"
+  },
+  {
+    "id": 331,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It was not ( ) yesterday that I knew the truth.",
+    "choices": [
+      "when",
+      "before",
+      "until",
+      "since"
+    ],
+    "ans": 2,
+    "exp": "「It was not until A that B」の強調構文で「Aして初めてBした」を表します。"
+  },
+  {
+    "id": 332,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "You must stay here ( ) the rain stops.",
+    "choices": [
+      "by",
+      "until",
+      "for",
+      "during"
+    ],
+    "ans": 1,
+    "exp": "動作の継続を表すため、接続詞 until（〜するまでずっと）を使います。"
+  },
+  {
+    "id": 333,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It will not be long ( ) the cherry blossoms come out.",
+    "choices": [
+      "when",
+      "after",
+      "before",
+      "since"
+    ],
+    "ans": 2,
+    "exp": "「It will not be long before S + V」で「まもなく〜するだろう」を表します。"
+  },
+  {
+    "id": 334,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It was three years ( ) we met again.",
+    "choices": [
+      "since",
+      "before",
+      "until",
+      "while"
+    ],
+    "ans": 1,
+    "exp": "「It is/was + 時間 + before 〜」で「〜するまでに…の時間がかかる（かかった）」を表します。"
+  },
+  {
+    "id": 335,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Look both ways ( ) you cross the street.",
+    "choices": [
+      "after",
+      "before",
+      "since",
+      "until"
+    ],
+    "ans": 1,
+    "exp": "文脈から「通りを渡る前に」を表す before が適切です。"
+  },
+  {
+    "id": 336,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Ten years have passed ( ) my grandfather died.",
+    "choices": [
+      "before",
+      "after",
+      "when",
+      "since"
+    ],
+    "ans": 3,
+    "exp": "「時間が経過した + since + 過去の出来事」で「〜してから…が経つ」を表します。"
+  },
+  {
+    "id": 337,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "How long is it ( ) you came to Japan?",
+    "choices": [
+      "when",
+      "before",
+      "since",
+      "after"
+    ],
+    "ans": 2,
+    "exp": "「How long is it since 〜?」で「〜してからどのくらいになりますか」を表します。"
+  },
+  {
+    "id": 338,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I have been busy ever ( ) I got this new job.",
+    "choices": [
+      "when",
+      "while",
+      "since",
+      "after"
+    ],
+    "ans": 2,
+    "exp": "ever since 〜 で「〜して以来ずっと」を表します。"
+  },
+  {
+    "id": 339,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) I was walking along the street, I met an old friend of mine.",
+    "choices": [
+      "During",
+      "While",
+      "For",
+      "As soon as"
+    ],
+    "ans": 1,
+    "exp": "後ろに節（S + V）が続くため、接続詞 While を選びます（During は前置詞）。"
+  },
+  {
+    "id": 340,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Strike ( ) the iron is hot.",
+    "choices": [
+      "during",
+      "while",
+      "for",
+      "until"
+    ],
+    "ans": 1,
+    "exp": "「鉄は熱いうちに打て」という諺で、期間を表す接続詞 while を用います。"
+  },
+  {
+    "id": 341,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Some people like coffee, ( ) others prefer tea.",
+    "choices": [
+      "while",
+      "as",
+      "since",
+      "until"
+    ],
+    "ans": 0,
+    "exp": "対比を表す接続詞 while（〜である一方で）の用法です。"
+  },
+  {
+    "id": 342,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "You may borrow my umbrella ( ) you promise to return it tomorrow.",
+    "choices": [
+      "as long as",
+      "as far as",
+      "unless",
+      "even if"
+    ],
+    "ans": 0,
+    "exp": "「as long as 〜」で「〜する限り（条件）」を表します。"
+  },
+  {
+    "id": 343,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I will never forget your kindness ( ) I live.",
+    "choices": [
+      "as far as",
+      "as long as",
+      "as soon as",
+      "as well as"
+    ],
+    "ans": 1,
+    "exp": "「as long as I live」で「生きている限り（期間）」を表します。"
+  },
+  {
+    "id": 344,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "We walked ( ) the river, talking about our future.",
+    "choices": [
+      "as far as",
+      "as long as",
+      "until",
+      "while"
+    ],
+    "ans": 0,
+    "exp": "距離の到達点「〜まで」を表す as far as の用法です。"
+  },
+  {
+    "id": 345,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) I know, he has never been to Europe.",
+    "choices": [
+      "As long as",
+      "As far as",
+      "As soon as",
+      "As well as"
+    ],
+    "ans": 1,
+    "exp": "「As far as I know」で「私の知る限りでは」という決まった表現です。"
+  },
+  {
+    "id": 346,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) the eye could reach, there was nothing but sand.",
+    "choices": [
+      "As long as",
+      "As far as",
+      "As soon as",
+      "As well as"
+    ],
+    "ans": 1,
+    "exp": "「目の届く限り」という範囲を表す as far as を用います。"
+  },
+  {
+    "id": 347,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Please call me ( ) you get home.",
+    "choices": [
+      "as far as",
+      "as long as",
+      "as soon as",
+      "as well as"
+    ],
+    "ans": 2,
+    "exp": "「as soon as 〜」で「〜するとすぐに」を表します。"
+  },
+  {
+    "id": 348,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Please let me know ( ) you arrive at the airport.",
+    "choices": [
+      "by the time",
+      "the moment",
+      "until",
+      "during"
+    ],
+    "ans": 1,
+    "exp": "「the moment S + V」は接続詞として働き、「〜するとすぐに」を表します。"
+  },
+  {
+    "id": 349,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) I saw him, I knew he was angry.",
+    "choices": [
+      "The instant",
+      "For the moment",
+      "In a moment",
+      "At the moment"
+    ],
+    "ans": 0,
+    "exp": "the instant / the minute なども as soon as と同じ接続詞の働きをします。"
+  },
+  {
+    "id": 350,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "By the ( ) you get there, the meeting will have started.",
+    "choices": [
+      "moment",
+      "time",
+      "instant",
+      "minute"
+    ],
+    "ans": 1,
+    "exp": "「by the time S + V」で「〜する時までには」を表す接続詞句になります。"
+  },
+  {
+    "id": 351,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Hardly had he got into bed ( ) the telephone rang.",
+    "choices": [
+      "than",
+      "when",
+      "until",
+      "after"
+    ],
+    "ans": 1,
+    "exp": "「Hardly had S p.p. when 〜」で「〜するとすぐに…」を表します。"
+  },
+  {
+    "id": 352,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Scarcely had she arrived at the station ( ) the train left.",
+    "choices": [
+      "than",
+      "before",
+      "as",
+      "since"
+    ],
+    "ans": 1,
+    "exp": "Scarcely 〜 when [before] ... で「〜するとすぐに…」を表します。"
+  },
+  {
+    "id": 353,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "We had hardly started ( ) it began to rain.",
+    "choices": [
+      "than",
+      "when",
+      "while",
+      "since"
+    ],
+    "ans": 1,
+    "exp": "倒置しない語順でも「hardly 〜 when ...」の相関関係は同じです。"
+  },
+  {
+    "id": 354,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "No sooner had she seen me ( ) she burst into tears.",
+    "choices": [
+      "when",
+      "before",
+      "than",
+      "as"
+    ],
+    "ans": 2,
+    "exp": "「No sooner 〜 than ...」で「〜するとすぐに…」を表します。"
+  },
+  {
+    "id": 355,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "He had no sooner finished his dinner ( ) he went out.",
+    "choices": [
+      "when",
+      "before",
+      "than",
+      "after"
+    ],
+    "ans": 2,
+    "exp": "no sooner（比較級）に対応する接続詞は than です。"
+  },
+  {
+    "id": 356,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Every ( ) I listen to this song, I remember my school days.",
+    "choices": [
+      "when",
+      "time",
+      "moment",
+      "instant"
+    ],
+    "ans": 1,
+    "exp": "「every time S + V」で「〜するたびに（whenever）」を表す接続詞句になります。"
+  },
+  {
+    "id": 357,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) the heavy rain, the soccer match was canceled.",
+    "choices": [
+      "Because",
+      "Since",
+      "Because of",
+      "Although"
+    ],
+    "ans": 2,
+    "exp": "後ろが名詞句（the heavy rain）なので前置詞句 Because of を選びます。"
+  },
+  {
+    "id": 358,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "The flight was delayed ( ) to thick fog.",
+    "choices": [
+      "because",
+      "since",
+      "due",
+      "as"
+    ],
+    "ans": 2,
+    "exp": "「due to + 名詞」で「〜が原因で」を表します。"
+  },
+  {
+    "id": 359,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) it was raining hard, we decided to stay at home.",
+    "choices": [
+      "Because of",
+      "Due to",
+      "Since",
+      "Despite"
+    ],
+    "ans": 2,
+    "exp": "後ろに節（S + V）があり理由を表すため、接続詞 Since を選びます。"
+  },
+  {
+    "id": 360,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Now ( ) you are a university student, you should be more independent.",
+    "choices": [
+      "what",
+      "that",
+      "which",
+      "when"
+    ],
+    "ans": 1,
+    "exp": "「Now that S + V」で「今や〜なので」という理由を表す接続詞になります。"
+  },
+  {
+    "id": 361,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Seeing ( ) he is still a child, you should forgive him.",
+    "choices": [
+      "what",
+      "that",
+      "which",
+      "as"
+    ],
+    "ans": 1,
+    "exp": "「Seeing that S + V」で「〜ということを考慮すると、〜なので」を表します。"
+  },
+  {
+    "id": 362,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I am glad ( ) you passed the examination.",
+    "choices": [
+      "what",
+      "that",
+      "which",
+      "if"
+    ],
+    "ans": 1,
+    "exp": "感情の原因を表す副詞節を導く接続詞 that です。"
+  },
+  {
+    "id": 363,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Take a map with you ( ) you get lost in the city.",
+    "choices": [
+      "in case",
+      "unless",
+      "so that",
+      "even though"
+    ],
+    "ans": 0,
+    "exp": "「in case S + V」で「〜するといけないから、〜する場合に備えて」を表します。"
+  },
+  {
+    "id": 364,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I'll take an umbrella with me ( ) it rains.",
+    "choices": [
+      "in case of",
+      "in case",
+      "unless",
+      "so that"
+    ],
+    "ans": 1,
+    "exp": "後ろに節（it rains）が続くため、接続詞の in case を選びます。"
+  },
+  {
+    "id": 365,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "In ( ) of fire, please use the stairs instead of the elevator.",
+    "choices": [
+      "case",
+      "event",
+      "time",
+      "fact"
+    ],
+    "ans": 0,
+    "exp": "「in case of + 名詞」で「〜の場合には」という前置詞句になります。"
+  },
+  {
+    "id": 366,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "He spoke slowly ( ) everyone could understand him.",
+    "choices": [
+      "in order to",
+      "so as to",
+      "so that",
+      "such that"
+    ],
+    "ans": 2,
+    "exp": "後ろに「S + V」が続くため、目的を表す「so that S can/could 〜」を選びます。"
+  },
+  {
+    "id": 367,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "She got up early in ( ) that she might catch the first train.",
+    "choices": [
+      "so",
+      "such",
+      "order",
+      "case"
+    ],
+    "ans": 2,
+    "exp": "「in order that S + V」で「〜するために」という目的を表す接続詞句です。"
+  },
+  {
+    "id": 368,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Be quiet ( ) you should wake the baby up.",
+    "choices": [
+      "so that",
+      "lest",
+      "in order that",
+      "for"
+    ],
+    "ans": 1,
+    "exp": "「lest S (should) + 原形」で「〜しないように（for fear that）」を表します。"
+  },
+  {
+    "id": 369,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It was ( ) a cold day that nobody went outside.",
+    "choices": [
+      "so",
+      "such",
+      "very",
+      "too"
+    ],
+    "ans": 1,
+    "exp": "「such + a + 形容詞 + 名詞 + that 〜」の語順になります。"
+  },
+  {
+    "id": 370,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "He ran ( ) fast that nobody could catch up with him.",
+    "choices": [
+      "so",
+      "such",
+      "very",
+      "too"
+    ],
+    "ans": 0,
+    "exp": "「so + 副詞/形容詞 + that 〜」で「とても〜なので…」を表します。"
+  },
+  {
+    "id": 371,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It was so dark a night ( ) we couldn't see anything.",
+    "choices": [
+      "as",
+      "that",
+      "which",
+      "when"
+    ],
+    "ans": 1,
+    "exp": "「so + 形容詞 + a + 名詞 + that 〜」の形です。"
+  },
+  {
+    "id": 372,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) he is very young, he knows a lot about history.",
+    "choices": [
+      "Despite",
+      "In spite of",
+      "Although",
+      "Because"
+    ],
+    "ans": 2,
+    "exp": "後ろに節（S + V）があり逆接を表すため、接続詞 Although を選びます。"
+  },
+  {
+    "id": 373,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) the bad weather, they went hiking as planned.",
+    "choices": [
+      "Although",
+      "Though",
+      "Despite",
+      "Even though"
+    ],
+    "ans": 2,
+    "exp": "後ろが名詞句（the bad weather）なので前置詞 Despite を選びます。"
+  },
+  {
+    "id": 374,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "In ( ) of his great wealth, he is not happy at all.",
+    "choices": [
+      "case",
+      "spite",
+      "front",
+      "place"
+    ],
+    "ans": 1,
+    "exp": "「in spite of + 名詞」で「〜にもかかわらず」を表します。"
+  },
+  {
+    "id": 375,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Young ( ) she is, she is very reliable.",
+    "choices": [
+      "though",
+      "although",
+      "despite",
+      "even"
+    ],
+    "ans": 0,
+    "exp": "「形容詞 + as [though] + S + V」で「〜だけれども」という譲歩を表します（although は不可）。"
+  },
+  {
+    "id": 376,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Child ( ) he was, he understood the seriousness of the situation.",
+    "choices": [
+      "though",
+      "although",
+      "if",
+      "unless"
+    ],
+    "ans": 0,
+    "exp": "無冠詞の名詞が文頭に出る「名詞 + as [though] + S + V」の譲歩構文です。"
+  },
+  {
+    "id": 377,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Try ( ) he might, he could not open the heavy door.",
+    "choices": [
+      "as",
+      "although",
+      "despite",
+      "if"
+    ],
+    "ans": 0,
+    "exp": "「動詞の原形 + as + S + may/might」で「どんなに〜しても」という譲歩を表します。"
+  },
+  {
+    "id": 378,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I won't go to the party ( ) I am invited.",
+    "choices": [
+      "if",
+      "unless",
+      "in case",
+      "provided"
+    ],
+    "ans": 1,
+    "exp": "「unless 〜」は「〜しない限り（if ... not）」を表します。"
+  },
+  {
+    "id": 379,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "You can go out ( ) that you finish your homework first.",
+    "choices": [
+      "unless",
+      "provided",
+      "in case",
+      "although"
+    ],
+    "ans": 1,
+    "exp": "「provided [providing] (that) S + V」で「もし〜ならば（条件）」を表します。"
+  },
+  {
+    "id": 380,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) you had a million dollars, what would you do?",
+    "choices": [
+      "Supposing",
+      "Provided",
+      "Unless",
+      "In case"
+    ],
+    "ans": 0,
+    "exp": "「Supposing (that) 〜」で「もし〜としたら（仮定）」を表します。"
+  },
+  {
+    "id": 381,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I don't know ( ) or not he will accept our offer.",
+    "choices": [
+      "if",
+      "whether",
+      "that",
+      "what"
+    ],
+    "ans": 1,
+    "exp": "直後に or not を伴えるのは whether だけです（if or not は不可）。"
+  },
+  {
+    "id": 382,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "( ) he comes or not makes no difference to me.",
+    "choices": [
+      "If",
+      "Whether",
+      "That",
+      "What"
+    ],
+    "ans": 1,
+    "exp": "主語になる名詞節を導けるのは whether です（if は主語になれない）。"
+  },
+  {
+    "id": 383,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It depends on ( ) the weather is fine tomorrow.",
+    "choices": [
+      "if",
+      "whether",
+      "that",
+      "what"
+    ],
+    "ans": 1,
+    "exp": "前置詞（on）の目的語になる名詞節を導けるのは whether だけです。"
+  },
+  {
+    "id": 384,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Please let me know ( ) you can attend the meeting.",
+    "choices": [
+      "whether",
+      "that",
+      "what",
+      "which"
+    ],
+    "ans": 0,
+    "exp": "「〜かどうか」という不確実な内容を表す whether（または if）が適切です。"
+  },
+  {
+    "id": 385,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "The problem is ( ) we don't have enough time to finish it.",
+    "choices": [
+      "what",
+      "that",
+      "which",
+      "if"
+    ],
+    "ans": 1,
+    "exp": "補語になる名詞節「〜ということ」を導く接続詞 that です。"
+  },
+  {
+    "id": 515,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We must ( ) the problem as soon as possible.",
+    "choices": [
+      "discuss",
+      "discuss about",
+      "discuss on",
+      "discuss with"
+    ],
+    "ans": 0,
+    "exp": "discuss は他動詞なので、前置詞なしで直接目的語をとります。"
+  },
+  {
+    "id": 516,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Please ( ) the attached document carefully.",
+    "choices": [
+      "examine",
+      "examine into",
+      "examine about",
+      "examine on"
+    ],
+    "ans": 0,
+    "exp": "examine（〜を調査する）は他動詞なので前置詞は不要です。"
+  },
+  {
+    "id": 517,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) the room without knocking on the door.",
+    "choices": [
+      "entered",
+      "entered into",
+      "entered to",
+      "entered in"
+    ],
+    "ans": 0,
+    "exp": "「〜に入る」の意味の enter は他動詞なので前置詞は不要です。"
+  },
+  {
+    "id": 518,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "They decided to ( ) into negotiations with the company.",
+    "choices": [
+      "enter",
+      "discuss",
+      "approach",
+      "reach"
+    ],
+    "ans": 0,
+    "exp": "議論や交渉などに「着手する、加わる」場合は「enter into 〜」の形をとります。"
+  },
+  {
+    "id": 519,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) her mother in many ways.",
+    "choices": [
+      "resembles",
+      "resembles with",
+      "resembles to",
+      "is resembling"
+    ],
+    "ans": 0,
+    "exp": "resemble（〜に似ている）は他動詞で前置詞不要、かつ進行形にしません。"
+  },
+  {
+    "id": 520,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) a famous actor two years ago.",
+    "choices": [
+      "married",
+      "married with",
+      "married to",
+      "got married"
+    ],
+    "ans": 0,
+    "exp": "marry（〜と結婚する）は他動詞なので、能動態では前置詞なしで目的語をとります。"
+  },
+  {
+    "id": 521,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She is ( ) to a famous lawyer.",
+    "choices": [
+      "married",
+      "marrying",
+      "marry",
+      "marries"
+    ],
+    "ans": 0,
+    "exp": "「〜と結婚している」という状態を表すときは「be married to 人」を使います。"
+  },
+  {
+    "id": 522,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The typhoon is ( ) the coast of Japan.",
+    "choices": [
+      "approaching",
+      "approaching to",
+      "approaching at",
+      "approaching for"
+    ],
+    "ans": 0,
+    "exp": "approach（〜に近づく）は他動詞なので前置詞は不要です。"
+  },
+  {
+    "id": 523,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "They finally ( ) the top of the mountain before sunset.",
+    "choices": [
+      "arrived",
+      "got",
+      "reached",
+      "approached to"
+    ],
+    "ans": 2,
+    "exp": "reach は他動詞なので前置詞なしで場所を目的語にとります。"
+  },
+  {
+    "id": 524,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We ( ) at the station ten minutes before departure.",
+    "choices": [
+      "reached",
+      "arrived",
+      "got",
+      "entered"
+    ],
+    "ans": 1,
+    "exp": "at があるため、自動詞の arrive（arrive at/in）を選びます。"
+  },
+  {
+    "id": 525,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He didn't ( ) a word about the incident.",
+    "choices": [
+      "mention",
+      "mention about",
+      "speak",
+      "talk"
+    ],
+    "ans": 0,
+    "exp": "mention（〜に言及する）は他動詞なので前置詞 about は不要です。"
+  },
+  {
+    "id": 526,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The teacher ( ) to us how to solve the equation.",
+    "choices": [
+      "explained",
+      "told",
+      "informed",
+      "convinced"
+    ],
+    "ans": 0,
+    "exp": "「explain + to 人 + 目的語」の形をとります（explain 人 モノ は不可）。"
+  },
+  {
+    "id": 527,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) to me that he had made a serious mistake.",
+    "choices": [
+      "explained",
+      "told",
+      "informed",
+      "convinced"
+    ],
+    "ans": 0,
+    "exp": "「explain + to 人 + that節」の形をとります。"
+  },
+  {
+    "id": 528,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) me to a friend of hers at the party.",
+    "choices": [
+      "introduced",
+      "explained",
+      "suggested",
+      "proposed"
+    ],
+    "ans": 0,
+    "exp": "「introduce A to B（AをBに紹介する）」の形をとります。"
+  },
+  {
+    "id": 529,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) to us that we should start early.",
+    "choices": [
+      "suggested",
+      "told",
+      "advised",
+      "persuaded"
+    ],
+    "ans": 0,
+    "exp": "「suggest + to 人 + that節」の形をとります（suggest 人 that節 は不可）。"
+  },
+  {
+    "id": 530,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I will ( ) you of any changes in the schedule.",
+    "choices": [
+      "inform",
+      "explain",
+      "suggest",
+      "announce"
+    ],
+    "ans": 0,
+    "exp": "「inform + 人 + of モノ」で「（人）に（モノ）を知らせる」を表します。"
+  },
+  {
+    "id": 531,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Can you ( ) me a favor and carry this box?",
+    "choices": [
+      "make",
+      "give",
+      "do",
+      "take"
+    ],
+    "ans": 2,
+    "exp": "「do + 人 + a favor」で「（人）の頼みを聞く」を表します。"
+  },
+  {
+    "id": 532,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The medicine will ( ) you a lot of good.",
+    "choices": [
+      "make",
+      "give",
+      "do",
+      "take"
+    ],
+    "ans": 2,
+    "exp": "「do + 人 + good」で「（人）のためになる、薬が効く」を表します。"
+  },
+  {
+    "id": 533,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Smoking too much will ( ) you great harm.",
+    "choices": [
+      "make",
+      "do",
+      "give",
+      "bring"
+    ],
+    "ans": 1,
+    "exp": "「do + 人 + harm」で「（人）に害を与える」を表します。"
+  },
+  {
+    "id": 534,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I ( ) him on his success in the business.",
+    "choices": [
+      "congratulated",
+      "praised",
+      "thanked",
+      "admired"
+    ],
+    "ans": 0,
+    "exp": "「congratulate + 人 + on 〜」で「（人）に〜のお祝いを言う」を表します。"
+  },
+  {
+    "id": 535,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The new system will ( ) us a lot of time and money.",
+    "choices": [
+      "cost",
+      "save",
+      "spend",
+      "take"
+    ],
+    "ans": 1,
+    "exp": "「save + 人 + 時間/お金」で「（人）に時間・お金を省かせる」を表します。"
+  },
+  {
+    "id": 536,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I ( ) him of my innocence, but he wouldn't believe me.",
+    "choices": [
+      "convinced",
+      "persuaded",
+      "explained",
+      "suggested"
+    ],
+    "ans": 0,
+    "exp": "「convince + 人 + of 〜」で「（人）に〜を確信させる」を表します。"
+  },
+  {
+    "id": 537,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) him into buying a new car.",
+    "choices": [
+      "persuaded",
+      "convinced",
+      "suggested",
+      "explained"
+    ],
+    "ans": 0,
+    "exp": "「persuade + 人 + into doing」で「（人）を説得して〜させる」を表します。"
+  },
+  {
+    "id": 538,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We ( ) him out of quitting his job.",
+    "choices": [
+      "talked",
+      "spoke",
+      "said",
+      "told"
+    ],
+    "ans": 0,
+    "exp": "「talk + 人 + out of doing」で「（人）を説得して〜するのをやめさせる」を表します。"
+  },
+  {
+    "id": 539,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "My parents don't ( ) me to stay out late at night.",
+    "choices": [
+      "let",
+      "make",
+      "allow",
+      "have"
+    ],
+    "ans": 2,
+    "exp": "「allow + 人 + to do」の形をとります（let, make, have は原形不定詞）。"
+  },
+  {
+    "id": 540,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Her parents wouldn't ( ) her go to the concert alone.",
+    "choices": [
+      "allow",
+      "permit",
+      "let",
+      "get"
+    ],
+    "ans": 2,
+    "exp": "「let + 人 + 原形不定詞」で「（人）に〜させる（許可）」を表します。"
+  },
+  {
+    "id": 541,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The doctor ( ) him to take a few days off.",
+    "choices": [
+      "advised",
+      "suggested",
+      "proposed",
+      "explained"
+    ],
+    "ans": 0,
+    "exp": "「advise + 人 + to do」で「（人）に〜するよう忠告する」を表します。"
+  },
+  {
+    "id": 542,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "What ( ) you to change your mind?",
+    "choices": [
+      "caused",
+      "made",
+      "let",
+      "had"
+    ],
+    "ans": 0,
+    "exp": "「cause + 人 + to do」で「（人）が〜する原因となる、〜させる」を表します。"
+  },
+  {
+    "id": 543,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The heavy snow ( ) us from attending the conference.",
+    "choices": [
+      "prevented",
+      "avoided",
+      "refused",
+      "denied"
+    ],
+    "ans": 0,
+    "exp": "「prevent + O + from doing」で「Oが〜するのを妨げる」を表します。"
+  },
+  {
+    "id": 544,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Nothing can ( ) me from achieving my goal.",
+    "choices": [
+      "stop",
+      "avoid",
+      "refuse",
+      "forbid"
+    ],
+    "ans": 0,
+    "exp": "「stop [keep/prevent] + O + from doing」で「Oが〜するのを妨げる」を表します。"
+  },
+  {
+    "id": 545,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The law ( ) people from smoking in public places.",
+    "choices": [
+      "prohibits",
+      "avoids",
+      "denies",
+      "refuses"
+    ],
+    "ans": 0,
+    "exp": "「prohibit + O + from doing」で「Oが〜するのを禁止する」を表します。"
+  },
+  {
+    "id": 546,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "His illness ( ) him from participating in the tournament.",
+    "choices": [
+      "kept",
+      "avoided",
+      "refused",
+      "rejected"
+    ],
+    "ans": 0,
+    "exp": "「keep + O + from doing」で「Oが〜するのを妨げる」を表します。"
+  },
+  {
+    "id": 547,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Thank you for ( ) me of the meeting tomorrow.",
+    "choices": [
+      "remembering",
+      "reminding",
+      "recalling",
+      "memorizing"
+    ],
+    "ans": 1,
+    "exp": "「remind + 人 + of 〜」で「（人）に〜を思い出させる」を表します。"
+  },
+  {
+    "id": 548,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "This song ( ) me of my childhood in the countryside.",
+    "choices": [
+      "remembers",
+      "reminds",
+      "recalls",
+      "memorizes"
+    ],
+    "ans": 1,
+    "exp": "「remind + 人 + of 〜」で「（人）に〜を連想させる、思い出させる」を表します。"
+  },
+  {
+    "id": 549,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The police ( ) the residents of the approaching storm.",
+    "choices": [
+      "warned",
+      "informed",
+      "explained",
+      "suggested"
+    ],
+    "ans": 0,
+    "exp": "「warn + 人 + of [against] 〜」で「（人）に〜を警告する」を表します。"
+  },
+  {
+    "id": 550,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He was ( ) of his wallet on the crowded train.",
+    "choices": [
+      "robbed",
+      "stolen",
+      "deprived",
+      "relieved"
+    ],
+    "ans": 0,
+    "exp": "「rob + 人 + of モノ」の受動態「be robbed of モノ」です（steal はモノが目的語）。"
+  },
+  {
+    "id": 551,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The doctor ( ) him of smoking too much.",
+    "choices": [
+      "blamed",
+      "accused",
+      "criticized",
+      "scolded"
+    ],
+    "ans": 1,
+    "exp": "「accuse + 人 + of 〜」で「（人）を〜のことで非難する」を表します。"
+  },
+  {
+    "id": 552,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) him for the failure of the project.",
+    "choices": [
+      "accused",
+      "blamed",
+      "charged",
+      "suspected"
+    ],
+    "ans": 1,
+    "exp": "前置詞が for なので「blame + 人 + for 〜」を選びます。"
+  },
+  {
+    "id": 553,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The man was ( ) with murder by the police.",
+    "choices": [
+      "accused",
+      "charged",
+      "blamed",
+      "suspected"
+    ],
+    "ans": 1,
+    "exp": "前置詞が with なので「charge + 人 + with 〜（〜の罪で告訴する）」を選びます。"
+  },
+  {
+    "id": 554,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The new medicine ( ) him of his chronic headache.",
+    "choices": [
+      "cured",
+      "treated",
+      "healed",
+      "recovered"
+    ],
+    "ans": 0,
+    "exp": "「cure + 人 + of 病気」で「（人）の病気を治す」を表します。"
+  },
+  {
+    "id": 555,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The country is rich in natural resources and ( ) oil to many nations.",
+    "choices": [
+      "provides",
+      "supplies",
+      "presents",
+      "offers"
+    ],
+    "ans": 1,
+    "exp": "「supply + モノ + to 人」の形をとります（provide は for/to）。"
+  },
+  {
+    "id": 556,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The hotel ( ) its guests with free Wi-Fi.",
+    "choices": [
+      "provides",
+      "offers",
+      "gives",
+      "presents"
+    ],
+    "ans": 0,
+    "exp": "「provide + 人 + with モノ」で「（人）に（モノ）を提供する」を表します。"
+  },
+  {
+    "id": 557,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The school ( ) students with textbooks at the beginning of the term.",
+    "choices": [
+      "supplies",
+      "offers",
+      "lends",
+      "gives"
+    ],
+    "ans": 0,
+    "exp": "「supply + 人 + with モノ」の形をとります。"
+  },
+  {
+    "id": 558,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) the charity with a large sum of money.",
+    "choices": [
+      "presented",
+      "donated",
+      "offered",
+      "gave"
+    ],
+    "ans": 0,
+    "exp": "「present + 人/団体 + with モノ」で「〜に（モノ）を贈呈する」を表します。"
+  },
+  {
+    "id": 559,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I ( ) him for a famous movie star at first.",
+    "choices": [
+      "took",
+      "made",
+      "thought",
+      "regarded"
+    ],
+    "ans": 0,
+    "exp": "「take A for B」で「AをBと間違える」を表します。"
+  },
+  {
+    "id": 560,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "People often ( ) me for my twin brother.",
+    "choices": [
+      "mistake",
+      "regard",
+      "consider",
+      "view"
+    ],
+    "ans": 0,
+    "exp": "「mistake A for B」で「AをBと間違える」を表します。"
+  },
+  {
+    "id": 561,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Don't ( ) kindness for weakness.",
+    "choices": [
+      "mistake",
+      "regard",
+      "think",
+      "look"
+    ],
+    "ans": 0,
+    "exp": "「mistake A for B（優しさを弱さと取り違えるな）」の用法です。"
+  },
+  {
+    "id": 562,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The bad weather ( ) it impossible for us to go out.",
+    "choices": [
+      "made",
+      "took",
+      "had",
+      "got"
+    ],
+    "ans": 0,
+    "exp": "形式目的語 it をとる「make it + 形容詞 + to do」の構文です。"
+  },
+  {
+    "id": 563,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) all her time and energy to helping the poor.",
+    "choices": [
+      "spent",
+      "devoted",
+      "used",
+      "paid"
+    ],
+    "ans": 1,
+    "exp": "「devote A to doing」で「Aを〜することに捧げる」を表します（to は前置詞）。"
+  },
+  {
+    "id": 564,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) himself to studying foreign languages.",
+    "choices": [
+      "applied",
+      "spent",
+      "used",
+      "gave"
+    ],
+    "ans": 0,
+    "exp": "「apply oneself to doing」で「〜することに専念する」を表します。"
+  },
+  {
+    "id": 565,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We must ( ) the theory to practical problems.",
+    "choices": [
+      "apply",
+      "devote",
+      "spend",
+      "use"
+    ],
+    "ans": 0,
+    "exp": "「apply A to B（AをBに応用する・適用する）」を表します。"
+  },
+  {
+    "id": 566,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I ( ) my success to my parents' support.",
+    "choices": [
+      "owe",
+      "thank",
+      "appreciate",
+      "attribute"
+    ],
+    "ans": 0,
+    "exp": "「owe A to B」で「A（成功など）はBのおかげである」を表します。"
+  },
+  {
+    "id": 567,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We ( ) him as one of the greatest scientists of our time.",
+    "choices": [
+      "consider",
+      "regard",
+      "think",
+      "believe"
+    ],
+    "ans": 1,
+    "exp": "「regard A as B」で「AをBとみなす」を表します。"
+  },
+  {
+    "id": 568,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She is ( ) upon as an authority on ancient history.",
+    "choices": [
+      "looked",
+      "regarded",
+      "considered",
+      "thought"
+    ],
+    "ans": 0,
+    "exp": "「look upon [on] A as B」の受動態「be looked upon as B」です。"
+  },
+  {
+    "id": 569,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Everyone ( ) him to be an honest man.",
+    "choices": [
+      "considers",
+      "regards",
+      "looks",
+      "views"
+    ],
+    "ans": 0,
+    "exp": "「consider A (to be) B」で「AをBとみなす」を表します（regard は as が必要）。"
+  },
+  {
+    "id": 570,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) of himself as a great artist.",
+    "choices": [
+      "thinks",
+      "regards",
+      "considers",
+      "looks"
+    ],
+    "ans": 0,
+    "exp": "「think of A as B」で「AをBとみなす」を表します。"
+  },
+  {
+    "id": 571,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The police are ( ) into the cause of the fire.",
+    "choices": [
+      "investigating",
+      "looking",
+      "searching",
+      "examining"
+    ],
+    "ans": 1,
+    "exp": "「look into 〜」で「〜を調査する」を表します（investigate は他動詞）。"
+  },
+  {
+    "id": 572,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I'll ( ) after your dog while you are away on vacation.",
+    "choices": [
+      "look",
+      "take",
+      "care",
+      "watch"
+    ],
+    "ans": 0,
+    "exp": "「look after 〜」で「〜の世話をする（take care of）」を表します。"
+  },
+  {
+    "id": 573,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) after her mother in appearance and personality.",
+    "choices": [
+      "takes",
+      "looks",
+      "resembles",
+      "follows"
+    ],
+    "ans": 0,
+    "exp": "「take after 〜」で「（親など）に似ている」を表します。"
+  },
+  {
+    "id": 574,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) up to his grandfather as a role model.",
+    "choices": [
+      "looks",
+      "sees",
+      "watches",
+      "views"
+    ],
+    "ans": 0,
+    "exp": "「look up to 人」で「（人）を尊敬する」を表します（反対は look down on）。"
+  },
+  {
+    "id": 575,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) having stolen the money from the safe.",
+    "choices": [
+      "refused",
+      "denied",
+      "rejected",
+      "declined"
+    ],
+    "ans": 1,
+    "exp": "「deny + doing」で「〜したことを否定する」を表します。"
+  },
+  {
+    "id": 576,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) to accept the bribe.",
+    "choices": [
+      "denied",
+      "refused",
+      "avoided",
+      "minded"
+    ],
+    "ans": 1,
+    "exp": "「refuse + to do」で「〜することを拒否する」を表します。"
+  },
+  {
+    "id": 577,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Would you ( ) opening the window a little?",
+    "choices": [
+      "refuse",
+      "mind",
+      "deny",
+      "avoid"
+    ],
+    "ans": 1,
+    "exp": "「mind + doing」で「〜することを気にする・嫌がる」を表します。"
+  },
+  {
+    "id": 578,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He narrowly ( ) being hit by a speeding car.",
+    "choices": [
+      "escaped",
+      "refused",
+      "denied",
+      "failed"
+    ],
+    "ans": 0,
+    "exp": "「escape + doing」で「〜するのを免れる」を表します。"
+  },
+  {
+    "id": 579,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I suggest that he ( ) the offer immediately.",
+    "choices": [
+      "accepts",
+      "accepted",
+      "accept",
+      "will accept"
+    ],
+    "ans": 2,
+    "exp": "提案・要求の動詞（suggest）の後の that節では「(should) + 原形」を用います。"
+  },
+  {
+    "id": 580,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The doctor recommended that she ( ) a complete rest.",
+    "choices": [
+      "takes",
+      "took",
+      "take",
+      "will take"
+    ],
+    "ans": 2,
+    "exp": "recommend の後の that節でも「(should) + 動詞の原形」を用います。"
+  },
+  {
+    "id": 581,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It is essential that every student ( ) the rules.",
+    "choices": [
+      "obeys",
+      "obeyed",
+      "obey",
+      "will obey"
+    ],
+    "ans": 2,
+    "exp": "essential, necessary, important などの後の that節でも「(should) + 原形」を用います。"
+  },
+  {
+    "id": 582,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He demanded that the money ( ) refunded at once.",
+    "choices": [
+      "is",
+      "was",
+      "be",
+      "will be"
+    ],
+    "ans": 2,
+    "exp": "demand の後の that節で受動態になるため「(should) be + 過去分詞」となります。"
+  },
+  {
+    "id": 583,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The committee insisted that the plan ( ) carried out at once.",
+    "choices": [
+      "is",
+      "was",
+      "be",
+      "will be"
+    ],
+    "ans": 2,
+    "exp": "insist（強く主張する）の後の that節でも「(should) + 原形」を用います。"
+  },
+  {
+    "id": 584,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She insisted that she ( ) innocent of the crime.",
+    "choices": [
+      "be",
+      "was",
+      "is",
+      "were"
+    ],
+    "ans": 1,
+    "exp": "「〜であるという事実」を強く主張する文脈では通常の時制（直説法 was）を使います。"
+  },
+  {
+    "id": 585,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I wish I ( ) speak French as fluently as you do.",
+    "choices": [
+      "can",
+      "could",
+      "will",
+      "may"
+    ],
+    "ans": 1,
+    "exp": "現在の事実に反する願望を表す「I wish + 仮定法過去（could）」です。"
+  },
+  {
+    "id": 586,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I wish I ( ) harder when I was in high school.",
+    "choices": [
+      "studied",
+      "had studied",
+      "study",
+      "would study"
+    ],
+    "ans": 1,
+    "exp": "過去の事実に反する後悔を表す「I wish + 仮定法過去完了（had studied）」です。"
+  },
+  {
+    "id": 587,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It ( ) me two hours to finish my homework last night.",
+    "choices": [
+      "spent",
+      "cost",
+      "took",
+      "paid"
+    ],
+    "ans": 2,
+    "exp": "「It takes + 人 + 時間 + to do」で「（人）が〜するのに時間がかかる」を表します。"
+  },
+  {
+    "id": 588,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) three hours reading the novel yesterday.",
+    "choices": [
+      "took",
+      "cost",
+      "spent",
+      "paid"
+    ],
+    "ans": 2,
+    "exp": "人を主語にして「spend + 時間/お金 + (in) doing」の形をとります。"
+  },
+  {
+    "id": 589,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "How much did you ( ) for that smartphone?",
+    "choices": [
+      "cost",
+      "spend",
+      "take",
+      "pay"
+    ],
+    "ans": 3,
+    "exp": "「pay + 金額 + for モノ」で「（モノ）に対して（金額）を支払う」を表します。"
+  },
+  {
+    "id": 590,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Careless driving may ( ) you your life.",
+    "choices": [
+      "spend",
+      "cost",
+      "take",
+      "pay"
+    ],
+    "ans": 1,
+    "exp": "「cost + 人 + 命/健康など」で「（人）に〜を失わせる（犠牲にさせる）」を表します。"
+  },
+  {
+    "id": 591,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "This jacket ( ) me twenty thousand yen.",
+    "choices": [
+      "spent",
+      "cost",
+      "took",
+      "paid"
+    ],
+    "ans": 1,
+    "exp": "モノを主語にして「cost + 人 + 金額」の形をとります。"
+  },
+  {
+    "id": 592,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) a lot of money on books every month.",
+    "choices": [
+      "spends",
+      "costs",
+      "takes",
+      "pays"
+    ],
+    "ans": 0,
+    "exp": "「spend + お金/時間 + on モノ」で「〜にお金（時間）を使う」を表します。"
+  },
+  {
+    "id": 593,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Don't ( ) to me; I know the truth.",
+    "choices": [
+      "lie",
+      "lay",
+      "laid",
+      "lain"
+    ],
+    "ans": 0,
+    "exp": "「嘘をつく」を表す自動詞 lie（lie - lied - lied）です。"
+  },
+  {
+    "id": 594,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) the baby gently on the bed.",
+    "choices": [
+      "lay",
+      "laid",
+      "lied",
+      "lain"
+    ],
+    "ans": 1,
+    "exp": "「〜を横たえる、置く」を表す他動詞 lay の過去形 laid です（lay - laid - laid）。"
+  },
+  {
+    "id": 595,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) down on the grass and looked up at the sky.",
+    "choices": [
+      "laid",
+      "lay",
+      "lied",
+      "lain"
+    ],
+    "ans": 1,
+    "exp": "「横になる」を表す自動詞 lie の過去形は lay です（lie - lay - lain）。"
+  },
+  {
+    "id": 596,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The town ( ) in a valley surrounded by mountains.",
+    "choices": [
+      "lays",
+      "lies",
+      "laid",
+      "lain"
+    ],
+    "ans": 1,
+    "exp": "「（場所・都市などが）位置する、ある」を表す自動詞 lie です。"
+  },
+  {
+    "id": 597,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The hen ( ) an egg every morning.",
+    "choices": [
+      "lies",
+      "lays",
+      "lay",
+      "lain"
+    ],
+    "ans": 1,
+    "exp": "「卵を産む」を表す他動詞 lay です。"
+  },
+  {
+    "id": 598,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He was ( ) on the sofa fast asleep.",
+    "choices": [
+      "laying",
+      "lying",
+      "lied",
+      "laid"
+    ],
+    "ans": 1,
+    "exp": "自動詞 lie の現在分詞形は lying です。"
+  },
+  {
+    "id": 599,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Please ( ) your hand if you have any questions.",
+    "choices": [
+      "rise",
+      "raise",
+      "arise",
+      "arouse"
+    ],
+    "ans": 1,
+    "exp": "「〜を上げる」という他動詞は raise です（raise - raised - raised）。"
+  },
+  {
+    "id": 600,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The sun ( ) in the east and sets in the west.",
+    "choices": [
+      "raises",
+      "rises",
+      "arises",
+      "arouses"
+    ],
+    "ans": 1,
+    "exp": "「上がる、昇る」という自動詞は rise です（rise - rose - risen）。"
+  },
+  {
+    "id": 601,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Prices have ( ) sharply over the past few months.",
+    "choices": [
+      "raised",
+      "risen",
+      "arisen",
+      "aroused"
+    ],
+    "ans": 1,
+    "exp": "自動詞 rise の過去分詞形 risen を使います。"
+  },
+  {
+    "id": 602,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "They are trying to ( ) funds for the charity.",
+    "choices": [
+      "rise",
+      "raise",
+      "arise",
+      "arouse"
+    ],
+    "ans": 1,
+    "exp": "「資金・お金を集める」という意味の他動詞 raise です。"
+  },
+  {
+    "id": 603,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "A serious problem has ( ) regarding the new project.",
+    "choices": [
+      "raised",
+      "risen",
+      "arisen",
+      "aroused"
+    ],
+    "ans": 2,
+    "exp": "問題や困難が「生じる、起こる」を表す自動詞 arise（arise - arose - arisen）です。"
+  },
+  {
+    "id": 604,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "His speech ( ) great interest among the audience.",
+    "choices": [
+      "arose",
+      "aroused",
+      "rose",
+      "risen"
+    ],
+    "ans": 1,
+    "exp": "感情や関心を「呼び起こす、刺激する」という他動詞 arouse です。"
+  },
+  {
+    "id": 605,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Please be ( ) and listen to what I have to say.",
+    "choices": [
+      "sat",
+      "seated",
+      "seating",
+      "sit"
+    ],
+    "ans": 1,
+    "exp": "「座っている」を表すときは「be seated」または「sit」を使います。"
+  },
+  {
+    "id": 606,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She was ( ) next to the window on the train.",
+    "choices": [
+      "sitting",
+      "seating",
+      "sat",
+      "seat"
+    ],
+    "ans": 0,
+    "exp": "自動詞 sit の進行形「was sitting」を使います（was seated も可）。"
+  },
+  {
+    "id": 607,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The stadium can ( ) up to 50,000 spectators.",
+    "choices": [
+      "seat",
+      "sit",
+      "be seated",
+      "sitting"
+    ],
+    "ans": 0,
+    "exp": "他動詞 seat は「（人）を座らせる、収容する」という意味を持ちます。"
+  },
+  {
+    "id": 608,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) himself on the bench in the park.",
+    "choices": [
+      "sat",
+      "seated",
+      "sit",
+      "seating"
+    ],
+    "ans": 1,
+    "exp": "他動詞 seat を用いた「seat oneself（座る）」の形です。"
+  },
+  {
+    "id": 609,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She always ( ) black clothes when she goes to work.",
+    "choices": [
+      "wears",
+      "puts on",
+      "dresses",
+      "takes on"
+    ],
+    "ans": 0,
+    "exp": "「（服などを）身につけている」という状態を表す wear です。"
+  },
+  {
+    "id": 610,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It's cold outside. You'd better ( ) your coat.",
+    "choices": [
+      "wear",
+      "put on",
+      "dress",
+      "have on"
+    ],
+    "ans": 1,
+    "exp": "「（服などを）着る」という動作を表す put on です。"
+  },
+  {
+    "id": 611,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She ( ) her daughter in a warm coat before going out.",
+    "choices": [
+      "wore",
+      "put on",
+      "dressed",
+      "had on"
+    ],
+    "ans": 2,
+    "exp": "「dress + 人 + in 服」で「（人）に服を着せる」を表します。"
+  },
+  {
+    "id": 612,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Get ( ) quickly, or you will be late for school.",
+    "choices": [
+      "worn",
+      "dressed",
+      "put on",
+      "had on"
+    ],
+    "ans": 1,
+    "exp": "「get dressed」で「服を着る、身支度をする」を表します。"
+  },
+  {
+    "id": 613,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He had a strange hat ( ) when I saw him.",
+    "choices": [
+      "on",
+      "in",
+      "with",
+      "at"
+    ],
+    "ans": 0,
+    "exp": "「have + 服 + on」で「〜を身につけている（wear）」を表します。"
+  },
+  {
+    "id": 614,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "You should ( ) your shoes before entering a Japanese house.",
+    "choices": [
+      "put off",
+      "take off",
+      "turn off",
+      "get off"
+    ],
+    "ans": 1,
+    "exp": "「（服や靴を）脱ぐ」を表す take off です。"
+  },
+  {
+    "id": 615,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "My watch is broken; I need to have it ( ).",
+    "choices": [
+      "repair",
+      "repairing",
+      "repaired",
+      "to repair"
+    ],
+    "ans": 2,
+    "exp": "「have + O + 過去分詞」で「Oを〜してもらう（修理してもらう）」を表します。"
+  },
+  {
+    "id": 616,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I had my wallet ( ) on the train yesterday.",
+    "choices": [
+      "steal",
+      "stealing",
+      "stolen",
+      "to steal"
+    ],
+    "ans": 2,
+    "exp": "「have + O + 過去分詞」で「Oを〜される（盗まれる）」という被害の受け身を表します。"
+  },
+  {
+    "id": 617,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She had her hair ( ) at the beauty salon.",
+    "choices": [
+      "cut",
+      "cutting",
+      "to cut",
+      "cuts"
+    ],
+    "ans": 0,
+    "exp": "cut の過去分詞形は cut です（have + O + 過去分詞）。"
+  },
+  {
+    "id": 618,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "You must get your homework ( ) before dinner.",
+    "choices": [
+      "do",
+      "doing",
+      "done",
+      "to do"
+    ],
+    "ans": 2,
+    "exp": "「get + O + 過去分詞」で「Oを〜してしまう、終える」を表します。"
+  },
+  {
+    "id": 619,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I couldn't make myself ( ) in English.",
+    "choices": [
+      "understand",
+      "understanding",
+      "understood",
+      "to understand"
+    ],
+    "ans": 2,
+    "exp": "「make oneself understood」で「自分の言いたいことを理解させる」を表します。"
+  },
+  {
+    "id": 620,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He had to shout to make himself ( ) above the noise.",
+    "choices": [
+      "hear",
+      "hearing",
+      "heard",
+      "to hear"
+    ],
+    "ans": 2,
+    "exp": "「make oneself heard」で「自分の声を（人に）聞こえさせる」を表します。"
+  },
+  {
+    "id": 621,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "She made her presence ( ) at the meeting.",
+    "choices": [
+      "feel",
+      "feeling",
+      "felt",
+      "to feel"
+    ],
+    "ans": 2,
+    "exp": "「make one's presence felt」で「存在感を示す（感じさせる）」を表します。"
+  },
+  {
+    "id": 622,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The teacher made the students ( ) the poem by heart.",
+    "choices": [
+      "learn",
+      "learned",
+      "learning",
+      "to learn"
+    ],
+    "ans": 0,
+    "exp": "使役動詞 make + O + 原形不定詞で「Oに無理やり〜させる」を表します。"
+  },
+  {
+    "id": 623,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The students were made ( ) the poem by heart.",
+    "choices": [
+      "learn",
+      "learned",
+      "learning",
+      "to learn"
+    ],
+    "ans": 3,
+    "exp": "使役動詞 make が受動態になると、原形不定詞の前に to が復活します。"
+  },
+  {
+    "id": 624,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I'll get my brother ( ) my computer.",
+    "choices": [
+      "fix",
+      "fixed",
+      "fixing",
+      "to fix"
+    ],
+    "ans": 3,
+    "exp": "「get + 人 + to do」で「（人）に〜してもらう」を表します（make/have は原形）。"
+  },
+  {
+    "id": 625,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I saw him ( ) the building a few minutes ago.",
+    "choices": [
+      "enter",
+      "entered",
+      "to enter",
+      "enters"
+    ],
+    "ans": 0,
+    "exp": "知覚動詞 see + O + 原形不定詞で「Oが〜するのを見る」を表します。"
+  },
+  {
+    "id": 626,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He was seen ( ) the building a few minutes ago.",
+    "choices": [
+      "enter",
+      "entered",
+      "to enter",
+      "enters"
+    ],
+    "ans": 2,
+    "exp": "知覚動詞が受動態になると「be seen to do」の形になります。"
+  },
+  {
+    "id": 627,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I felt the house ( ) slightly during the earthquake.",
+    "choices": [
+      "shake",
+      "shook",
+      "shaken",
+      "to shake"
+    ],
+    "ans": 0,
+    "exp": "知覚動詞 feel + O + 原形不定詞（または現在分詞）の形をとります。"
+  },
+  {
+    "id": 628,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I heard my name ( ) from behind.",
+    "choices": [
+      "call",
+      "calling",
+      "called",
+      "to call"
+    ],
+    "ans": 2,
+    "exp": "O（my name）が「呼ばれる」という受動関係なので過去分詞 called を使います。"
+  },
+  {
+    "id": 629,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We found the door ( ) when we got home.",
+    "choices": [
+      "lock",
+      "locking",
+      "locked",
+      "to lock"
+    ],
+    "ans": 2,
+    "exp": "「find + O + 過去分詞」で「Oが〜されているのに気づく」を表します。"
+  },
+  {
+    "id": 630,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Don't leave the water ( ) while brushing your teeth.",
+    "choices": [
+      "run",
+      "running",
+      "ran",
+      "to run"
+    ],
+    "ans": 1,
+    "exp": "「leave + O + 現在分詞」で「Oを〜したままにしておく」を表します。"
+  },
+  {
+    "id": 631,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "Please keep me ( ) of how things are going.",
+    "choices": [
+      "inform",
+      "informing",
+      "informed",
+      "to inform"
+    ],
+    "ans": 2,
+    "exp": "「keep + O + 過去分詞」で「Oを〜された状態に保つ（私に知らせ続けて）」を表します。"
+  },
+  {
+    "id": 632,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I found ( ) difficult to solve the problem alone.",
+    "choices": [
+      "it",
+      "that",
+      "this",
+      "what"
+    ],
+    "ans": 0,
+    "exp": "形式目的語 it をとる「find it + 形容詞 + to do」の構文です。"
+  },
+  {
+    "id": 633,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "The rumor ( ) to be true after all.",
+    "choices": [
+      "turned out",
+      "found out",
+      "worked out",
+      "made out"
+    ],
+    "ans": 0,
+    "exp": "「turn out (to be) 〜」で「（結局）〜であると判明する」を表します。"
+  },
+  {
+    "id": 634,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It ( ) out that he was the culprit.",
+    "choices": [
+      "turned",
+      "found",
+      "worked",
+      "made"
+    ],
+    "ans": 0,
+    "exp": "「It turns out that 〜」で「〜ということが判明する」を表します。"
+  },
+  {
+    "id": 635,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I happened ( ) meet an old friend at the station.",
+    "choices": [
+      "to",
+      "for",
+      "at",
+      "with"
+    ],
+    "ans": 0,
+    "exp": "「happen to do」で「たまたま〜する」を表します。"
+  },
+  {
+    "id": 636,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It ( ) that I had left my wallet at home.",
+    "choices": [
+      "happened",
+      "occurred",
+      "turned",
+      "seemed"
+    ],
+    "ans": 0,
+    "exp": "「It happens that 〜」で「たまたま〜する」を表します。"
+  },
+  {
+    "id": 637,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "A good idea suddenly ( ) to me.",
+    "choices": [
+      "occurred",
+      "happened",
+      "appeared",
+      "seemed"
+    ],
+    "ans": 0,
+    "exp": "「(アイデアなどが) occur to 人」で「（人）の心に浮かぶ」を表します。"
+  },
+  {
+    "id": 638,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "It never ( ) to me that he might be lying.",
+    "choices": [
+      "occurred",
+      "happened",
+      "appeared",
+      "thought"
+    ],
+    "ans": 0,
+    "exp": "「It occurs to 人 that 〜」で「〜ということが（人）の頭に浮かぶ」を表します。"
+  },
+  {
+    "id": 639,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "He ( ) to have been rich when he was young.",
+    "choices": [
+      "seems",
+      "seemed",
+      "is seemed",
+      "was seemed"
+    ],
+    "ans": 0,
+    "exp": "現在の推量（seems）＋それ以前の出来事（to have p.p.）の完了不定詞の形です。"
+  },
+  {
+    "id": 640,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "We are looking forward to ( ) you at the party.",
+    "choices": [
+      "see",
+      "seeing",
+      "seen",
+      "be seen"
+    ],
+    "ans": 1,
+    "exp": "「look forward to doing」の to は前置詞なので後ろは動名詞になります。"
+  },
+  {
+    "id": 641,
+    "cat": "verb",
+    "catName": "動詞の語法 (#515~641)",
+    "q": "I am looking forward to ( ) from you soon.",
+    "choices": [
+      "hear",
+      "hearing",
+      "heard",
+      "be heard"
+    ],
+    "ans": 1,
+    "exp": "「look forward to hearing from you」で「お返事を楽しみにしています」を表します。"
+  }
+];
+
+let currentQuiz = [];
+let currentIndex = 0;
+let score = 0;
+let wrongQuestions = [];
+
+document.querySelectorAll('input[name="category"]').forEach(radio => {
+  radio.addEventListener('change', (e) => {
+    const box = document.getElementById('custom-range-box');
+    if (e.target.value === 'custom') {
+      box.classList.remove('hidden');
+    } else {
+      box.classList.add('hidden');
+    }
+  });
+});
+
+function shuffle(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz(customList = null) {
+  if (customList) {
+    currentQuiz = shuffle(customList);
+  } else {
+    const cat = document.querySelector('input[name="category"]:checked').value;
+    const countVal = document.querySelector('input[name="count"]:checked').value;
+    const orderVal = document.querySelector('input[name="order"]:checked').value;
+
+    let filtered = [];
+    if (cat === 'all') {
+      filtered = [...questions];
+    } else if (cat === 'custom') {
+      const s = parseInt(document.getElementById('start-id').value) || 327;
+      const e = parseInt(document.getElementById('end-id').value) || 641;
+      filtered = questions.filter(q => q.id >= s && q.id <= e);
+      if (filtered.length === 0) {
+        alert('指定された範囲に問題が見つかりませんでした。');
+        return;
+      }
+    } else {
+      filtered = questions.filter(q => q.cat === cat);
+    }
+
+    if (orderVal === 'random') {
+      filtered = shuffle(filtered);
+    }
+
+    if (countVal !== 'all') {
+      filtered = filtered.slice(0, parseInt(countVal));
+    }
+    currentQuiz = filtered;
+  }
+
+  currentIndex = 0;
+  score = 0;
+  wrongQuestions = [];
+
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = currentQuiz[currentIndex];
+  document.getElementById('progress-text').textContent = `第 ${currentIndex + 1} 問 / ${currentQuiz.length} 問`;
+  document.getElementById('category-tag').textContent = `${q.catName} - No.${q.id}`;
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('explanation').classList.add('hidden');
+  document.getElementById('next-btn').classList.add('hidden');
+
+  const choicesDiv = document.getElementById('choices');
+  choicesDiv.innerHTML = '';
+
+  q.choices.forEach((choice, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = `${idx + 1}. ${choice}`;
+    btn.onclick = () => selectAnswer(idx, btn);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(selectedIdx, btn) {
+  const q = currentQuiz[currentIndex];
+  const buttons = document.querySelectorAll('.choice-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  if (selectedIdx === q.ans) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    buttons[q.ans].classList.add('correct');
+    wrongQuestions.push(q);
+  }
+
+  const expDiv = document.getElementById('explanation');
+  expDiv.innerHTML = `<strong>【解説】</strong><br>${q.exp}`;
+  expDiv.classList.remove('hidden');
+
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.textContent = currentIndex + 1 < currentQuiz.length ? '次の問題へ' : '結果を見る';
+  nextBtn.classList.remove('hidden');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex < currentQuiz.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  document.getElementById('score-box').textContent = `${score} / ${currentQuiz.length}`;
+
+  const retryBtn = document.getElementById('retry-wrong-btn');
+  const reviewSection = document.getElementById('review-section');
+  const reviewList = document.getElementById('review-list');
+
+  if (wrongQuestions.length === 0) {
+    retryBtn.classList.add('hidden');
+    reviewSection.classList.add('hidden');
+  } else {
+    retryBtn.classList.remove('hidden');
+    reviewSection.classList.remove('hidden');
+    reviewList.innerHTML = '';
+    wrongQuestions.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'review-item';
+      div.innerHTML = `
+        <div class="badge">${q.catName} - No.${q.id}</div>
+        <div style="font-weight:bold; margin-bottom:6px;">${q.q}</div>
+        <div style="color:var(--correct); font-weight:bold; margin-bottom:6px;">正解：${q.choices[q.ans]}</div>
+        <div style="font-size:0.9rem; color:var(--muted);">${q.exp}</div>
+      `;
+      reviewList.appendChild(div);
+    });
+  }
+}
+
+function retryWrong() {
+  startQuiz(wrongQuestions);
+}
+
+function resetToSetup() {
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

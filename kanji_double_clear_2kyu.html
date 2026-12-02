@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>常用漢字ダブルクリア 2級（第57〜59回）フラッシュカード</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --highlight: #dc2626;
+    --highlight-bg: #fef2f2;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  select, button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  select:hover, button:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 32px 24px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .badge {
+    background: #eff6ff;
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+  }
+  .sentence-box {
+    font-size: 1.6rem;
+    line-height: 1.8;
+    font-weight: 500;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--border);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .katakana {
+    color: var(--highlight);
+    background: var(--highlight-bg);
+    font-weight: 700;
+    padding: 2px 6px;
+    margin: 0 2px;
+    border-radius: 6px;
+    border-bottom: 2px solid var(--highlight);
+  }
+  .answer-area {
+    position: relative;
+    min-height: 120px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s;
+  }
+  .answer-area:hover {
+    border-color: #94a3b8;
+  }
+  .answer-area.hidden .answer-content {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .answer-mask {
+    position: absolute;
+    inset: 0;
+    background: #e2e8f0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    transition: opacity 0.15s;
+  }
+  .answer-area:not(.hidden) .answer-mask {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .answer-content {
+    text-align: center;
+    transition: opacity 0.15s;
+  }
+  .kanji {
+    font-size: 2.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .meaning {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+  .nav-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 12px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px;
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+  .btn-secondary {
+    font-weight: 600;
+    padding: 14px;
+  }
+  .hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  kbd {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 520px) {
+    .sentence-box { font-size: 1.35rem; }
+    .kanji { font-size: 2.1rem; }
+    .nav-buttons { grid-template-columns: 1fr 1fr; }
+    .btn-primary { grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>常用漢字ダブルクリア 2級</h1>
+    <div class="controls">
+      <select id="setSelect" aria-label="出題範囲">
+        <option value="ALL">すべて（全126問）</option>
+        <option value="第57回 練習A">第57回 練習A（21問）</option>
+        <option value="第57回 練習B">第57回 練習B（21問）</option>
+        <option value="第58回 練習A">第58回 練習A（21問）</option>
+        <option value="第58回 練習B">第58回 練習B（21問）</option>
+        <option value="第59回 練習A">第59回 練習A（21問）</option>
+        <option value="第59回 練習B">第59回 練習B（21問）</option>
+      </select>
+      <button id="shuffleBtn" type="button">シャッフル: OFF</button>
+    </div>
+  </header>
+
+  <main class="card">
+    <div class="meta">
+      <span class="badge" id="badgeText">第57回 練習A - ①</span>
+      <span id="progressText">1 / 126</span>
+    </div>
+
+    <div class="sentence-box" id="sentenceBox"></div>
+
+    <div class="answer-area hidden" id="answerArea" role="button" tabindex="0" aria-label="解答を表示">
+      <div class="answer-mask">クリック または Space で解答を表示</div>
+      <div class="answer-content">
+        <div class="kanji" id="kanjiText"></div>
+        <div class="meaning" id="meaningText"></div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button type="button" class="btn-secondary" id="prevBtn">← 前へ</button>
+      <button type="button" class="btn-secondary" id="toggleBtn">解答表示</button>
+      <button type="button" class="btn-primary" id="nextBtn">次へ (Enter) →</button>
+    </div>
+  </main>
+
+  <div class="hint">
+    ショートカット: <kbd>Enter</kbd> / <kbd>→</kbd> で次の問題へ、 <kbd>Space</kbd> で目隠しの開閉、 <kbd>←</kbd> で前の問題へ
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"set": "第57回 練習A", "num": 1, "sentence": "教科書で【ハイカイ】の世界に触れる。", "answer": "俳諧", "meaning": "はいく・連句の総称"}, {"set": "第57回 練習A", "num": 2, "sentence": "お正月は神社に【サンケイ】する。", "answer": "参詣", "meaning": "神仏におまいりに行くこと"}, {"set": "第57回 練習A", "num": 3, "sentence": "【ショセン】はかなわぬ夢だ。", "answer": "所詮", "meaning": "つまるところ・結局"}, {"set": "第57回 練習A", "num": 4, "sentence": "その事実は【ダレ】も知らない。", "answer": "誰", "meaning": "不定称の人称代名詞"}, {"set": "第57回 練習A", "num": 5, "sentence": "六十にして【テイカン】の境地に達する。", "answer": "諦観", "meaning": "あきらめ悟ること"}, {"set": "第57回 練習A", "num": 6, "sentence": "探偵が事件の【ナゾ】を解く。", "answer": "謎", "meaning": "正体がはっきりしないこと"}, {"set": "第57回 練習A", "num": 7, "sentence": "夜中に突然の【フホウ】が届く。", "answer": "訃報", "meaning": "死亡のしらせ"}, {"set": "第57回 練習A", "num": 8, "sentence": "奇抜な【フウボウ】をした人に出会う。", "answer": "風貌", "meaning": "姿かたち"}, {"set": "第57回 練習A", "num": 9, "sentence": "応募券をはがきに【チョウフ】する。", "answer": "貼付", "meaning": "はりつけること"}, {"set": "第57回 練習A", "num": 10, "sentence": "江戸時代にはよく【トバ】が開かれた。", "answer": "賭場", "meaning": "ばくちば"}, {"set": "第57回 練習A", "num": 11, "sentence": "【ワイロ】を受け取ることは罪になる。", "answer": "賄賂", "meaning": "不正な意図で他人に金品を贈与すること"}, {"set": "第57回 練習A", "num": 12, "sentence": "悪いうわさを【イッシュウ】する。", "answer": "一蹴", "meaning": "すげなく、はねつけること"}, {"set": "第57回 練習A", "num": 13, "sentence": "十年前の【シッソウ】者が見つかる。", "answer": "失踪", "meaning": "行方をくらますこと"}, {"set": "第57回 練習A", "num": 14, "sentence": "昏睡状態から【カクセイ】する。", "answer": "覚醒", "meaning": "目をさますこと"}, {"set": "第57回 練習A", "num": 15, "sentence": "週末は【ショウチュウ】で晩酌をする。", "answer": "焼酎", "meaning": "蒸留酒のひとつ"}, {"set": "第57回 練習A", "num": 16, "sentence": "専務を社長の【アトガマ】に据える。", "answer": "後釜", "meaning": "前任者の代わりにつく地位や人"}, {"set": "第57回 練習A", "num": 17, "sentence": "古都【カマクラ】をたずねて歩く。", "answer": "鎌倉", "meaning": "神奈川県南東部にある市"}, {"set": "第57回 練習A", "num": 18, "sentence": "【キンシュウ】の候が待ち遠しい。", "answer": "錦秋", "meaning": "紅葉がにしきのように美しくなるあき"}, {"set": "第57回 練習A", "num": 19, "sentence": "ピアノの【ケンバン】の上を猫が歩く。", "answer": "鍵盤", "meaning": "ピアノ・オルガンなどの指先で押す部分"}, {"set": "第57回 練習A", "num": 20, "sentence": "裁判長が【キンコ】刑を言い渡す。", "answer": "禁錮", "meaning": "刑務所に拘置するだけで定役を科さない刑"}, {"set": "第57回 練習A", "num": 21, "sentence": "金物屋に【ナベ】を買いに行く。", "answer": "鍋", "meaning": "食べ物を煮たきする器"}, {"set": "第57回 練習B", "num": 1, "sentence": "この音楽は【カイチョウ】の妙といえる。", "answer": "諧調", "meaning": "整ったちょうし"}, {"set": "第57回 練習B", "num": 2, "sentence": "友人は古代史に【ゾウケイ】が深い。", "answer": "造詣", "meaning": "学問・芸術などに深く通じていること"}, {"set": "第57回 練習B", "num": 3, "sentence": "あれこれ【センサク】しない方がいい。", "answer": "詮索", "meaning": "細かいところまでしらべ求めること"}, {"set": "第57回 練習B", "num": 4, "sentence": "群衆の【ダレカレ】無しに声をかける。", "answer": "誰彼", "meaning": "あの人この人"}, {"set": "第57回 練習B", "num": 5, "sentence": "ゲーテの文学は【テイネン】の文学だ。", "answer": "諦念", "meaning": "道りをわきまえて悟る心・あきらめの気持ち"}, {"set": "第57回 練習B", "num": 6, "sentence": "彼はたいそう【ナゾ】めいた人物だ。", "answer": "謎（めいた）", "meaning": "不可解なところがあること"}, {"set": "第57回 練習B", "num": 7, "sentence": "思いがけない人の【フイン】に接する。", "answer": "訃音", "meaning": "死亡のしらせ"}, {"set": "第57回 練習B", "num": 8, "sentence": "めざましい【ヘンボウ】に目を見張る。", "answer": "変貌", "meaning": "姿・様子がかわること"}, {"set": "第57回 練習B", "num": 9, "sentence": "医師から【イッチョウ】の薬をもらう。", "answer": "一貼", "meaning": "「ちょう」は薬の包みを数える単位"}, {"set": "第57回 練習B", "num": 10, "sentence": "違法な【トバク】を取り締まる。", "answer": "賭博", "meaning": "金銭などをかけて勝負を争う遊戯"}, {"set": "第57回 練習B", "num": 11, "sentence": "【ワイロ】を受け取ることは罪になる。", "answer": "賄賂", "meaning": "不正な意図で他人に金品を贈与すること"}, {"set": "第57回 練習B", "num": 12, "sentence": "サッカーのことを【シュウキュウ】という。", "answer": "蹴球", "meaning": "サッカー"}, {"set": "第57回 練習B", "num": 13, "sentence": "【ソウセキ】を手がかりに犯人を捜す。", "answer": "踪跡", "meaning": "あしあと・あとかた"}, {"set": "第57回 練習B", "num": 14, "sentence": "世人を【ケイセイ】するために尽力する。", "answer": "警醒", "meaning": "けいこくを与えて人の迷いをさますこと"}, {"set": "第57回 練習B", "num": 15, "sentence": "週末は【ショウチュウ】で晩酌をする。", "answer": "焼酎", "meaning": "蒸留酒のひとつ"}, {"set": "第57回 練習B", "num": 16, "sentence": "豪華な【カマメシ】が食卓に並ぶ。", "answer": "釜飯", "meaning": "具材と米を小さなかまに入れて炊き込んだりょうり"}, {"set": "第57回 練習B", "num": 17, "sentence": "【カマ】を使って草を刈る。", "answer": "鎌", "meaning": "草や芝などを刈るのに用いる道具"}, {"set": "第57回 練習B", "num": 18, "sentence": "【キンイ】玉食の生活など望まない。", "answer": "錦衣", "meaning": "ぜいたくな生活をすること"}, {"set": "第57回 練習B", "num": 19, "sentence": "【カギアナ】にキーをさして回す。", "answer": "鍵穴", "meaning": "かぎを差し入れるために錠にあけたあな"}, {"set": "第57回 練習B", "num": 20, "sentence": "裁判長が【キンコ】刑を言い渡す。", "answer": "禁錮", "meaning": "刑務所に拘置するだけで定役を科さない刑"}, {"set": "第57回 練習B", "num": 21, "sentence": "【ナベリョウリ】をみんなで食べる。", "answer": "鍋料理", "meaning": "なべのまま卓上に載せ煮ながら食べるりょうり"}, {"set": "第58回 練習A", "num": 1, "sentence": "政治家が評論家の【コウジ】となる。", "answer": "好餌", "meaning": "簡単に人の犠牲になるもの"}, {"set": "第58回 練習A", "num": 2, "sentence": "おみやげに【センベイ】を買っていく。", "answer": "煎餅", "meaning": "干菓子の一種"}, {"set": "第58回 練習A", "num": 3, "sentence": "豊富な【モ】ち【ゴマ】を駆使する。", "answer": "持ち駒", "meaning": "いつでも活用できる人や物"}, {"set": "第58回 練習A", "num": 4, "sentence": "【ケイガイカ】した法律を改める。", "answer": "形骸化", "meaning": "外けいだけが残った状態になること"}, {"set": "第58回 練習A", "num": 5, "sentence": "東北の【コサツ】、中尊寺を訪れる。", "answer": "古刹", "meaning": "由緒のあるふるい寺"}, {"set": "第58回 練習A", "num": 6, "sentence": "不正によりメダルを【ハクダツ】される。", "answer": "剝奪", "meaning": "はがしうばうこと"}, {"set": "第58回 練習A", "num": 7, "sentence": "新しい文明が【ボッコウ】する。", "answer": "勃興", "meaning": "にわかに勢いが強くなること"}, {"set": "第58回 練習A", "num": 8, "sentence": "夏休みに【シンセキ】の家へ遊びに行く。", "answer": "親戚", "meaning": "しんるい"}, {"set": "第58回 練習A", "num": 9, "sentence": "お歳暮の品を【チョウダイ】する。", "answer": "頂戴", "meaning": "もらうことの謙譲語"}, {"set": "第58回 練習A", "num": 10, "sentence": "若【ダンナ】が旅館を切り盛りする。", "answer": "旦那", "meaning": "主人"}, {"set": "第58回 練習A", "num": 11, "sentence": "【ザンシン】なアイディアを求める。", "answer": "斬新", "meaning": "趣向のきわだってあたらしいこと"}, {"set": "第58回 練習A", "num": 12, "sentence": "名誉【キソン】で訴える。", "answer": "毀損", "meaning": "傷をつけること"}, {"set": "第58回 練習A", "num": 13, "sentence": "【カンコク】料理のレストランへ行く。", "answer": "韓国", "meaning": "朝鮮半島の南部にある、大かん民こくの略称"}, {"set": "第58回 練習A", "num": 14, "sentence": "【ガクカンセツ】に痛みを生じる。", "answer": "顎関節", "meaning": "あごのかんせつ"}, {"set": "第58回 練習A", "num": 15, "sentence": "【ヒゴロ】の努力が実を結ぶ。", "answer": "日頃", "meaning": "平生・ふだん"}, {"set": "第58回 練習A", "num": 16, "sentence": "【キュウス】に熱い湯を注ぐ。", "answer": "急須", "meaning": "茶を煎じるための取っ手の付いた容器"}, {"set": "第58回 練習A", "num": 17, "sentence": "身辺の【セイトン】を心掛ける。", "answer": "整頓", "meaning": "きちんとかたづけること"}, {"set": "第58回 練習A", "num": 18, "sentence": "練習後におにぎりを【ホオバ】る。", "answer": "頰張る", "meaning": "口いっぱいに食べ物を入れる"}, {"set": "第58回 練習A", "num": 19, "sentence": "心よりご【メイフク】をお祈りします。", "answer": "冥福", "meaning": "あの世での幸ふく"}, {"set": "第58回 練習A", "num": 20, "sentence": "【アテサキ】をはがきに丁寧に書く。", "answer": "宛先", "meaning": "あてなの場所"}, {"set": "第58回 練習A", "num": 21, "sentence": "【ゴイ】力がなく、表現が拙い。", "answer": "語彙", "meaning": "ある範囲のことばの集まり"}, {"set": "第58回 練習B", "num": 1, "sentence": "チョウがクモの【エジキ】になる。", "answer": "餌食", "meaning": "えさとしてくわれるもの"}, {"set": "第58回 練習B", "num": 2, "sentence": "あらゆる考えが【ガベイ】に帰す。", "answer": "画餅", "meaning": "計画等の実現ができず苦労がむだになる"}, {"set": "第58回 練習B", "num": 3, "sentence": "将棋の【コマ】の動かし方を教わる。", "answer": "駒", "meaning": "将棋で使う五角形の小さな木片"}, {"set": "第58回 練習B", "num": 4, "sentence": "虫の【シガイ】を処分する。", "answer": "死骸", "meaning": "人や動物のしんだ後の肉体"}, {"set": "第58回 練習B", "num": 5, "sentence": "【セツナ】的な生き方を改める。", "answer": "刹那", "meaning": "きわめて短い時間"}, {"set": "第58回 練習B", "num": 6, "sentence": "熊の【ハクセイ】を展示する。", "answer": "剝製", "meaning": "動物の皮をはぎ、生きている形に擬して作ること"}, {"set": "第58回 練習B", "num": 7, "sentence": "組織の覇権争いが【ボッパツ】する。", "answer": "勃発", "meaning": "にわかに起こること"}, {"set": "第58回 練習B", "num": 8, "sentence": "私と彼とは実は【エンセキ】にあたる。", "answer": "遠戚", "meaning": "とおいしんるい"}, {"set": "第58回 練習B", "num": 9, "sentence": "女王の【タイカン】式に出席する。", "answer": "戴冠", "meaning": "帝王が即位後初めておうかんを受けて頭にいただくこと"}, {"set": "第58回 練習B", "num": 10, "sentence": "避暑地で有名な【ナス】高原。", "answer": "那須", "meaning": "栃木県北東部の地域"}, {"set": "第58回 練習B", "num": 11, "sentence": "時代劇で武士が敵を【ザンサツ】する。", "answer": "斬殺", "meaning": "きりころすこと"}, {"set": "第58回 練習B", "num": 12, "sentence": "彼の評価は【キヨ】が相半ばする。", "answer": "毀誉", "meaning": "そしることとほめることが半半であること"}, {"set": "第58回 練習B", "num": 13, "sentence": "【カンコク】料理のレストランへ行く。", "answer": "韓国", "meaning": "朝鮮半島の南部にある、大かん民こくの略称"}, {"set": "第58回 練習B", "num": 14, "sentence": "口を開けすぎて【アゴ】がはずれる。", "answer": "顎", "meaning": "口の上下にある物をたべたり声を出すのに使う器官"}, {"set": "第58回 練習B", "num": 15, "sentence": "【コロア】いを見計らってお茶を出す。", "answer": "頃合い", "meaning": "適当な程度"}, {"set": "第58回 練習B", "num": 16, "sentence": "参加するには申し込みが【ヒッス】だ。", "answer": "必須", "meaning": "かならずいること"}, {"set": "第58回 練習B", "num": 17, "sentence": "彼は流行に無【トンチャク】だ。", "answer": "頓着", "meaning": "深く心に掛けること"}, {"set": "第58回 練習B", "num": 18, "sentence": "【ホオボネ】の傷が完治する。", "answer": "頰骨", "meaning": "ほおの上方の突出部を占めているほね"}, {"set": "第58回 練習B", "num": 19, "sentence": "観客の拍手は役者【ミョウリ】に尽きる。", "answer": "冥利", "meaning": "その立場の者としてこの上なく幸せと思う"}, {"set": "第58回 練習B", "num": 20, "sentence": "友人に【ア】てて手紙を書く。", "answer": "宛てて", "meaning": "手紙などを差し向ける"}, {"set": "第58回 練習B", "num": 21, "sentence": "研究会の【イホウ】を読ませてもらう。", "answer": "彙報", "meaning": "分類して集めたほうこく"}, {"set": "第59回 練習A", "num": 1, "sentence": "大観衆を前に【イシュク】する。", "answer": "萎縮", "meaning": "元気がなくなること"}, {"set": "第59回 練習A", "num": 2, "sentence": "【カレツ】な生存競争を生き抜く。", "answer": "苛烈", "meaning": "厳しく激しいこと"}, {"set": "第59回 練習A", "num": 3, "sentence": "【ズガイコツ】の難手術は成功した。", "answer": "頭蓋骨", "meaning": "あたまのほね"}, {"set": "第59回 練習A", "num": 4, "sentence": "義理と人情との間で【カットウ】する。", "answer": "葛藤", "meaning": "心中の相反する方向の選択に迷う状態"}, {"set": "第59回 練習A", "num": 5, "sentence": "寒風に体の【シン】まで冷えきる。", "answer": "芯", "meaning": "物の真ん中"}, {"set": "第59回 練習A", "num": 6, "sentence": "【フジダナ】で有名な寺を訪ねる。", "answer": "藤棚", "meaning": "観賞用にフジのはなを垂れ下げるために作ったたな"}, {"set": "第59回 練習A", "num": 7, "sentence": "【インペイ】工作に加担しない。", "answer": "隠蔽", "meaning": "目につかないように覆いかくすこと"}, {"set": "第59回 練習A", "num": 8, "sentence": "うそつきは誰からも【ケイベツ】される。", "answer": "軽蔑", "meaning": "かろんじさげすむこと"}, {"set": "第59回 練習A", "num": 9, "sentence": "この人はまさに【シュツラン】の誉れだ。", "answer": "出藍", "meaning": "弟子が師よりもまさっていることのたとえ"}, {"set": "第59回 練習A", "num": 10, "sentence": "【ドウクツ】内で壁画が発見される。", "answer": "洞窟", "meaning": "ほらあな"}, {"set": "第59回 練習A", "num": 11, "sentence": "美しい【ビンセン】に手紙を書く。", "answer": "便箋", "meaning": "手紙を書くための用紙"}, {"set": "第59回 練習A", "num": 12, "sentence": "ご飯がおいしくて【ハシ】が進む。", "answer": "箸", "meaning": "食事などで物を挟み取るのに用いる細長い二本の棒"}, {"set": "第59回 練習A", "num": 13, "sentence": "山荘に【ロウジョウ】して執筆にふける。", "answer": "籠城", "meaning": "家の内に引きこもって外に出ないこと"}, {"set": "第59回 練習A", "num": 14, "sentence": "失敗して観客の【バセイ】を浴びる。", "answer": "罵声", "meaning": "ののしり騒ぐこえ"}, {"set": "第59回 練習A", "num": 15, "sentence": "【コケツ】に入らずんばこじを得ず。", "answer": "虎穴", "meaning": "危険を冒さなければ成功を収めることはできないということ"}, {"set": "第59回 練習A", "num": 16, "sentence": "普段はよく【センチャ】を飲む。", "answer": "煎茶", "meaning": "ちゃの葉をせんじだすこと。またその葉"}, {"set": "第59回 練習A", "num": 17, "sentence": "誰にも【エンコン】を抱いたりしない。", "answer": "怨恨", "meaning": "うらむこと"}, {"set": "第59回 練習A", "num": 18, "sentence": "【シイテキ】な解釈を避ける。", "answer": "恣意的", "meaning": "思いつくままに行動するさま"}, {"set": "第59回 練習A", "num": 19, "sentence": "【ケッコン】を残した犯人を追う。", "answer": "血痕", "meaning": "ちのついたあと"}, {"set": "第59回 練習A", "num": 20, "sentence": "有名人の【ソウシン】術をまねる。", "answer": "痩身", "meaning": "やせた体"}, {"set": "第59回 練習A", "num": 21, "sentence": "胃【カイヨウ】を患って入院する。", "answer": "潰瘍", "meaning": "皮膚や粘膜の一部がただれくずれること"}, {"set": "第59回 練習B", "num": 1, "sentence": "あまりの暑さに気力も【ナ】える。", "answer": "萎える", "meaning": "気力・体力がぬけて、ぐったりすること"}, {"set": "第59回 練習B", "num": 2, "sentence": "【カセイ】は虎よりも猛なり。", "answer": "苛政", "meaning": "かこくなせいじはトラよりおそろしい"}, {"set": "第59回 練習B", "num": 3, "sentence": "地震発生の【ガイゼンセイ】を探る。", "answer": "蓋然性", "meaning": "そうなるだろうと推定される可能せい"}, {"set": "第59回 練習B", "num": 4, "sentence": "【クズユ】を飲んで体が温まる。", "answer": "葛湯", "meaning": "くず粉に砂糖をまぜ、おゆを注いでかきまぜた食べ物"}, {"set": "第59回 練習B", "num": 5, "sentence": "寒風に体の【シン】まで冷えきる。", "answer": "芯", "meaning": "物の真ん中"}, {"set": "第59回 練習B", "num": 6, "sentence": "はなの盛りに【トウカ】の宴が開かれる。", "answer": "藤花", "meaning": "フジのはな"}, {"set": "第59回 練習B", "num": 7, "sentence": "黒いフィルムで光線を【シャヘイ】する。", "answer": "遮蔽", "meaning": "覆いをして他から見えなくすること"}, {"set": "第59回 練習B", "num": 8, "sentence": "他人を【ベッシ】してはいけない。", "answer": "蔑視", "meaning": "さげすんで見ること"}, {"set": "第59回 練習B", "num": 9, "sentence": "【カンラン】とはキャベツのことをいう。", "answer": "甘藍", "meaning": "葉牡丹の別称・キャベツ"}, {"set": "第59回 練習B", "num": 10, "sentence": "窃盗団の【ソウクツ】に捜査の手が入る。", "answer": "巣窟", "meaning": "悪者などのかくれが"}, {"set": "第59回 練習B", "num": 11, "sentence": "大事なところに【フセン】をつける。", "answer": "付箋", "meaning": "目印のために貼りつける小さな紙"}, {"set": "第59回 練習B", "num": 12, "sentence": "【ワ】り【バシ】は主に間伐材から作る。", "answer": "割り箸", "meaning": "使う際に二つにわる白木のはし"}, {"set": "第59回 練習B", "num": 13, "sentence": "お盆に【トウロウ】流しが行われる。", "answer": "灯籠", "meaning": "中にともし火を入れて使う照明用具"}, {"set": "第59回 練習B", "num": 14, "sentence": "人を【バトウ】しても何も解決しない。", "answer": "罵倒", "meaning": "激しくののしること"}, {"set": "第59回 練習B", "num": 15, "sentence": "【コシ】眈々と攻撃の機会を狙う。", "answer": "虎視", "meaning": "油断なく機会をうかがうこと"}, {"set": "第59回 練習B", "num": 16, "sentence": "漢方医が【センヤク】を処方する。", "answer": "煎薬", "meaning": "せんじぐすり"}, {"set": "第59回 練習B", "num": 17, "sentence": "【オンネン】をついに晴らす時がきた。", "answer": "怨念", "meaning": "うらみの思い"}, {"set": "第59回 練習B", "num": 18, "sentence": "【ホウシ】な生活態度を改める。", "answer": "放恣", "meaning": "気ままでしまりのないこと"}, {"set": "第59回 練習B", "num": 19, "sentence": "刑事が犯行の【コンセキ】を探す。", "answer": "痕跡", "meaning": "あとかた"}, {"set": "第59回 練習B", "num": 20, "sentence": "生活習慣を見直して健康的に【ヤ】せる。", "answer": "痩せる", "meaning": "体の肉が落ち細くなる"}, {"set": "第59回 練習B", "num": 21, "sentence": "検診で【シュヨウ】が見つかる。", "answer": "腫瘍", "meaning": "組織の病的増殖物"}];
+
+let currentList = [...ALL_QUESTIONS];
+let currentIndex = 0;
+let isShuffled = false;
+
+const setSelect = document.getElementById('setSelect');
+const shuffleBtn = document.getElementById('shuffleBtn');
+const badgeText = document.getElementById('badgeText');
+const progressText = document.getElementById('progressText');
+const sentenceBox = document.getElementById('sentenceBox');
+const answerArea = document.getElementById('answerArea');
+const kanjiText = document.getElementById('kanjiText');
+const meaningText = document.getElementById('meaningText');
+const prevBtn = document.getElementById('prevBtn');
+const toggleBtn = document.getElementById('toggleBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function formatSentence(raw) {
+  return raw.replace(/【([^】]+)】/g, '<span class="katakana">$1</span>');
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function applyFilter() {
+  const val = setSelect.value;
+  let filtered = val === 'ALL'
+    ? [...ALL_QUESTIONS]
+    : ALL_QUESTIONS.filter(q => q.set === val);
+  if (isShuffled) {
+    filtered = shuffleArray(filtered);
+  }
+  currentList = filtered;
+  currentIndex = 0;
+  render();
+}
+
+function hideAnswer() {
+  answerArea.classList.add('hidden');
+  toggleBtn.textContent = '解答表示';
+}
+
+function toggleAnswer() {
+  const hidden = answerArea.classList.toggle('hidden');
+  toggleBtn.textContent = hidden ? '解答表示' : '目隠し';
+}
+
+function render() {
+  const q = currentList[currentIndex];
+  badgeText.textContent = `${q.set}（問${q.num}）`;
+  progressText.textContent = `${currentIndex + 1} / ${currentList.length}`;
+  sentenceBox.innerHTML = formatSentence(q.sentence);
+  kanjiText.textContent = q.answer;
+  meaningText.textContent = `意味：${q.meaning}`;
+  hideAnswer();
+}
+
+function goNext() {
+  currentIndex = (currentIndex + 1) % currentList.length;
+  render();
+}
+
+function goPrev() {
+  currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
+  render();
+}
+
+setSelect.addEventListener('change', applyFilter);
+
+shuffleBtn.addEventListener('click', () => {
+  isShuffled = !isShuffled;
+  shuffleBtn.textContent = `シャッフル: ${isShuffled ? 'ON' : 'OFF'}`;
+  applyFilter();
+});
+
+answerArea.addEventListener('click', toggleAnswer);
+toggleBtn.addEventListener('click', toggleAnswer);
+nextBtn.addEventListener('click', goNext);
+prevBtn.addEventListener('click', goPrev);
+
+document.addEventListener('keydown', (e) => {
+  if (e.target === setSelect) return;
+  if (e.key === 'Enter' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    goNext();
+  } else if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    goPrev();
+  } else if (e.key === ' ') {
+    e.preventDefault();
+    toggleAnswer();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
