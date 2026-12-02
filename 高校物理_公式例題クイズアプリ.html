@@ -1,470 +1,2273 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>高校物理 公式＆例題クイズアプリ</title>
-<style>
-  :root {
-    --primary: #2563eb;
-    --primary-hover: #1d4ed8;
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --text: #1e293b;
-    --muted: #64748b;
-    --correct-bg: #dcfce7;
-    --correct-border: #16a34a;
-    --correct-text: #15803d;
-    --wrong-bg: #fee2e2;
-    --wrong-border: #dc2626;
-    --wrong-text: #b91c1c;
-    --border: #cbd5e1;
-  }
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    padding: 16px;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
-  }
-  .container {
-    width: 100%;
-    max-width: 720px;
-  }
-  header {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  header h1 {
-    font-size: 1.35rem;
-    color: #0f172a;
-  }
-  header p {
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
-  .filter-btn {
-    background: var(--card);
-    border: 1px solid var(--border);
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    cursor: pointer;
-    color: var(--text);
-    transition: all 0.15s;
-  }
-  .filter-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-    font-weight: bold;
-  }
-  .card {
-    background: var(--card);
-    border-radius: 12px;
-    padding: 24px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-  }
-  .progress-bar-wrap {
-    width: 100%;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 12px;
-  }
-  .progress-bar {
-    height: 100%;
-    background: var(--primary);
-    width: 0%;
-    transition: width 0.3s ease;
-  }
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 0.85rem;
-    color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .topic-badge {
-    background: #e0e7ff;
-    color: #1e40af;
-    padding: 3px 10px;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 0.8rem;
-  }
-  .question-text {
-    font-size: 1.1rem;
-    font-weight: bold;
-    margin-bottom: 20px;
-    color: #0f172a;
-  }
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .option-btn {
-    text-align: left;
-    padding: 14px 16px;
-    border: 2px solid var(--border);
-    border-radius: 8px;
-    background: #fff;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.15s;
-    color: var(--text);
-    font-family: inherit;
-  }
-  .option-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: #eff6ff;
-  }
-  .option-btn:disabled {
-    cursor: default;
-  }
-  .option-btn.correct {
-    background: var(--correct-bg);
-    border-color: var(--correct-border);
-    color: var(--correct-text);
-    font-weight: bold;
-  }
-  .option-btn.wrong {
-    background: var(--wrong-bg);
-    border-color: var(--wrong-border);
-    color: var(--wrong-text);
-  }
-  .hint-area {
-    margin-top: 14px;
-  }
-  .hint-btn {
-    background: none;
-    border: 1px dashed var(--muted);
-    color: var(--muted);
-    padding: 5px 12px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    cursor: pointer;
-  }
-  .hint-text {
-    margin-top: 8px;
-    padding: 10px 12px;
-    background: #fefce8;
-    border-left: 4px solid #eab308;
-    font-size: 0.9rem;
-    color: #713f12;
-    display: none;
-  }
-  .feedback {
-    margin-top: 18px;
-    padding: 14px 16px;
-    border-radius: 8px;
-    display: none;
-    font-size: 0.95rem;
-  }
-  .feedback.correct {
-    background: var(--correct-bg);
-    border-left: 4px solid var(--correct-border);
-    color: #14532d;
-  }
-  .feedback.wrong {
-    background: var(--wrong-bg);
-    border-left: 4px solid var(--wrong-border);
-    color: #7f1d1d;
-  }
-  .feedback-title {
-    font-weight: bold;
-    margin-bottom: 4px;
-    font-size: 1rem;
-  }
-  .nav-buttons {
-    margin-top: 20px;
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-  }
-  .btn-primary {
-    background: var(--primary);
-    color: #fff;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .btn-primary:hover {
-    background: var(--primary-hover);
-  }
-  .result-box {
-    text-align: center;
-    padding: 20px 10px;
-  }
-  .score-big {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: var(--primary);
-    margin: 10px 0;
-  }
-  .review-list {
-    text-align: left;
-    margin-top: 20px;
-    border-top: 1px solid var(--border);
-    padding-top: 16px;
-  }
-  .review-item {
-    padding: 12px;
-    border-radius: 8px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    margin-bottom: 10px;
-    font-size: 0.9rem;
-  }
-  .review-item .badge-ng {
-    color: var(--wrong-text);
-    font-weight: bold;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next Stage 英文法・語法 演習（全186問収録版）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --correct: #16a34a;
+      --wrong: #dc2626;
+      --border: #e2e8f0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      padding: 24px 32px;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-top: 0;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 24px;
+    }
+    .section { margin-bottom: 24px; }
+    .section-title { font-weight: bold; margin-bottom: 10px; }
+    .radio-group { display: flex; flex-direction: column; gap: 8px; }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .radio-label:hover { background: #f1f5f9; }
+    .radio-label input { margin-right: 12px; transform: scale(1.2); }
+    .range-inputs {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .range-inputs input[type="number"] {
+      width: 90px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      margin-top: 10px;
+    }
+    button.secondary:hover { background: #cbd5e1; }
+    .hidden { display: none; }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .abort-btn {
+      background: none;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      width: auto;
+      font-size: 0.85rem;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: bold;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    /* 日本語訳の目隠しボックス */
+    .translation-box {
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px dashed #94a3b8;
+      background-color: #f8fafc;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+    .translation-box.masked {
+      background-color: #e2e8f0;
+      color: #475569;
+      text-align: center;
+      font-weight: bold;
+    }
+    .translation-box.masked:hover {
+      background-color: #cbd5e1;
+    }
+    .translation-box.revealed {
+      background-color: #eff6ff;
+      border-style: solid;
+      border-color: #bfdbfe;
+      color: #1e3a8a;
+    }
+    .choices { display: flex; flex-direction: column; gap: 10px; }
+    .choice-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+      text-align: left;
+      font-weight: normal;
+      padding: 14px 16px;
+    }
+    .choice-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
+    .choice-btn.correct { border-color: var(--correct); background: #dcfce7; color: #14532d; font-weight: bold; }
+    .choice-btn.wrong { border-color: var(--wrong); background: #fee2e2; color: #7f1d1d; }
+    .explanation {
+      margin-top: 20px;
+      padding: 16px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+    .score-box {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 20px 0;
+    }
+    .review-item {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+    }
+  </style>
 </head>
 <body>
+
 <div class="container">
-  <header>
-    <h1>高校物理 公式＆例題クイズアプリ</h1>
-    <p>電磁誘導・交流と電気振動・電子と光・原子と原子核（全28問）</p>
-  </header>
+  <h1>Next Stage 英文法・語法 演習（全186問収録）</h1>
+  <div class="subtitle">対象範囲：第11章 接続詞 (#327〜385) ／ 第17章 動詞の語法 (#515〜641)</div>
 
-  <div class="controls" id="filter-controls">
-    <button class="filter-btn active" onclick="setFilter('ALL', this)">全単元 (28問)</button>
-    <button class="filter-btn" onclick="setFilter('電磁誘導', this)">電磁誘導</button>
-    <button class="filter-btn" onclick="setFilter('交流', this)">交流・電気振動</button>
-    <button class="filter-btn" onclick="setFilter('光', this)">電子と光</button>
-    <button class="filter-btn" onclick="setFilter('原子', this)">原子と原子核</button>
-    <button class="filter-btn" onclick="setFilter('例題', this)">例題のみ</button>
+  <!-- 設定画面 -->
+  <div id="setup-screen">
+    <div class="section">
+      <div class="section-title">1. 出題範囲を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="category" value="all" checked> 全範囲 (#327〜385 & #515〜641 / 全186問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="conj"> 第11章 接続詞 (#327〜385 / 全59問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="verb"> 第17章 動詞の語法 (#515〜641 / 全127問)</label>
+        <label class="radio-label"><input type="radio" name="category" value="custom"> 問題番号を指定して出題</label>
+      </div>
+      <div id="custom-range-box" class="range-inputs hidden">
+        <span>No.</span>
+        <input type="number" id="start-id" value="327" min="327" max="641">
+        <span>〜 No.</span>
+        <input type="number" id="end-id" value="385" min="327" max="641">
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">2. 出題数を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="count" value="10" checked> 10問（サクッと演習）</label>
+        <label class="radio-label"><input type="radio" name="count" value="30"> 30問（しっかり演習）</label>
+        <label class="radio-label"><input type="radio" name="count" value="all"> 全問挑戦（選択範囲のすべて）</label>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">3. 出題順を選択</div>
+      <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="order" value="random" checked> ランダム出題</label>
+        <label class="radio-label"><input type="radio" name="order" value="seq"> 番号順に出題</label>
+      </div>
+    </div>
+
+    <button onclick="startQuiz()">演習を開始する</button>
   </div>
 
-  <div class="card" id="quiz-card">
-    <div class="progress-bar-wrap">
-      <div class="progress-bar" id="progress-bar"></div>
+  <!-- クイズ画面 -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header-bar">
+      <span id="progress-text">第 1 問 / 10 問</span>
+      <span id="category-tag" class="badge">接続詞</span>
+      <button class="abort-btn" onclick="resetToSetup()">中断する</button>
     </div>
-    <div class="meta">
-      <span class="topic-badge" id="topic-badge">単元</span>
-      <span id="counter">1 / 28</span>
+    <div id="question-text" class="question-text"></div>
+    <div id="translation-box" class="translation-box masked" onclick="toggleTranslation()">
+      👁️ 日本語訳を表示する（タップで切り替え）
     </div>
-    <div class="question-text" id="question-text">問題文</div>
-    <div class="options" id="options-container"></div>
-
-    <div class="hint-area">
-      <button class="hint-btn" id="hint-btn" onclick="toggleHint()">💡 ヒントを見る</button>
-      <div class="hint-text" id="hint-text"></div>
-    </div>
-
-    <div class="feedback" id="feedback">
-      <div class="feedback-title" id="feedback-title"></div>
-      <div id="feedback-exp"></div>
-    </div>
-
-    <div class="nav-buttons">
-      <button class="btn-primary" id="next-btn" style="display:none;" onclick="nextQuestion()">次の問題へ →</button>
-    </div>
+    <div id="choices" class="choices"></div>
+    <div id="explanation" class="explanation hidden"></div>
+    <button id="next-btn" class="hidden" style="margin-top: 20px;" onclick="nextQuestion()">次の問題へ</button>
   </div>
 
-  <div class="card result-box" id="result-card" style="display:none;">
-    <h2>演習終了！</h2>
-    <div class="score-big" id="score-text">0 / 0</div>
-    <p id="score-comment"></p>
-    <div style="margin-top: 18px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-      <button class="btn-primary" onclick="restartQuiz(false)">最初からもう一度</button>
-      <button class="btn-primary" id="retry-wrong-btn" style="background:#dc2626; display:none;" onclick="restartQuiz(true)">間違えた問題だけ復習</button>
+  <!-- 結果画面 -->
+  <div id="result-screen" class="hidden">
+    <h2>演習結果</h2>
+    <div id="score-box" class="score-box"></div>
+    <button id="retry-wrong-btn" onclick="retryWrong()">間違えた問題だけ再挑戦する</button>
+    <button class="secondary" onclick="resetToSetup()">設定画面に戻る</button>
+    <div id="review-section" style="margin-top: 30px;">
+      <h3>間違えた問題の復習</h3>
+      <div id="review-list"></div>
     </div>
-    <div class="review-list" id="review-list"></div>
   </div>
 </div>
 
 <script>
-const allQuestions = [{"topic": "電磁誘導（ファラデーの法則）", "q": "巻数 N のコイルを貫く磁束が Δt の間に ΔΦ だけ変化したとき、生じる誘導起電力 V の式はどれか。", "options": ["V = -N (ΔΦ / Δt)", "V = -ΔΦ / (N Δt)", "V = -N (Δt / ΔΦ)", "V = -(N Δt) / ΔΦ"], "answer": 0, "hint": "コイルの巻数が多く、磁束が短時間で大きく変化するほど大きな起電力が発生します。", "explanation": "ファラデーの電磁誘導の法則により、誘導起電力は巻数 N と磁束の時間変化率 ΔΦ/Δt に比例します（負号はレンツの法則）。"}, {"topic": "電磁誘導（動く導体棒）", "q": "磁束密度 B の一様な磁場に垂直に置かれた長さ l の導体棒を、磁場にも棒にも垂直な向きに速さ v で動かしたときに生じる誘導起電力 V の大きさはどれか。", "options": ["V = vB / l", "V = vBl", "V = Bl / v", "V = (1/2) vBl²"], "answer": 1, "hint": "導体棒内の自由電子が受けるローレンツ力 f = evB と静電気力 eE = e(V/l) のつり合いからも導けます。", "explanation": "導体棒が単位時間に掃く面積は vl なので、磁束の変化率から V = vBl が導かれます。"}, {"topic": "電磁誘導（例題）", "q": "【例題】磁束密度 0.50 T の一様な磁場に垂直に置かれた長さ 0.40 m の導体棒を、磁場にも棒にも垂直に速さ 3.0 m/s で動かした。導体棒に生じる誘導起電力の大きさは何 V か。", "options": ["0.20 V", "0.60 V", "1.5 V", "6.0 V"], "answer": 1, "hint": "公式 V = vBl に v = 3.0、B = 0.50、l = 0.40 をそのまま代入して計算します。", "explanation": "V = vBl = 3.0 × 0.50 × 0.40 = 0.60 V です。"}, {"topic": "自己誘導・ソレノイド", "q": "透磁率 μ、単位長さあたりの巻数 n、断面積 S、長さ l の長いソレノイドの自己インダクタンス L を表す式はどれか。", "options": ["L = μ n S l", "L = μ n² S l", "L = μ n² S / l", "L = μ n S / l²"], "answer": 1, "hint": "ソレノイド内部の磁束密度 B = μnI と、全巻数 nl から磁束鎖交数 NΦ = LI を計算します。", "explanation": "全巻数 nl、1巻きあたりの磁束 Φ = BS = μnIS より、nlΦ = μn²SlI = LI となるため L = μn²Sl です。"}, {"topic": "自己誘導と磁気エネルギー", "q": "自己インダクタンス L のコイルに電流 I が流れているとき、コイルに蓄えられる磁気エネルギー U を表す式はどれか。", "options": ["U = L I²", "U = (1/2) L² I", "U = (1/2) L I²", "U = I² / (2L)"], "answer": 2, "hint": "コンデンサに蓄えられる静電エネルギー U = (1/2)CV² と対比して覚えましょう。", "explanation": "コイルに蓄えられる磁気エネルギーは U = (1/2)LI² で表されます。"}, {"topic": "自己誘導・相互誘導（例題）", "q": "【例題】相互インダクタンス 0.20 H の2つのコイルがある。1次コイルの電流を 0.050 s の間に 4.0 A だけ一定の割合で減少させたとき、2次コイルに生じる誘導起電力の大きさは何 V か。", "options": ["4.0 V", "0.040 V", "16 V", "80 V"], "answer": 2, "hint": "相互誘導の公式 V₂ = -M (ΔI₁ / Δt) を使い、大きさ（絶対値）を求めます。", "explanation": "|V₂| = M |ΔI₁ / Δt| = 0.20 × (4.0 / 0.050) = 0.20 × 80 = 16 V となります。"}, {"topic": "交流（実効値と最大値）", "q": "正弦波交流の電圧の最大値を V₀、電流の最大値を I₀ とするとき、それぞれの実効値 Ve, Ie を表す式はどれか。", "options": ["Ve = V₀ / √2,  Ie = I₀ / √2", "Ve = V₀ / 2,  Ie = I₀ / 2", "Ve = √2 V₀,  Ie = √2 I₀", "Ve = 2 V₀,  Ie = 2 I₀"], "answer": 0, "hint": "実効値は最大値より小さくなり、約0.707倍（1/√2倍）です。", "explanation": "正弦波交流の二乗平均平方根をとることで、Ve = V₀ / √2、Ie = I₀ / √2 が導かれます。"}, {"topic": "交流（リアクタンス）", "q": "角周波数 ω の交流電源に、自己インダクタンス L のコイルと電気容量 C のコンデンサを接続した。誘導リアクタンス XL と容量リアクタンス XC の正しい組み合わせはどれか。", "options": ["XL = ωL,  XC = 1 / (ωC)", "XL = 1 / (ωL),  XC = ωC", "XL = ωL,  XC = ωC", "XL = L / ω,  XC = C / ω"], "answer": 0, "hint": "直流（ω = 0）のとき、コイルは抵抗 0、コンデンサは抵抗 ∞ になることを考えると区別できます。", "explanation": "コイルは周波数が高いほど電流を通しにくく（XL = ωL）、コンデンサは周波数が高いほど電流を通しやすくなります（XC = 1/ωC）。"}, {"topic": "交流（RLC直列回路のインピーダンス）", "q": "抵抗値 R の抵抗、誘導リアクタンス XL のコイル、容量リアクタンス XC のコンデンサを直列に接続した回路全体のインピーダンス Z を表す式はどれか。", "options": ["Z = R + XL + XC", "Z = √(R² + XL² + XC²)", "Z = √(R² + (XL - XC)²)", "Z = 1 / √(R² + (XL - XC)²)"], "answer": 2, "hint": "コイルの電圧とコンデンサの電圧は位相が逆向き（π ずれ）のため、互いに打ち消し合います。", "explanation": "ベクトル図で横軸に R、縦軸に XL - XC をとったときの斜辺の長さがインピーダンス Z = √(R² + (XL - XC)²) になります。"}, {"topic": "交流（位相差と消費電力）", "q": "実効電圧 Ve、実効電流 Ie の交流回路において、電圧に対する電流の位相差が φ であるとき、回路で消費される平均電力 P を表す式はどれか。", "options": ["P = Ve Ie", "P = Ve Ie cosφ", "P = Ve Ie sinφ", "P = (1/2) Ve Ie cosφ"], "answer": 1, "hint": "力率と呼ばれる cosφ を実効電圧と実効電流の積に掛け合わせます。", "explanation": "コイルやコンデンサは電力を消費せず、抵抗成分に相当する力率 cosφ = R/Z を掛けた P = Ve Ie cosφ だけ電力が消費されます。"}, {"topic": "交流（例題）", "q": "【例題】抵抗値 30 Ω の抵抗、誘導リアクタンス 60 Ω のコイル、容量リアクタンス 20 Ω のコンデンサを直列に接続し、実効値 100 V の交流電源につないだ。回路に流れる電流の実効値は何 A か。", "options": ["1.0 A", "2.0 A", "2.5 A", "5.0 A"], "answer": 1, "hint": "まず Z = √(R² + (XL - XC)²) でインピーダンスを求め、次にオームの法則 Ie = Ve / Z を使います。", "explanation": "Z = √(30² + (60 - 20)²) = √(30² + 40²) = 50 Ω となるため、実効電流は Ie = 100 / 50 = 2.0 A です。"}, {"topic": "変圧器（トランス）", "q": "1次コイルの巻数が N₁、2次コイルの巻数が N₂ の理想変圧器において、1次側の電圧・電流を V₁, I₁、2次側の電圧・電流を V₂, I₂ とするとき、成り立つ関係式はどれか。", "options": ["V₁ / V₂ = N₁ / N₂ = I₁ / I₂", "V₁ / V₂ = N₁ / N₂ = I₂ / I₁", "V₁ / V₂ = N₂ / N₁ = I₁ / I₂", "V₁ N₁ = V₂ N₂"], "answer": 1, "hint": "エネルギー損失がないとき、1次側の電力 V₁I₁ と2次側の電力 V₂I₂ が等しくなります。", "explanation": "電圧は巻数に比例し（V₁/V₂ = N₁/N₂）、電力保存 V₁I₁ = V₂I₂ より電流は巻数に反比例（I₂/I₁）します。"}, {"topic": "電気振動と共振", "q": "自己インダクタンス L のコイルと電気容量 C のコンデンサからなる LC 振動回路の固有周期 T と共振周波数 f₀ の正しい組み合わせはどれか。", "options": ["T = 1 / (2π√(LC)),  f₀ = 2π√(LC)", "T = 2π√(LC),  f₀ = 1 / (2π√(LC))", "T = 2π√(L/C),  f₀ = (1/2π)√(C/L)", "T = 2πLC,  f₀ = 1 / (2πLC)"], "answer": 1, "hint": "共振条件 XL = XC（2πf₀L = 1/(2πf₀C)）を f₀ について解くと導けます。", "explanation": "固有周期は T = 2π√(LC) であり、共振周波数 f₀ はその逆数 f₀ = 1 / (2π√(LC)) になります。"}, {"topic": "電気振動（例題）", "q": "【例題】自己インダクタンス L のコイルと電気容量 C のコンデンサからなる振動回路の共振周波数が f₀ である。コイルを 4L に、コンデンサを 9C に変えると、共振周波数は元の何倍になるか。", "options": ["1/6 倍", "6 倍", "1/36 倍", "1/13 倍"], "answer": 0, "hint": "共振周波数 f₀ は √(LC) に反比例します。", "explanation": "LC が 4 × 9 = 36 倍になると、分母の √(LC) は √36 = 6 倍になるため、共振周波数は 1/6 倍になります。"}, {"topic": "電磁波の速さ", "q": "真空中の誘電率を ε₀、透磁率を μ₀ とするとき、真空中を伝わる電磁波の速さ c を表す式はどれか。", "options": ["c = √(ε₀μ₀)", "c = 1 / √(ε₀μ₀)", "c = 1 / (ε₀μ₀)", "c = √(ε₀ / μ₀)"], "answer": 1, "hint": "マクスウェルが導いた公式で、c ≒ 3.0 × 10⁸ m/s に一致します。", "explanation": "真空中の電磁波（光）の速さは c = 1 / √(ε₀μ₀) で与えられます。"}, {"topic": "電子と光（光子のエネルギーと運動量）", "q": "プランク定数を h、真空中の光速を c とするとき、波長 λ の光子1個がもつエネルギー E と運動量 p の正しい組み合わせはどれか。", "options": ["E = hλ,  p = h / λ", "E = hc / λ,  p = hλ", "E = hc / λ,  p = h / λ", "E = h / λ,  p = hc / λ"], "answer": 2, "hint": "振動数 ν と波長 λ の関係 c = νλ を使って E = hν を書き換え、p = E/c に代入します。", "explanation": "光子のエネルギーは E = hν = hc/λ、運動量は p = E/c = h/λ です。"}, {"topic": "光電効果と阻止電圧", "q": "仕事関数 W の金属に振動数 ν の光を当てたところ、光電子が飛び出した。阻止電圧を V₀、電気素量を e、プランク定数を h とするとき、成り立つ関係式はどれか。", "options": ["eV₀ = hν - W", "eV₀ = hν + W", "V₀ = hν - W", "eV₀ = W - hν"], "answer": 0, "hint": "光電効果の式 hν = W + Kmax と、最大運動エネルギーを阻止電圧で止める条件 Kmax = eV₀ を組み合わせます。", "explanation": "光電子の最大運動エネルギー Kmax = hν - W が、阻止電圧による仕事 eV₀ と等しくなります（eV₀ = hν - W）。"}, {"topic": "光電効果（例題）", "q": "【例題】仕事関数が 2.2 eV の金属に、光子1個のエネルギーが 3.8 eV の光を照射した。飛び出す光電子を完全に止めるのに必要な阻止電圧は何 V か。", "options": ["6.0 V", "1.6 V", "2.56 × 10⁻¹⁹ V", "3.8 V"], "answer": 1, "hint": "単位「eV（電子ボルト）」は、電気素量 e を持つ電子が 1 V の電位差で加速されるときのエネルギーです。", "explanation": "最大運動エネルギーは Kmax = 3.8 - 2.2 = 1.6 eV です。1.6 eV の電子を止める電圧は 1.6 V となります。"}, {"topic": "連続X線の最短波長", "q": "X線管において、電圧 V で加速された電子が陽極に衝突して発生する連続X線の最短波長 λmin を表す式はどれか（電気素量 e、プランク定数 h、光速 c）。", "options": ["λmin = eV / (hc)", "λmin = hc / (eV)", "λmin = h / (eV)", "λmin = hcV / e"], "answer": 1, "hint": "電子がもつ運動エネルギー eV と、光子のエネルギー E = hc/λ が等しくなる条件を立てます。", "explanation": "電子の運動エネルギー eV がすべて1個のX線光子のエネルギー hc/λmin に変わるとき、最短波長 λmin = hc / (eV) になります。"}, {"topic": "ブラッグの反射条件", "q": "格子面間隔 d の結晶に波長 λ のX線を格子面と角 θ で入射させたとき、強い反射X線が観測される条件（ブラッグの反射条件）はどれか（n = 1, 2, 3...）。", "options": ["d sinθ = nλ", "2d cosθ = nλ", "2d sinθ = nλ", "d tanθ = nλ"], "answer": 2, "hint": "上の面で反射するX線と、下の面で反射するX線の光路差が作図で 2d sinθ になることを思い出しましょう。", "explanation": "隣り合う格子面で反射するX線の光路差 2d sinθ が波長 λ の整数倍 nλ のときに強め合います。"}, {"topic": "コンプトン効果", "q": "波長 λ のX線を電子に衝突させて散乱角 θ の方向に散乱されたX線の波長が λ' になった。コンプトン効果による波長の伸び λ' - λ を表す式はどれか。", "options": ["λ' - λ = (h / mc)(1 - cosθ)", "λ' - λ = (h / mc)(1 + cosθ)", "λ' - λ = (h / mc) sinθ", "λ' - λ = (mc / h)(1 - cosθ)"], "answer": 0, "hint": "散乱角 θ = 0 のときはX線が電子と衝突せずそのまま進むので、λ' - λ = 0 になる式を選びます。", "explanation": "電子にエネルギーの一部を与えるため、散乱後のX線は波長が λ' - λ = (h/mc)(1 - cosθ) だけ長くなります。"}, {"topic": "ド・ブロイ波長（例題）", "q": "【例題】質量 m の電子を電圧 V で加速したとき、この電子に伴うド・ブロイ波長 λ を表す式はどれか（電気素量 e、プランク定数 h）。", "options": ["λ = h / (2meV)", "λ = h / √(2meV)", "λ = h / √(meV)", "λ = h√(2meV)"], "answer": 1, "hint": "まず (1/2)mv² = eV から運動量 p = mv を求め、λ = h/p に代入します。", "explanation": "p²/(2m) = eV より運動量は p = √(2meV) となるため、ド・ブロイ波長は λ = h / √(2meV) です。"}, {"topic": "原子（ボーアの量子条件と振動数条件）", "q": "ボーアの水素原子モデルにおいて、量子数 n（n=1, 2, 3...）の定常状態にある電子の角運動量 mvr が満たす「量子条件」はどれか。", "options": ["mvr = n (h / 2π)", "mvr = n h", "mv²r = n (h / 2π)", "mvr = h / (2πn)"], "answer": 0, "hint": "円軌道1周の長さ 2πr の中に、電子の物質波の波長 λ = h/(mv) がちょうど n 個入る式から変形します。", "explanation": "2πr = n(h/mv) を変形すると、角運動量の量子条件 mvr = n(h/2π) が得られます。"}, {"topic": "水素原子のエネルギー準位とスペクトル", "q": "リュードベリ定数 R を用いて、水素原子の電子が n 番目の準位から n' 番目の準位（n > n'）へ遷移する際に放出される光の波長 λ を表す式（リュードベリの式）はどれか。", "options": ["λ = R (1/n'² - 1/n²)", "1/λ = R (1/n'² - 1/n²)", "1/λ = R (1/n² - 1/n'²)", "1/λ = R (1/n' - 1/n)"], "answer": 1, "hint": "ボーアの振動数条件 hc/λ = En - En' と、エネルギー準位が n² に反比例することから導かれます。", "explanation": "光の波数 1/λ は 1/λ = R (1/n'² - 1/n²) で与えられます（n > n' なので 1/n'² > 1/n²）。"}, {"topic": "原子（エネルギー準位の例題）", "q": "【例題】水素原子のエネルギー準位が En = -13.6 / n² [eV] で与えられるとき、電子が n = 2 の状態から n = 1 の基底状態へ遷移するときに放出される光子のエネルギーは何 eV か。", "options": ["3.4 eV", "10.2 eV", "13.6 eV", "17.0 eV"], "answer": 1, "hint": "ボーアの振動数条件 hν = E₂ - E₁ に n=2 と n=1 のエネルギー準位を代入します。", "explanation": "E₂ - E₁ = (-13.6 / 2²) - (-13.6 / 1²) = -3.4 - (-13.6) = 10.2 eV です。"}, {"topic": "原子核（放射性崩壊と半減期）", "q": "最初の原子核の数が N₀、半減期が T の放射性同位体について、時間 t が経過したときに崩壊せずに残っている原子核の数 N を表す式はどれか。", "options": ["N = N₀ (1/2)^(T/t)", "N = N₀ (1/2)^(t/T)", "N = N₀ (1 - t/(2T))", "N = (N₀/2) × (t/T)"], "answer": 1, "hint": "t = T のとき N = (1/2)N₀、t = 2T のとき N = (1/4)N₀ となる式を選びましょう。", "explanation": "時間 t の間に半減期 T を t/T 回迎えるため、残る原子核数は N = N₀ (1/2)^(t/T) になります。"}, {"topic": "原子核（半減期の例題）", "q": "【例題】半減期が 8.0 日の放射性同位体がある。24 日後に崩壊せずに残っている原子核の数は、最初の数の何倍になるか。", "options": ["1/3 倍", "1/6 倍", "1/8 倍", "1/16 倍"], "answer": 2, "hint": "経過時間 24 日の中に、半減期 8.0 日が何回含まれているかをまず計算します。", "explanation": "N = N₀ (1/2)^(24 / 8.0) = N₀ (1/2)³ = (1/8) N₀ となります。"}, {"topic": "原子核（質量欠損とエネルギーの例題）", "q": "【例題】ある核反応において、反応前の総質量が反応後の総質量より Δm = 2.0 × 10⁻³⁰ kg だけ減少した。この反応で放出されるエネルギーは何 J か（光速 c = 3.0 × 10⁸ m/s）。", "options": ["6.0 × 10⁻²² J", "1.8 × 10⁻¹³ J", "1.8 × 10⁻¹⁴ J", "6.0 × 10⁻¹⁴ J"], "answer": 1, "hint": "質量とエネルギーの等価性の公式 ΔE = Δm c² に数値を代入して計算します。", "explanation": "ΔE = Δm c² = (2.0 × 10⁻³⁰) × (3.0 × 10⁸)² = 2.0 × 10⁻³⁰ × 9.0 × 10¹⁶ = 1.8 × 10⁻¹³ J です。"}];
-
-let currentList = [...allQuestions];
+const questions = [
+  {
+    "id": 327,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Make haste, ( ) you will miss the last train.",
+    "ja": "急ぎなさい、さもないと終電に乗り遅れますよ。",
+    "choices": ["and", "or", "but", "so"],
+    "ans": 1,
+    "exp": "「命令文, or 〜」で「〜しなさい、さもなければ…」を表します。"
+  },
+  {
+    "id": 328,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Study hard, ( ) you will pass the entrance exam.",
+    "ja": "一生懸命勉強しなさい、そうすれば入学試験に合格しますよ。",
+    "choices": ["and", "or", "but", "nor"],
+    "ans": 0,
+    "exp": "「命令文, and 〜」で「〜しなさい、そうすれば…」を表します。"
+  },
+  {
+    "id": 329,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "Not only he ( ) also his sister can speak French.",
+    "ja": "彼だけでなく彼の妹もフランス語を話すことができます。",
+    "choices": ["and", "or", "but", "so"],
+    "ans": 2,
+    "exp": "「not only A but also B」で「AだけでなくBも」を表します。"
+  },
+  {
+    "id": 330,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "I didn't realize how important health was ( ) I fell seriously ill.",
+    "ja": "重い病気になって初めて、私は健康がどれほど大切かに気づきました。",
+    "choices": ["by", "until", "since", "while"],
+    "ans": 1,
+    "exp": "「not 〜 until ...」で「…して初めて〜する」を表します。"
+  },
+  {
+    "id": 331,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It was not ( ) yesterday that I knew the truth.",
+    "ja": "昨日になって初めて、私はその真実を知りました。",
+    "choices": ["when", "before", "until", "since"],
+    "ans": 2,
+    "exp": "「It was not until A that B」の強調構文で「Aして初めてBした」を表します。"
+  },
+  {
+    "id": 332,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "You must stay here ( ) the rain stops.",
+    "ja": "雨が止むまでずっとここにいなければなりません。",
+    "choices": ["by", "until", "for", "during"],
+    "ans": 1,
+    "exp": "動作の継続を表すため、接続詞 until（〜するまでずっと）を使います。"
+  },
+  {
+    "id": 333,
+    "cat": "conj",
+    "catName": "接続詞 (#327~385)",
+    "q": "It will not be long ( ) the cherry blossoms come out.",
+    "ja": "まもなく桜の花が咲くでしょう。",
+    "choices": ["when", "after", "before", "since"],
+    "ans": 2,
+    "exp": "「It will not be long before S + V」で「まもなく〜するだろう」を表します。"
+  },
+  {
+    "id": 334,
+    "cat": "conj",
+　　"catName": "接続詞 (#327~385)",
+"q": "It was three years ( ) we met again.",
+"ja": "私たちが再会するまでに3年かかりました。",
+"choices": ["since", "before", "until", "while"],
+"ans": 1,
+"exp": "「It is/was + 時間 + before 〜」で「〜するまでに…の時間がかかる（かかった）」を表します。"
+},
+{
+"id": 335,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Look both ways ( ) you cross the street.",
+"ja": "通りを渡る前に左右をよく見なさい。",
+"choices": ["after", "before", "since", "until"],
+"ans": 1,
+"exp": "文脈から「通りを渡る前に」を表す before が適切です。"
+},
+{
+"id": 336,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Ten years have passed ( ) my grandfather died.",
+"ja": "祖父が亡くなってから10年が経ちました。",
+"choices": ["before", "after", "when", "since"],
+"ans": 3,
+"exp": "「時間が経過した + since + 過去の出来事」で「〜してから…が経つ」を表します。"
+},
+{
+"id": 337,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "How long is it ( ) you came to Japan?",
+"ja": "あなたが日本に来てからどのくらいになりますか。",
+"choices": ["when", "before", "since", "after"],
+"ans": 2,
+"exp": "「How long is it since 〜?」で「〜してからどのくらいになりますか」を表します。"
+},
+{
+"id": 338,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I have been busy ever ( ) I got this new job.",
+"ja": "この新しい仕事に就いて以来ずっと忙しいです。",
+"choices": ["when", "while", "since", "after"],
+"ans": 2,
+"exp": "ever since 〜 で「〜して以来ずっと」を表します。"
+},
+{
+"id": 339,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) I was walking along the street, I met an old friend of mine.",
+"ja": "通りを歩いていると、旧友に会いました。",
+"choices": ["During", "While", "For", "As soon as"],
+"ans": 1,
+"exp": "後ろに節（S + V）が続くため、接続詞 While を選びます（During は前置詞）。"
+},
+{
+"id": 340,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Strike ( ) the iron is hot.",
+"ja": "鉄は熱いうちに打て。",
+"choices": ["during", "while", "for", "until"],
+"ans": 1,
+"exp": "「鉄は熱いうちに打て」という諺で、期間を表す接続詞 while を用います。"
+},
+{
+"id": 341,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Some people like coffee, ( ) others prefer tea.",
+"ja": "コーヒーが好きな人もいれば、紅茶を好む人もいます。",
+"choices": ["while", "as", "since", "until"],
+"ans": 0,
+"exp": "対比を表す接続詞 while（〜である一方で）の用法です。"
+},
+{
+"id": 342,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "You may borrow my umbrella ( ) you promise to return it tomorrow.",
+"ja": "明日返すと約束するなら、私の傘を借りてもいいですよ。",
+"choices": ["as long as", "as far as", "unless", "even if"],
+"ans": 0,
+"exp": "「as long as 〜」で「〜する限り（条件）」を表します。"
+},
+{
+"id": 343,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I will never forget your kindness ( ) I live.",
+"ja": "生きている限り、あなたのご親切は決して忘れません。",
+"choices": ["as far as", "as long as", "as soon as", "as well as"],
+"ans": 1,
+"exp": "「as long as I live」で「生きている限り（期間）」を表します。"
+},
+{
+"id": 344,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "We walked ( ) the river, talking about our future.",
+"ja": "私たちは将来について話しながら、川まで歩きました。",
+"choices": ["as far as", "as long as", "until", "while"],
+"ans": 0,
+"exp": "距離の到達点「〜まで」を表す as far as の用法です。"
+},
+{
+"id": 345,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) I know, he has never been to Europe.",
+"ja": "私の知る限りでは、彼はヨーロッパに行ったことがありません。",
+"choices": ["As long as", "As far as", "As soon as", "As well as"],
+"ans": 1,
+"exp": "「As far as I know」で「私の知る限りでは」という決まった表現です。"
+},
+{
+"id": 346,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) the eye could reach, there was nothing but sand.",
+"ja": "目の届く限り、砂以外には何もありませんでした。",
+"choices": ["As long as", "As far as", "As soon as", "As well as"],
+"ans": 1,
+"exp": "「目の届く限り」という範囲を表す as far as を用います。"
+},
+{
+"id": 347,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Please call me ( ) you get home.",
+"ja": "家に着いたらすぐに電話をください。",
+"choices": ["as far as", "as long as", "as soon as", "as well as"],
+"ans": 2,
+"exp": "「as soon as 〜」で「〜するとすぐに」を表します。"
+},
+{
+"id": 348,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Please let me know ( ) you arrive at the airport.",
+"ja": "空港に到着したらすぐに知らせてください。",
+"choices": ["by the time", "the moment", "until", "during"],
+"ans": 1,
+"exp": "「the moment S + V」は接続詞として働き、「〜するとすぐに」を表します。"
+},
+{
+"id": 349,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) I saw him, I knew he was angry.",
+"ja": "彼を見た瞬間、彼が怒っていると分かりました。",
+"choices": ["The instant", "For the moment", "In a moment", "At the moment"],
+"ans": 0,
+"exp": "the instant / the minute なども as soon as と同じ接続詞の働きをします。"
+},
+{
+"id": 350,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "By the ( ) you get there, the meeting will have started.",
+"ja": "あなたがそこに着く頃には、会議は始まっているでしょう。",
+"choices": ["moment", "time", "instant", "minute"],
+"ans": 1,
+"exp": "「by the time S + V」で「〜する時までには」を表す接続詞句になります。"
+},
+{
+"id": 351,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Hardly had he got into bed ( ) the telephone rang.",
+"ja": "彼がベッドに入ったとたんに、電話が鳴りました。",
+"choices": ["than", "when", "until", "after"],
+"ans": 1,
+"exp": "「Hardly had S p.p. when 〜」で「〜するとすぐに…」を表します。"
+},
+{
+"id": 352,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Scarcely had she arrived at the station ( ) the train left.",
+"ja": "彼女が駅に着くやいなや、電車が出発しました。",
+"choices": ["than", "before", "as", "since"],
+"ans": 1,
+"exp": "Scarcely 〜 when [before] ... で「〜するとすぐに…」を表します。"
+},
+{
+"id": 353,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "We had hardly started ( ) it began to rain.",
+"ja": "私たちが出発してすぐに雨が降り始めました。",
+"choices": ["than", "when", "while", "since"],
+"ans": 1,
+"exp": "倒置しない語順でも「hardly 〜 when ...」の相関関係は同じです。"
+},
+{
+"id": 354,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "No sooner had she seen me ( ) she burst into tears.",
+"ja": "彼女は私の顔を見るやいなや、わっと泣き出しました。",
+"choices": ["when", "before", "than", "as"],
+"ans": 2,
+"exp": "「No sooner 〜 than ...」で「〜するとすぐに…」を表します。"
+},
+{
+"id": 355,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "He had no sooner finished his dinner ( ) he went out.",
+"ja": "彼は夕食を終えるとすぐに外出しました。",
+"choices": ["when", "before", "than", "after"],
+"ans": 2,
+"exp": "no sooner（比較級）に対応する接続詞は than です。"
+},
+{
+"id": 356,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Every ( ) I listen to this song, I remember my school days.",
+"ja": "この歌を聴くたびに、学生時代を思い出します。",
+"choices": ["when", "time", "moment", "instant"],
+"ans": 1,
+"exp": "「every time S + V」で「〜するたびに（whenever）」を表す接続詞句になります。"
+},
+{
+"id": 357,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) the heavy rain, the soccer match was canceled.",
+"ja": "大雨のため、サッカーの試合は中止になりました。",
+"choices": ["Because", "Since", "Because of", "Although"],
+"ans": 2,
+"exp": "後ろが名詞句（the heavy rain）なので前置詞句 Because of を選びます。"
+},
+{
+"id": 358,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "The flight was delayed ( ) to thick fog.",
+"ja": "濃霧のため、その便は遅れました。",
+"choices": ["because", "since", "due", "as"],
+"ans": 2,
+"exp": "「due to + 名詞」で「〜が原因で」を表します。"
+},
+{
+"id": 359,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) it was raining hard, we decided to stay at home.",
+"ja": "激しく雨が降っていたので、私たちは家にいることにしました。",
+"choices": ["Because of", "Due to", "Since", "Despite"],
+"ans": 2,
+"exp": "後ろに節（S + V）があり理由を表すため、接続詞 Since を選びます。"
+},
+{
+"id": 360,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Now ( ) you are a university student, you should be more independent.",
+"ja": "今や大学生なのだから、もっと自立すべきです。",
+"choices": ["what", "that", "which", "when"],
+"ans": 1,
+"exp": "「Now that S + V」で「今や〜なので」という理由を表す接続詞になります。"
+},
+{
+"id": 361,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Seeing ( ) he is still a child, you should forgive him.",
+"ja": "彼がまだ子供だということを考慮すれば、許してあげるべきです。",
+"choices": ["what", "that", "which", "as"],
+"ans": 1,
+"exp": "「Seeing that S + V」で「〜ということを考慮すると、〜なので」を表します。"
+},
+{
+"id": 362,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I am glad ( ) you passed the examination.",
+"ja": "あなたが試験に合格して嬉しいです。",
+"choices": ["what", "that", "which", "if"],
+"ans": 1,
+"exp": "感情の原因を表す副詞節を導く接続詞 that です。"
+},
+{
+"id": 363,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Take a map with you ( ) you get lost in the city.",
+"ja": "街で道に迷うといけないから、地図を持って行きなさい。",
+"choices": ["in case", "unless", "so that", "even though"],
+"ans": 0,
+"exp": "「in case S + V」で「〜するといけないから、〜する場合に備えて」を表します。"
+},
+{
+"id": 364,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I'll take an umbrella with me ( ) it rains.",
+"ja": "雨が降るといけないので、傘を持って行きます。",
+"choices": ["in case of", "in case", "unless", "so that"],
+"ans": 1,
+"exp": "後ろに節（it rains）が続くため、接続詞の in case を選びます。"
+},
+{
+"id": 365,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "In ( ) of fire, please use the stairs instead of the elevator.",
+"ja": "火災の場合は、エレベーターではなく階段を使ってください。",
+"choices": ["case", "event", "time", "fact"],
+"ans": 0,
+"exp": "「in case of + 名詞」で「〜の場合には」という前置詞句になります。"
+},
+{
+"id": 366,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "He spoke slowly ( ) everyone could understand him.",
+"ja": "みんなが理解できるように、彼はゆっくり話しました。",
+"choices": ["in order to", "so as to", "so that", "such that"],
+"ans": 2,
+"exp": "後ろに「S + V」が続くため、目的を表す「so that S can/could 〜」を選びます。"
+},
+{
+"id": 367,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "She got up early in ( ) that she might catch the first train.",
+"ja": "始発電車に間に合うように、彼女は早起きしました。",
+"choices": ["so", "such", "order", "case"],
+"ans": 2,
+"exp": "「in order that S + V」で「〜するために」という目的を表す接続詞句です。"
+},
+{
+"id": 368,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Be quiet ( ) you should wake the baby up.",
+"ja": "赤ちゃんを起こさないように静かにしなさい。",
+"choices": ["so that", "lest", "in order that", "for"],
+"ans": 1,
+"exp": "「lest S (should) + 原形」で「〜しないように（for fear that）」を表します。"
+},
+{
+"id": 369,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "It was ( ) a cold day that nobody went outside.",
+"ja": "とても寒い日だったので、誰も外に出ませんでした。",
+"choices": ["so", "such", "very", "too"],
+"ans": 1,
+"exp": "「such + a + 形容詞 + 名詞 + that 〜」の語順になります。"
+},
+{
+"id": 370,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "He ran ( ) fast that nobody could catch up with him.",
+"ja": "彼はとても速く走ったので、誰も彼に追いつけませんでした。",
+"choices": ["so", "such", "very", "too"],
+"ans": 0,
+"exp": "「so + 副詞/形容詞 + that 〜」で「とても〜なので…」を表します。"
+},
+{
+"id": 371,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "It was so dark a night ( ) we couldn't see anything.",
+"ja": "とても暗い夜だったので、私たちは何も見えませんでした。",
+"choices": ["as", "that", "which", "when"],
+"ans": 1,
+"exp": "「so + 形容詞 + a + 名詞 + that 〜」の形です。"
+},
+{
+"id": 372,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) he is very young, he knows a lot about history.",
+"ja": "彼はとても若いけれども、歴史について多くのことを知っています。",
+"choices": ["Despite", "In spite of", "Although", "Because"],
+"ans": 2,
+"exp": "後ろに節（S + V）があり逆接を表すため、接続詞 Although を選びます。"
+},
+{
+"id": 373,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) the bad weather, they went hiking as planned.",
+"ja": "悪天候にもかかわらず、彼らは予定通りハイキングに行きました。",
+"choices": ["Although", "Though", "Despite", "Even though"],
+"ans": 2,
+"exp": "後ろが名詞句（the bad weather）なので前置詞 Despite を選びます。"
+},
+{
+"id": 374,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "In ( ) of his great wealth, he is not happy at all.",
+"ja": "莫大な富を持っているにもかかわらず、彼はまったく幸せではありません。",
+"choices": ["case", "spite", "front", "place"],
+"ans": 1,
+"exp": "「in spite of + 名詞」で「〜にもかかわらず」を表します。"
+},
+{
+"id": 375,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Young ( ) she is, she is very reliable.",
+"ja": "彼女は若いけれども、とても頼りになります。",
+"choices": ["though", "although", "despite", "even"],
+"ans": 0,
+"exp": "「形容詞 + as [though] + S + V」で「〜だけれども」という譲歩を表します（although は不可）。"
+},
+{
+"id": 376,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Child ( ) he was, he understood the seriousness of the situation.",
+"ja": "彼は子供だったけれども、事態の深刻さを理解していました。",
+"choices": ["though", "although", "if", "unless"],
+"ans": 0,
+"exp": "無冠詞の名詞が文頭に出る「名詞 + as [though] + S + V」の譲歩構文です。"
+},
+{
+"id": 377,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Try ( ) he might, he could not open the heavy door.",
+"ja": "どんなにやってみても、彼はその重いドアを開けることができませんでした。",
+"choices": ["as", "although", "despite", "if"],
+"ans": 0,
+"exp": "「動詞の原形 + as + S + may/might」で「どんなに〜しても」という譲歩を表します。"
+},
+{
+"id": 378,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I won't go to the party ( ) I am invited.",
+"ja": "招待されない限り、そのパーティーには行きません。",
+"choices": ["if", "unless", "in case", "provided"],
+"ans": 1,
+"exp": "「unless 〜」は「〜しない限り（if ... not）」を表します。"
+},
+{
+"id": 379,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "You can go out ( ) that you finish your homework first.",
+"ja": "まず宿題を終えるなら、外出してもいいですよ。",
+"choices": ["unless", "provided", "in case", "although"],
+"ans": 1,
+"exp": "「provided [providing] (that) S + V」で「もし〜ならば（条件）」を表します。"
+},
+{
+"id": 380,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) you had a million dollars, what would you do?",
+"ja": "もし100万ドル持っていたとしたら、何をしますか。",
+"choices": ["Supposing", "Provided", "Unless", "In case"],
+"ans": 0,
+"exp": "「Supposing (that) 〜」で「もし〜としたら（仮定）」を表します。"
+},
+{
+"id": 381,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "I don't know ( ) or not he will accept our offer.",
+"ja": "彼が私たちの申し出を受け入れるかどうか分かりません。",
+"choices": ["if", "whether", "that", "what"],
+"ans": 1,
+"exp": "直後に or not を伴えるのは whether だけです（if or not は不可）。"
+},
+{
+"id": 382,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "( ) he comes or not makes no difference to me.",
+"ja": "彼が来ようと来まいと、私にはどちらでも同じです。",
+"choices": ["If", "Whether", "That", "What"],
+"ans": 1,
+"exp": "主語になる名詞節を導けるのは whether です（if は主語になれない）。"
+},
+{
+"id": 383,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "It depends on ( ) the weather is fine tomorrow.",
+"ja": "それは明日天気が良いかどうかにかかっています。",
+"choices": ["if", "whether", "that", "what"],
+"ans": 1,
+"exp": "前置詞（on）の目的語になる名詞節を導けるのは whether だけです。"
+},
+{
+"id": 384,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "Please let me know ( ) you can attend the meeting.",
+"ja": "会議に出席できるかどうか知らせてください。",
+"choices": ["whether", "that", "what", "which"],
+"ans": 0,
+"exp": "「〜かどうか」という不確実な内容を表す whether（または if）が適切です。"
+},
+{
+"id": 385,
+"cat": "conj",
+"catName": "接続詞 (#327~385)",
+"q": "The problem is ( ) we don't have enough time to finish it.",
+"ja": "問題は、それを終えるのに十分な時間がないということです。",
+"choices": ["what", "that", "which", "if"],
+"ans": 1,
+"exp": "補語になる名詞節「〜ということ」を導く接続詞 that です。"
+},
+{
+"id": 515,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We must ( ) the problem as soon as possible.",
+"ja": "私たちはできるだけ早くその問題について話し合わなければなりません。",
+"choices": ["discuss", "discuss about", "discuss on", "discuss with"],
+"ans": 0,
+"exp": "discuss は他動詞なので、前置詞なしで直接目的語をとります。"
+},
+{
+"id": 516,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Please ( ) the attached document carefully.",
+"ja": "添付の書類を注意深く調べてください。",
+"choices": ["examine", "examine into", "examine about", "examine on"],
+"ans": 0,
+"exp": "examine（〜を調査する）は他動詞なので前置詞は不要です。"
+},
+{
+"id": 517,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) the room without knocking on the door.",
+"ja": "彼はドアをノックせずに部屋に入りました。",
+"choices": ["entered", "entered into", "entered to", "entered in"],
+"ans": 0,
+"exp": "「〜に入る」の意味の enter は他動詞なので前置詞は不要です。"
+},
+{
+"id": 518,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "They decided to ( ) into negotiations with the company.",
+"ja": "彼らはその会社と交渉に入ることを決めました。",
+"choices": ["enter", "discuss", "approach", "reach"],
+"ans": 0,
+"exp": "議論や交渉などに「着手する、加わる」場合は「enter into 〜」の形をとります。"
+},
+{
+"id": 519,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) her mother in many ways.",
+"ja": "彼女は多くの点で母親に似ています。",
+"choices": ["resembles", "resembles with", "resembles to", "is resembling"],
+"ans": 0,
+"exp": "resemble（〜に似ている）は他動詞で前置詞不要、かつ進行形にしません。"
+},
+{
+"id": 520,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) a famous actor two years ago.",
+"ja": "彼女は2年前に有名な俳優と結婚しました。",
+"choices": ["married", "married with", "married to", "got married"],
+"ans": 0,
+"exp": "marry（〜と結婚する）は他動詞なので、能動態では前置詞なしで目的語をとります。"
+},
+{
+"id": 521,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She is ( ) to a famous lawyer.",
+"ja": "彼女は有名な弁護士と結婚しています。",
+"choices": ["married", "marrying", "marry", "marries"],
+"ans": 0,
+"exp": "「〜と結婚している」という状態を表すときは「be married to 人」を使います。"
+},
+{
+"id": 522,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The typhoon is ( ) the coast of Japan.",
+"ja": "台風が日本の沿岸に近づいています。",
+"choices": ["approaching", "approaching to", "approaching at", "approaching for"],
+"ans": 0,
+"exp": "approach（〜に近づく）は他動詞なので前置詞は不要です。"
+},
+{
+"id": 523,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "They finally ( ) the top of the mountain before sunset.",
+"ja": "彼らは日没前についに山頂に到着しました。",
+"choices": ["arrived", "got", "reached", "approached to"],
+"ans": 2,
+"exp": "reach は他動詞なので前置詞なしで場所を目的語にとります。"
+},
+{
+"id": 524,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We ( ) at the station ten minutes before departure.",
+"ja": "私たちは出発の10分前に駅に着きました。",
+"choices": ["reached", "arrived", "got", "entered"],
+"ans": 1,
+"exp": "at があるため、自動詞の arrive（arrive at/in）を選びます。"
+},
+{
+"id": 525,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He didn't ( ) a word about the incident.",
+"ja": "彼はその出来事について一言も触れませんでした。",
+"choices": ["mention", "mention about", "speak", "talk"],
+"ans": 0,
+"exp": "mention（〜に言及する）は他動詞なので前置詞 about は不要です。"
+},
+{
+"id": 526,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The teacher ( ) to us how to solve the equation.",
+"ja": "先生は私たちにその方程式の解き方を説明してくれました。",
+"choices": ["explained", "told", "informed", "convinced"],
+"ans": 0,
+"exp": "「explain + to 人 + 目的語」の形をとります（explain 人 モノ は不可）。"
+},
+{
+"id": 527,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) to me that he had made a serious mistake.",
+"ja": "彼は私に重大な間違いをしたと説明しました。",
+"choices": ["explained", "told", "informed", "convinced"],
+"ans": 0,
+"exp": "「explain + to 人 + that節」の形をとります。"
+},
+{
+"id": 528,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) me to a friend of hers at the party.",
+"ja": "彼女はパーティーで私を彼女の友人に紹介してくれました。",
+"choices": ["introduced", "explained", "suggested", "proposed"],
+"ans": 0,
+"exp": "「introduce A to B（AをBに紹介する）」の形をとります。"
+},
+{
+"id": 529,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) to us that we should start early.",
+"ja": "彼は私たちに早く出発すべきだと提案しました。",
+"choices": ["suggested", "told", "advised", "persuaded"],
+"ans": 0,
+"exp": "「suggest + to 人 + that節」の形をとります（suggest 人 that節 は不可）。"
+},
+{
+"id": 530,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I will ( ) you of any changes in the schedule.",
+"ja": "予定に変更があればお知らせします。",
+"choices": ["inform", "explain", "suggest", "announce"],
+"ans": 0,
+"exp": "「inform + 人 + of モノ」で「（人）に（モノ）を知らせる」を表します。"
+},
+{
+"id": 531,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Can you ( ) me a favor and carry this box?",
+"ja": "お願いを聞いてこの箱を運んでもらえますか。",
+"choices": ["make", "give", "do", "take"],
+"ans": 2,
+"exp": "「do + 人 + a favor」で「（人）の頼みを聞く」を表します。"
+},
+{
+"id": 532,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The medicine will ( ) you a lot of good.",
+"ja": "その薬はあなたにとてもよく効くでしょう。",
+"choices": ["make", "give", "do", "take"],
+"ans": 2,
+"exp": "「do + 人 + good」で「（人）のためになる、薬が効く」を表します。"
+},
+{
+"id": 533,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Smoking too much will ( ) you great harm.",
+"ja": "タバコの吸いすぎはあなたに大きな害を与えます。",
+"choices": ["make", "do", "give", "bring"],
+"ans": 1,
+"exp": "「do + 人 + harm」で「（人）に害を与える」を表します。"
+},
+{
+"id": 534,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I ( ) him on his success in the business.",
+"ja": "私は彼にビジネスの成功のお祝いを言いました。",
+"choices": ["congratulated", "praised", "thanked", "admired"],
+"ans": 0,
+"exp": "「congratulate + 人 + on 〜」で「（人）に〜のお祝いを言う」を表します。"
+},
+{
+"id": 535,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The new system will ( ) us a lot of time and money.",
+"ja": "その新しいシステムは私たちの時間とお金を大幅に節約してくれるでしょう。",
+"choices": ["cost", "save", "spend", "take"],
+"ans": 1,
+"exp": "「save + 人 + 時間/お金」で「（人）に時間・お金を省かせる」を表します。"
+},
+{
+"id": 536,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I ( ) him of my innocence, but he wouldn't believe me.",
+"ja": "私は彼に自分の無実を確信させようとしましたが、彼は信じようとしませんでした。",
+"choices": ["convinced", "persuaded", "explained", "suggested"],
+"ans": 0,
+"exp": "「convince + 人 + of 〜」で「（人）に〜を確信させる」を表します。"
+},
+{
+"id": 537,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) him into buying a new car.",
+"ja": "彼女は彼を説得して新しい車を買わせました。",
+"choices": ["persuaded", "convinced", "suggested", "explained"],
+"ans": 0,
+"exp": "「persuade + 人 + into doing」で「（人）を説得して〜させる」を表します。"
+},
+{
+"id": 538,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We ( ) him out of quitting his job.",
+"ja": "私たちは彼を説得して仕事を辞めるのを思いとどまらせました。",
+"choices": ["talked", "spoke", "said", "told"],
+"ans": 0,
+"exp": "「talk + 人 + out of doing」で「（人）を説得して〜するのをやめさせる」を表します。"
+},
+{
+"id": 539,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "My parents don't ( ) me to stay out late at night.",
+"ja": "両親は私が夜遅くまで外出するのを許してくれません。",
+"choices": ["let", "make", "allow", "have"],
+"ans": 2,
+"exp": "「allow + 人 + to do」の形をとります（let, make, have は原形不定詞）。"
+},
+{
+"id": 540,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Her parents wouldn't ( ) her go to the concert alone.",
+"ja": "彼女の両親は彼女が一人でコンサートに行くのを許そうとしませんでした。",
+"choices": ["allow", "permit", "let", "get"],
+"ans": 2,
+"exp": "「let + 人 + 原形不定詞」で「（人）に〜させる（許可）」を表します。"
+},
+{
+"id": 541,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The doctor ( ) him to take a few days off.",
+"ja": "医者は彼に数日間休むように忠告しました。",
+"choices": ["advised", "suggested", "proposed", "explained"],
+"ans": 0,
+"exp": "「advise + 人 + to do」で「（人）に〜するよう忠告する」を表します。"
+},
+{
+"id": 542,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "What ( ) you to change your mind?",
+"ja": "何がきっかけであなたは考えを変えたのですか。",
+"choices": ["caused", "made", "let", "had"],
+"ans": 0,
+"exp": "「cause + 人 + to do」で「（人）が〜する原因となる、〜させる」を表します。"
+},
+{
+"id": 543,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The heavy snow ( ) us from attending the conference.",
+"ja": "大雪のせいで私たちはその会議に出席できませんでした。",
+"choices": ["prevented", "avoided", "refused", "denied"],
+"ans": 0,
+"exp": "「prevent + O + from doing」で「Oが〜するのを妨げる」を表します。"
+},
+{
+"id": 544,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Nothing can ( ) me from achieving my goal.",
+"ja": "私が目標を達成するのを妨げるものは何もありません。",
+"choices": ["stop", "avoid", "refuse", "forbid"],
+"ans": 0,
+"exp": "「stop [keep/prevent] + O + from doing」で「Oが〜するのを妨げる」を表します。"
+},
+{
+"id": 545,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The law ( ) people from smoking in public places.",
+"ja": "法律は人々が公共の場所で喫煙することを禁じています。",
+"choices": ["prohibits", "avoids", "denies", "refuses"],
+"ans": 0,
+"exp": "「prohibit + O + from doing」で「Oが〜するのを禁止する」を表します。"
+},
+{
+"id": 546,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "His illness ( ) him from participating in the tournament.",
+"ja": "病気のせいで彼は大会に参加できませんでした。",
+"choices": ["kept", "avoided", "refused", "rejected"],
+"ans": 0,
+"exp": "「keep + O + from doing」で「Oが〜するのを妨げる」を表します。"
+},
+{
+"id": 547,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Thank you for ( ) me of the meeting tomorrow.",
+"ja": "明日の会議のことを思い出させてくれてありがとうございます。",
+"choices": ["remembering", "reminding", "recalling", "memorizing"],
+"ans": 1,
+"exp": "「remind + 人 + of 〜」で「（人）に〜を思い出させる」を表します。"
+},
+{
+"id": 548,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "This song ( ) me of my childhood in the countryside.",
+"ja": "この歌は私に田舎で過ごした子供時代を思い出させます。",
+"choices": ["remembers", "reminds", "recalls", "memorizes"],
+"ans": 1,
+"exp": "「remind + 人 + of 〜」で「（人）に〜を連想させる、思い出させる」を表します。"
+},
+{
+"id": 549,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The police ( ) the residents of the approaching storm.",
+"ja": "警察は住民たちに嵐が近づいていることを警告しました。",
+"choices": ["warned", "informed", "explained", "suggested"],
+"ans": 0,
+"exp": "「warn + 人 + of [against] 〜」で「（人）に〜を警告する」を表します。"
+},
+{
+"id": 550,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He was ( ) of his wallet on the crowded train.",
+"ja": "彼は満員電車の中で財布を奪われました。",
+"choices": ["robbed", "stolen", "deprived", "relieved"],
+"ans": 0,
+"exp": "「rob + 人 + of モノ」の受動態「be robbed of モノ」です（steal はモノが目的語）。"
+},
+{
+"id": 551,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The doctor ( ) him of smoking too much.",
+"ja": "医者は彼をタバコの吸いすぎだと非難しました。",
+"choices": ["blamed", "accused", "criticized", "scolded"],
+"ans": 1,
+"exp": "「accuse + 人 + of 〜」で「（人）を〜のことで非難する」を表します。"
+},
+{
+"id": 552,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) him for the failure of the project.",
+"ja": "彼女はプロジェクトの失敗の責任が彼にあると責めました。",
+"choices": ["accused", "blamed", "charged", "suspected"],
+"ans": 1,
+"exp": "前置詞が for なので「blame + 人 + for 〜」を選びます。"
+},
+{
+"id": 553,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The man was ( ) with murder by the police.",
+"ja": "その男は警察によって殺人の罪で告訴されました。",
+"choices": ["accused", "charged", "blamed", "suspected"],
+"ans": 1,
+"exp": "前置詞が with なので「charge + 人 + with 〜（〜の罪で告訴する）」を選びます。"
+},
+{
+"id": 554,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The new medicine ( ) him of his chronic headache.",
+"ja": "その新薬は彼の慢性的な頭痛を治しました。",
+"choices": ["cured", "treated", "healed", "recovered"],
+"ans": 0,
+"exp": "「cure + 人 + of 病気」で「（人）の病気を治す」を表します。"
+},
+{
+"id": 555,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The country is rich in natural resources and ( ) oil to many nations.",
+"ja": "その国は天然資源が豊富で、多くの国に石油を供給しています。",
+"choices": ["provides", "supplies", "presents", "offers"],
+"ans": 1,
+"exp": "「supply + モノ + to 人」の形をとります（provide は for/to）。"
+},
+{
+"id": 556,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The hotel ( ) its guests with free Wi-Fi.",
+"ja": "そのホテルは宿泊客に無料Wi-Fiを提供しています。",
+"choices": ["provides", "offers", "gives", "presents"],
+"ans": 0,
+"exp": "「provide + 人 + with モノ」で「（人）に（モノ）を提供する」を表します。"
+},
+{
+"id": 557,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The school ( ) students with textbooks at the beginning of the term.",
+"ja": "学校は学期の初めに生徒たちに教科書を支給します。",
+"choices": ["supplies", "offers", "lends", "gives"],
+"ans": 0,
+"exp": "「supply + 人 + with モノ」の形をとります。"
+},
+{
+"id": 558,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) the charity with a large sum of money.",
+"ja": "彼はその慈善団体に多額の寄付金を贈呈しました。",
+"choices": ["presented", "donated", "offered", "gave"],
+"ans": 0,
+"exp": "「present + 人/団体 + with モノ」で「〜に（モノ）を贈呈する」を表します。"
+},
+{
+"id": 559,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I ( ) him for a famous movie star at first.",
+"ja": "私は最初、彼を有名な映画スターだと間違えました。",
+"choices": ["took", "made", "thought", "regarded"],
+"ans": 0,
+"exp": "「take A for B」で「AをBと間違える」を表します。"
+},
+{
+"id": 560,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "People often ( ) me for my twin brother.",
+"ja": "人々はよく私を双子の兄（弟）と間違えます。",
+"choices": ["mistake", "regard", "consider", "view"],
+"ans": 0,
+"exp": "「mistake A for B」で「AをBと間違える」を表します。"
+},
+{
+"id": 561,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Don't ( ) kindness for weakness.",
+"ja": "優しさを弱さと取り違えてはいけません。",
+"choices": ["mistake", "regard", "think", "look"],
+"ans": 0,
+"exp": "「mistake A for B（優しさを弱さと取り違えるな）」の用法です。"
+},
+{
+"id": 562,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The bad weather ( ) it impossible for us to go out.",
+"ja": "悪天候のせいで、私たちは外出することができませんでした。",
+"choices": ["made", "took", "had", "got"],
+"ans": 0,
+"exp": "形式目的語 it をとる「make it + 形容詞 + to do」の構文です。"
+},
+{
+"id": 563,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) all her time and energy to helping the poor.",
+"ja": "彼女はすべての時間とエネルギーを貧しい人々を助けることに捧げました。",
+"choices": ["spent", "devoted", "used", "paid"],
+"ans": 1,
+"exp": "「devote A to doing」で「Aを〜することに捧げる」を表します（to は前置詞）。"
+},
+{
+"id": 564,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) himself to studying foreign languages.",
+"ja": "彼は外国語の勉強に専念しました。",
+"choices": ["applied", "spent", "used", "gave"],
+"ans": 0,
+"exp": "「apply oneself to doing」で「〜することに専念する」を表します。"
+},
+{
+"id": 565,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We must ( ) the theory to practical problems.",
+"ja": "私たちはその理論を実際の問題に応用しなければなりません。",
+"choices": ["apply", "devote", "spend", "use"],
+"ans": 0,
+"exp": "「apply A to B（AをBに応用する・適用する）」を表します。"
+},
+{
+"id": 566,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I ( ) my success to my parents' support.",
+"ja": "私の成功は両親の支えのおかげです。",
+"choices": ["owe", "thank", "appreciate", "attribute"],
+"ans": 0,
+"exp": "「owe A to B」で「A（成功など）はBのおかげである」を表します。"
+},
+{
+"id": 567,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We ( ) him as one of the greatest scientists of our time.",
+"ja": "私たちは彼を現代で最も偉大な科学者の一人だとみなしています。",
+"choices": ["consider", "regard", "think", "believe"],
+"ans": 1,
+"exp": "「regard A as B」で「AをBとみなす」を表します。"
+},
+{
+"id": 568,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She is ( ) upon as an authority on ancient history.",
+"ja": "彼女は古代史の権威とみなされています。",
+"choices": ["looked", "regarded", "considered", "thought"],
+"ans": 0,
+"exp": "「look upon [on] A as B」の受動態「be looked upon as B」です。"
+},
+{
+"id": 569,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Everyone ( ) him to be an honest man.",
+"ja": "誰もが彼を正直な人だと思っています。",
+"choices": ["considers", "regards", "looks", "views"],
+"ans": 0,
+"exp": "「consider A (to be) B」で「AをBとみなす」を表します（regard は as が必要）。"
+},
+{
+"id": 570,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) of himself as a great artist.",
+"ja": "彼は自分のことを偉大な芸術家だと思っています。",
+"choices": ["thinks", "regards", "considers", "looks"],
+"ans": 0,
+"exp": "「think of A as B」で「AをBとみなす」を表します。"
+},
+{
+"id": 571,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The police are ( ) into the cause of the fire.",
+"ja": "警察はその火事の原因を調査しています。",
+"choices": ["investigating", "looking", "searching", "examining"],
+"ans": 1,
+"exp": "「look into 〜」で「〜を調査する」を表します（investigate は他動詞）。"
+},
+{
+"id": 572,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I'll ( ) after your dog while you are away on vacation.",
+"ja": "あなたが休暇で留守の間、私が犬の世話をしますよ。",
+"choices": ["look", "take", "care", "watch"],
+"ans": 0,
+"exp": "「look after 〜」で「〜の世話をする（take care of）」を表します。"
+},
+{
+"id": 573,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) after her mother in appearance and personality.",
+"ja": "彼女は外見も性格も母親に似ています。",
+"choices": ["takes", "looks", "resembles", "follows"],
+"ans": 0,
+"exp": "「take after 〜」で「（親など）に似ている」を表します。"
+},
+{
+"id": 574,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) up to his grandfather as a role model.",
+"ja": "彼は祖父を手本として尊敬しています。",
+"choices": ["looks", "sees", "watches", "views"],
+"ans": 0,
+"exp": "「look up to 人」で「（人）を尊敬する」を表します（反対は look down on）。"
+},
+{
+"id": 575,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) having stolen the money from the safe.",
+"ja": "彼は金庫からお金を盗んだことを否定しました。",
+"choices": ["refused", "denied", "rejected", "declined"],
+"ans": 1,
+"exp": "「deny + doing」で「〜したことを否定する」を表します。"
+},
+{
+"id": 576,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) to accept the bribe.",
+"ja": "彼女は賄賂を受け取ることを拒否しました。",
+"choices": ["denied", "refused", "avoided", "minded"],
+"ans": 1,
+"exp": "「refuse + to do」で「〜することを拒否する」を表します。"
+},
+{
+"id": 577,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Would you ( ) opening the window a little?",
+"ja": "窓を少し開けても構いませんか。",
+"choices": ["refuse", "mind", "deny", "avoid"],
+"ans": 1,
+"exp": "「mind + doing」で「〜することを気にする・嫌がる」を表します。"
+},
+{
+"id": 578,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He narrowly ( ) being hit by a speeding car.",
+"ja": "彼は猛スピードの車にひかれそうになるところを間一髪で免れました。",
+"choices": ["escaped", "refused", "denied", "failed"],
+"ans": 0,
+"exp": "「escape + doing」で「〜するのを免れる」を表します。"
+},
+{
+"id": 579,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I suggest that he ( ) the offer immediately.",
+"ja": "私は彼がその申し出をすぐに受け入れるべきだと提案します。",
+"choices": ["accepts", "accepted", "accept", "will accept"],
+"ans": 2,
+"exp": "提案・要求の動詞（suggest）の後の that節では「(should) + 原形」を用います。"
+},
+{
+"id": 580,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The doctor recommended that she ( ) a complete rest.",
+"ja": "医者は彼女に完全な休養をとるよう勧めました。",
+"choices": ["takes", "took", "take", "will take"],
+"ans": 2,
+"exp": "recommend の後の that節でも「(should) + 動詞の原形」を用います。"
+},
+{
+"id": 581,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It is essential that every student ( ) the rules.",
+"ja": "すべての生徒が規則を守ることが不可欠です。",
+"choices": ["obeys", "obeyed", "obey", "will obey"],
+"ans": 2,
+"exp": "essential, necessary, important などの後の that節でも「(should) + 原形」を用います。"
+},
+{
+"id": 582,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He demanded that the money ( ) refunded at once.",
+"ja": "彼はそのお金が直ちに返金されるよう要求しました。",
+"choices": ["is", "was", "be", "will be"],
+"ans": 2,
+"exp": "demand の後の that節で受動態になるため「(should) be + 過去分詞」となります。"
+},
+{
+"id": 583,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The committee insisted that the plan ( ) carried out at once.",
+"ja": "委員会はその計画を直ちに実行すべきだと強く主張しました。",
+"choices": ["is", "was", "be", "will be"],
+"ans": 2,
+"exp": "insist（強く主張する）の後の that節でも「(should) + 原形」を用います。"
+},
+{
+"id": 584,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She insisted that she ( ) innocent of the crime.",
+"ja": "彼女はその罪について自分は潔白だと主張しました。",
+"choices": ["be", "was", "is", "were"],
+"ans": 1,
+"exp": "「〜であるという事実」を強く主張する文脈では通常の時制（直説法 was）を使います。"
+},
+{
+"id": 585,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I wish I ( ) speak French as fluently as you do.",
+"ja": "あなたと同じくらい流暢にフランス語が話せたらなあ。",
+"choices": ["can", "could", "will", "may"],
+"ans": 1,
+"exp": "現在の事実に反する願望を表す「I wish + 仮定法過去（could）」です。"
+},
+{
+"id": 586,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I wish I ( ) harder when I was in high school.",
+"ja": "高校時代にもっと一生懸命勉強しておけばよかったなあ。",
+"choices": ["studied", "had studied", "study", "would study"],
+"ans": 1,
+"exp": "過去の事実に反する後悔を表す「I wish + 仮定法過去完了（had studied）」です。"
+},
+{
+"id": 587,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It ( ) me two hours to finish my homework last night.",
+"ja": "昨夜、宿題を終えるのに2時間かかりました。",
+"choices": ["spent", "cost", "took", "paid"],
+"ans": 2,
+"exp": "「It takes + 人 + 時間 + to do」で「（人）が〜するのに時間がかかる」を表します。"
+},
+{
+"id": 588,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) three hours reading the novel yesterday.",
+"ja": "彼女は昨日、その小説を読むのに3時間費やしました。",
+"choices": ["took", "cost", "spent", "paid"],
+"ans": 2,
+"exp": "人を主語にして「spend + 時間/お金 + (in) doing」の形をとります。"
+},
+{
+"id": 589,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "How much did you ( ) for that smartphone?",
+"ja": "そのスマートフォンにいくら払いましたか。",
+"choices": ["cost", "spend", "take", "pay"],
+"ans": 3,
+"exp": "「pay + 金額 + for モノ」で「（モノ）に対して（金額）を支払う」を表します。"
+},
+{
+"id": 590,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Careless driving may ( ) you your life.",
+"ja": "不注意な運転はあなたの命を奪うかもしれません。",
+"choices": ["spend", "cost", "take", "pay"],
+"ans": 1,
+"exp": "「cost + 人 + 命/健康など」で「（人）に〜を失わせる（犠牲にさせる）」を表します。"
+},
+{
+"id": 591,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "This jacket ( ) me twenty thousand yen.",
+"ja": "このジャケットは2万円しました。",
+"choices": ["spent", "cost", "took", "paid"],
+"ans": 1,
+"exp": "モノを主語にして「cost + 人 + 金額」の形をとります。"
+},
+{
+"id": 592,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) a lot of money on books every month.",
+"ja": "彼は毎月本にたくさんのお金を使います。",
+"choices": ["spends", "costs", "takes", "pays"],
+"ans": 0,
+"exp": "「spend + お金/時間 + on モノ」で「〜にお金（時間）を使う」を表します。"
+},
+{
+"id": 593,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Don't ( ) to me; I know the truth.",
+"ja": "私に嘘をつかないでください。私は真実を知っています。",
+"choices": ["lie", "lay", "laid", "lain"],
+"ans": 0,
+"exp": "「嘘をつく」を表す自動詞 lie（lie - lied - lied）です。"
+},
+{
+"id": 594,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) the baby gently on the bed.",
+"ja": "彼女は赤ちゃんをベッドにそっと横たえました。",
+"choices": ["lay", "laid", "lied", "lain"],
+"ans": 1,
+"exp": "「〜を横たえる、置く」を表す他動詞 lay の過去形 laid です（lay - laid - laid）。"
+},
+{
+"id": 595,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) down on the grass and looked up at the sky.",
+"ja": "彼は芝生の上に横になって空を見上げました。",
+"choices": ["laid", "lay", "lied", "lain"],
+"ans": 1,
+"exp": "「横になる」を表す自動詞 lie の過去形は lay です（lie - lay - lain）。"
+},
+{
+"id": 596,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The town ( ) in a valley surrounded by mountains.",
+"ja": "その町は山々に囲まれた谷間に位置しています。",
+"choices": ["lays", "lies", "laid", "lain"],
+"ans": 1,
+"exp": "「（場所・都市などが）位置する、ある」を表す自動詞 lie です。"
+},
+{
+"id": 597,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The hen ( ) an egg every morning.",
+"ja": "そのめんどりは毎朝卵を1個産みます。",
+"choices": ["lies", "lays", "lay", "lain"],
+"ans": 1,
+"exp": "「卵を産む」を表す他動詞 lay です。"
+},
+{
+"id": 598,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He was ( ) on the sofa fast asleep.",
+"ja": "彼はソファに横になってぐっすり眠っていました。",
+"choices": ["laying", "lying", "lied", "laid"],
+"ans": 1,
+"exp": "自動詞 lie の現在分詞形は lying です。"
+},
+{
+"id": 599,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Please ( ) your hand if you have any questions.",
+"ja": "質問がある人は手を挙げてください。",
+"choices": ["rise", "raise", "arise", "arouse"],
+"ans": 1,
+"exp": "「〜を上げる」という他動詞は raise です（raise - raised - raised）。"
+},
+{
+"id": 600,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The sun ( ) in the east and sets in the west.",
+"ja": "太陽は東から昇り、西に沈みます。",
+"choices": ["raises", "rises", "arises", "arouses"],
+"ans": 1,
+"exp": "「上がる、昇る」という自動詞は rise です（rise - rose - risen）。"
+},
+{
+"id": 601,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Prices have ( ) sharply over the past few months.",
+"ja": "ここ数ヶ月で物価が急激に上昇しました。",
+"choices": ["raised", "risen", "arisen", "aroused"],
+"ans": 1,
+"exp": "自動詞 rise の過去分詞形 risen を使います。"
+},
+{
+"id": 602,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "They are trying to ( ) funds for the charity.",
+"ja": "彼らはその慈善団体のために資金を集めようとしています。",
+"choices": ["rise", "raise", "arise", "arouse"],
+"ans": 1,
+"exp": "「資金・お金を集める」という意味の他動詞 raise です。"
+},
+{
+"id": 603,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "A serious problem has ( ) regarding the new project.",
+"ja": "その新しいプロジェクトに関して深刻な問題が生じました。",
+"choices": ["raised", "risen", "arisen", "aroused"],
+"ans": 2,
+"exp": "問題や困難が「生じる、起こる」を表す自動詞 arise（arise - arose - arisen）です。"
+},
+{
+"id": 604,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "His speech ( ) great interest among the audience.",
+"ja": "彼のスピーチは聴衆の間に大きな関心を呼び起こしました。",
+"choices": ["arose", "aroused", "rose", "risen"],
+"ans": 1,
+"exp": "感情や関心を「呼び起こす、刺激する」という他動詞 arouse です。"
+},
+{
+"id": 605,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Please be ( ) and listen to what I have to say.",
+"ja": "どうぞお座りになって、私の言うことを聞いてください。",
+"choices": ["sat", "seated", "seating", "sit"],
+"ans": 1,
+"exp": "「座っている」を表すときは「be seated」または「sit」を使います。"
+},
+{
+"id": 606,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She was ( ) next to the window on the train.",
+"ja": "彼女は電車の中で窓の隣に座っていました。",
+"choices": ["sitting", "seating", "sat", "seat"],
+"ans": 0,
+"exp": "自動詞 sit の進行形「was sitting」を使います（was seated も可）。"
+},
+{
+"id": 607,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The stadium can ( ) up to 50,000 spectators.",
+"ja": "そのスタジアムは最大5万人の観客を収容できます。",
+"choices": ["seat", "sit", "be seated", "sitting"],
+"ans": 0,
+"exp": "他動詞 seat は「（人）を座らせる、収容する」という意味を持ちます。"
+},
+{
+"id": 608,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) himself on the bench in the park.",
+"ja": "彼は公園のベンチに腰を下ろしました。",
+"choices": ["sat", "seated", "sit", "seating"],
+"ans": 1,
+"exp": "他動詞 seat を用いた「seat oneself（座る）」の形です。"
+},
+{
+"id": 609,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She always ( ) black clothes when she goes to work.",
+"ja": "彼女は仕事に行くときいつも黒い服を着ています。",
+"choices": ["wears", "puts on", "dresses", "takes on"],
+"ans": 0,
+"exp": "「（服などを）身につけている」という状態を表す wear です。"
+},
+{
+"id": 610,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It's cold outside. You'd better ( ) your coat.",
+"ja": "外は寒いですよ。コートを着たほうがいいです。",
+"choices": ["wear", "put on", "dress", "have on"],
+"ans": 1,
+"exp": "「（服などを）着る」という動作を表す put on です。"
+},
+{
+"id": 611,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She ( ) her daughter in a warm coat before going out.",
+"ja": "彼女は出かける前に娘に暖かいコートを着せました。",
+"choices": ["wore", "put on", "dressed", "had on"],
+"ans": 2,
+"exp": "「dress + 人 + in 服」で「（人）に服を着せる」を表します。"
+},
+{
+"id": 612,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Get ( ) quickly, or you will be late for school.",
+"ja": "早く着替えなさい、さもないと学校に遅れますよ。",
+"choices": ["worn", "dressed", "put on", "had on"],
+"ans": 1,
+"exp": "「get dressed」で「服を着る、身支度をする」を表します。"
+},
+{
+"id": 613,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He had a strange hat ( ) when I saw him.",
+"ja": "私が彼を見かけたとき、彼は奇妙な帽子をかぶっていました。",
+"choices": ["on", "in", "with", "at"],
+"ans": 0,
+"exp": "「have + 服 + on」で「〜を身につけている（wear）」を表します。"
+},
+{
+"id": 614,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "You should ( ) your shoes before entering a Japanese house.",
+"ja": "日本の家に入る前には靴を脱ぐべきです。",
+"choices": ["put off", "take off", "turn off", "get off"],
+"ans": 1,
+"exp": "「（服や靴を）脱ぐ」を表す take off です。"
+},
+{
+"id": 615,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "My watch is broken; I need to have it ( ).",
+"ja": "時計が壊れているので、修理してもらう必要があります。",
+"choices": ["repair", "repairing", "repaired", "to repair"],
+"ans": 2,
+"exp": "「have + O + 過去分詞」で「Oを〜してもらう（修理してもらう）」を表します。"
+},
+{
+"id": 616,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I had my wallet ( ) on the train yesterday.",
+"ja": "昨日、電車の中で財布を盗まれました。",
+"choices": ["steal", "stealing", "stolen", "to steal"],
+"ans": 2,
+"exp": "「have + O + 過去分詞」で「Oを〜される（盗まれる）」という被害の受け身を表します。"
+},
+{
+"id": 617,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She had her hair ( ) at the beauty salon.",
+"ja": "彼女は美容院で髪を切ってもらいました。",
+"choices": ["cut", "cutting", "to cut", "cuts"],
+"ans": 0,
+"exp": "cut の過去分詞形は cut です（have + O + 過去分詞）。"
+},
+{
+"id": 618,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "You must get your homework ( ) before dinner.",
+"ja": "夕食前に宿題を終えてしまわなければなりません。",
+"choices": ["do", "doing", "done", "to do"],
+"ans": 2,
+"exp": "「get + O + 過去分詞」で「Oを〜してしまう、終える」を表します。"
+},
+{
+"id": 619,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I couldn't make myself ( ) in English.",
+"ja": "私は英語で自分の言いたいことを相手に理解させることができませんでした。",
+"choices": ["understand", "understanding", "understood", "to understand"],
+"ans": 2,
+"exp": "「make oneself understood」で「自分の言いたいことを理解させる」を表します。"
+},
+{
+"id": 620,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He had to shout to make himself ( ) above the noise.",
+"ja": "騒音の中で自分の声を聞こえさせるために、彼は大声で叫ばなければなりませんでした。",
+"choices": ["hear", "hearing", "heard", "to hear"],
+"ans": 2,
+"exp": "「make oneself heard」で「自分の声を（人に）聞こえさせる」を表します。"
+},
+{
+"id": 621,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "She made her presence ( ) at the meeting.",
+"ja": "彼女はその会議で存在感を示しました。",
+"choices": ["feel", "feeling", "felt", "to feel"],
+"ans": 2,
+"exp": "「make one's presence felt」で「存在感を示す（感じさせる）」を表します。"
+},
+{
+"id": 622,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The teacher made the students ( ) the poem by heart.",
+"ja": "先生は生徒たちにその詩を暗記させました。",
+"choices": ["learn", "learned", "learning", "to learn"],
+"ans": 0,
+"exp": "使役動詞 make + O + 原形不定詞で「Oに無理やり〜させる」を表します。"
+},
+{
+"id": 623,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The students were made ( ) the poem by heart.",
+"ja": "生徒たちはその詩を暗記させられました。",
+"choices": ["learn", "learned", "learning", "to learn"],
+"ans": 3,
+"exp": "使役動詞 make が受動態になると、原形不定詞の前に to が復活します。"
+},
+{
+"id": 624,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I'll get my brother ( ) my computer.",
+"ja": "兄（弟）にパソコンを直してもらいます。",
+"choices": ["fix", "fixed", "fixing", "to fix"],
+"ans": 3,
+"exp": "「get + 人 + to do」で「（人）に〜してもらう」を表します（make/have は原形）。"
+},
+{
+"id": 625,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I saw him ( ) the building a few minutes ago.",
+"ja": "数分前に彼がその建物に入るのを見ました。",
+"choices": ["enter", "entered", "to enter", "enters"],
+"ans": 0,
+"exp": "知覚動詞 see + O + 原形不定詞で「Oが〜するのを見る」を表します。"
+},
+{
+"id": 626,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He was seen ( ) the building a few minutes ago.",
+"ja": "彼は数分前にその建物に入るのを目撃されました。",
+"choices": ["enter", "entered", "to enter", "enters"],
+"ans": 2,
+"exp": "知覚動詞が受動態になると「be seen to do」の形になります。"
+},
+{
+"id": 627,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I felt the house ( ) slightly during the earthquake.",
+"ja": "地震の間、家がわずかに揺れるのを感じました。",
+"choices": ["shake", "shook", "shaken", "to shake"],
+"ans": 0,
+"exp": "知覚動詞 feel + O + 原形不定詞（または現在分詞）の形をとります。"
+},
+{
+"id": 628,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I heard my name ( ) from behind.",
+"ja": "後ろから自分の名前が呼ばれるのが聞こえました。",
+"choices": ["call", "calling", "called", "to call"],
+"ans": 2,
+"exp": "O（my name）が「呼ばれる」という受動関係なので過去分詞 called を使います。"
+},
+{
+"id": 629,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We found the door ( ) when we got home.",
+"ja": "家に帰ると、ドアに鍵がかかっているのに気づきました。",
+"choices": ["lock", "locking", "locked", "to lock"],
+"ans": 2,
+"exp": "「find + O + 過去分詞」で「Oが〜されているのに気づく」を表します。"
+},
+{
+"id": 630,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Don't leave the water ( ) while brushing your teeth.",
+"ja": "歯を磨いている間、水を出しっぱなしにしてはいけません。",
+"choices": ["run", "running", "ran", "to run"],
+"ans": 1,
+"exp": "「leave + O + 現在分詞」で「Oを〜したままにしておく」を表します。"
+},
+{
+"id": 631,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "Please keep me ( ) of how things are going.",
+"ja": "物事がどのように進んでいるか、私に知らせ続けてください。",
+"choices": ["inform", "informing", "informed", "to inform"],
+"ans": 2,
+"exp": "「keep + O + 過去分詞」で「Oを〜された状態に保つ（私に知らせ続けて）」を表します。"
+},
+{
+"id": 632,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I found ( ) difficult to solve the problem alone.",
+"ja": "一人でその問題を解くのは難しいと分かりました。",
+"choices": ["it", "that", "this", "what"],
+"ans": 0,
+"exp": "形式目的語 it をとる「find it + 形容詞 + to do」の構文です。"
+},
+{
+"id": 633,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "The rumor ( ) to be true after all.",
+"ja": "その噂は結局本当だと判明しました。",
+"choices": ["turned out", "found out", "worked out", "made out"],
+"ans": 0,
+"exp": "「turn out (to be) 〜」で「（結局）〜であると判明する」を表します。"
+},
+{
+"id": 634,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It ( ) out that he was the culprit.",
+"ja": "彼が犯人だということが判明しました。",
+"choices": ["turned", "found", "worked", "made"],
+"ans": 0,
+"exp": "「It turns out that 〜」で「〜ということが判明する」を表します。"
+},
+{
+"id": 635,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I happened ( ) meet an old friend at the station.",
+"ja": "駅でたまたま旧友に会いました。",
+"choices": ["to", "for", "at", "with"],
+"ans": 0,
+"exp": "「happen to do」で「たまたま〜する」を表します。"
+},
+{
+"id": 636,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It ( ) that I had left my wallet at home.",
+"ja": "たまたま私は家に財布を忘れてきてしまっていました。",
+"choices": ["happened", "occurred", "turned", "seemed"],
+"ans": 0,
+"exp": "「It happens that 〜」で「たまたま〜する」を表します。"
+},
+{
+"id": 637,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "A good idea suddenly ( ) to me.",
+"ja": "良い考えが突然私の頭に浮かびました。",
+"choices": ["occurred", "happened", "appeared", "seemed"],
+"ans": 0,
+"exp": "「(アイデアなどが) occur to 人」で「（人）の心に浮かぶ」を表します。"
+},
+{
+"id": 638,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "It never ( ) to me that he might be lying.",
+"ja": "彼が嘘をついているかもしれないとは、私の頭にはまったく浮かびませんでした。",
+"choices": ["occurred", "happened", "appeared", "thought"],
+"ans": 0,
+"exp": "「It occurs to 人 that 〜」で「〜ということが（人）の頭に浮かぶ」を表します。"
+},
+{
+"id": 639,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "He ( ) to have been rich when he was young.",
+"ja": "彼は若い頃お金持ちだったようです。",
+"choices": ["seems", "seemed", "is seemed", "was seemed"],
+"ans": 0,
+"exp": "現在の推量（seems）＋それ以前の出来事（to have p.p.）の完了不定詞の形です。"
+},
+{
+"id": 640,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "We are looking forward to ( ) you at the party.",
+"ja": "パーティーでお会いできるのを楽しみにしています。",
+"choices": ["see", "seeing", "seen", "be seen"],
+"ans": 1,
+"exp": "「look forward to doing」の to は前置詞なので後ろは動名詞になります。"
+},
+{
+"id": 641,
+"cat": "verb",
+"catName": "動詞の語法 (#515~641)",
+"q": "I am looking forward to ( ) from you soon.",
+"ja": "近いうちにお返事をいただけるのを楽しみにしています。",
+"choices": ["hear", "hearing", "heard", "be heard"],
+"ans": 1,
+"exp": "「look forward to hearing from you」で「お返事を楽しみにしています」を表します。"
+}
+];
+let currentQuiz = [];
 let currentIndex = 0;
 let score = 0;
 let wrongQuestions = [];
-let answered = false;
-
-function setFilter(category, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  if (category === 'ALL') {
-    currentList = [...allQuestions];
-  } else if (category === '電磁誘導') {
-    currentList = allQuestions.filter(q => q.topic.includes('電磁誘導') || q.topic.includes('自己誘導'));
-  } else if (category === '交流') {
-    currentList = allQuestions.filter(q => q.topic.includes('交流') || q.topic.includes('変圧器') || q.topic.includes('電気振動') || q.topic.includes('電磁波'));
-  } else if (category === '光') {
-    currentList = allQuestions.filter(q => q.topic.includes('光') || q.topic.includes('X線') || q.topic.includes('ブラッグ') || q.topic.includes('コンプトン') || q.topic.includes('ド・ブロイ'));
-  } else if (category === '原子') {
-    currentList = allQuestions.filter(q => q.topic.includes('原子'));
-  } else if (category === '例題') {
-    currentList = allQuestions.filter(q => q.q.includes('【例題】'));
-  }
-
-  currentIndex = 0;
-  score = 0;
-  wrongQuestions = [];
-  document.getElementById('result-card').style.display = 'none';
-  document.getElementById('quiz-card').style.display = 'block';
-  renderQuestion();
+let isTranslationVisible = false;
+document.querySelectorAll('input[name="category"]').forEach(radio => {
+radio.addEventListener('change', (e) => {
+const box = document.getElementById('custom-range-box');
+if (e.target.value === 'custom') {
+box.classList.remove('hidden');
+} else {
+box.classList.add('hidden');
 }
-
-function renderQuestion() {
-  answered = false;
-  const q = currentList[currentIndex];
-  document.getElementById('topic-badge').textContent = q.topic;
-  document.getElementById('counter').textContent = `${currentIndex + 1} / ${currentList.length}`;
-  document.getElementById('progress-bar').style.width = `${(currentIndex / currentList.length) * 100}%`;
-  document.getElementById('question-text').textContent = q.q;
-
-  const hintText = document.getElementById('hint-text');
-  hintText.textContent = q.hint;
-  hintText.style.display = 'none';
-  document.getElementById('hint-btn').style.display = 'inline-block';
-
-  const feedback = document.getElementById('feedback');
-  feedback.style.display = 'none';
-  feedback.className = 'feedback';
-
-  document.getElementById('next-btn').style.display = 'none';
-
-  const optionsContainer = document.getElementById('options-container');
-  optionsContainer.innerHTML = '';
-
-  q.options.forEach((opt, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'option-btn';
-    btn.textContent = opt;
-    btn.onclick = () => selectOption(idx, btn);
-    optionsContainer.appendChild(btn);
-  });
+});
+});
+function shuffle(array) {
+const arr = [...array];
+for (let i = arr.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+[arr[i], arr[j]] = [arr[j], arr[i]];
 }
-
-function toggleHint() {
-  const hintText = document.getElementById('hint-text');
-  hintText.style.display = hintText.style.display === 'none' ? 'block' : 'none';
+return arr;
 }
-
-function selectOption(selectedIdx, clickedBtn) {
-  if (answered) return;
-  answered = true;
-
-  const q = currentList[currentIndex];
-  const buttons = document.querySelectorAll('.option-btn');
-  buttons.forEach(b => b.disabled = true);
-
-  const feedback = document.getElementById('feedback');
-  const feedbackTitle = document.getElementById('feedback-title');
-  const feedbackExp = document.getElementById('feedback-exp');
-
-  if (selectedIdx === q.answer) {
-    score++;
-    clickedBtn.classList.add('correct');
-    feedback.classList.add('correct');
-    feedbackTitle.textContent = '⭕ 正解！';
-  } else {
-    clickedBtn.classList.add('wrong');
-    buttons[q.answer].classList.add('correct');
-    feedback.classList.add('wrong');
-    feedbackTitle.textContent = '❌ 不正解...';
-    wrongQuestions.push(q);
-  }
-
-  feedbackExp.textContent = q.explanation;
-  feedback.style.display = 'block';
-
-  const nextBtn = document.getElementById('next-btn');
-  nextBtn.textContent = currentIndex === currentList.length - 1 ? '結果を見る' : '次の問題へ →';
-  nextBtn.style.display = 'inline-block';
+function startQuiz(customList = null) {
+if (customList) {
+currentQuiz = shuffle(customList);
+} else {
+const cat = document.querySelector('input[name="category"]:checked').value;
+const countVal = document.querySelector('input[name="count"]:checked').value;
+const orderVal = document.querySelector('input[name="order"]:checked').value;
+let filtered = [];
+if (cat === 'all') {
+filtered = [...questions];
+} else if (cat === 'custom') {
+const s = parseInt(document.getElementById('start-id').value) || 327;
+const e = parseInt(document.getElementById('end-id').value) || 641;
+filtered = questions.filter(q => q.id >= s && q.id <= e);
+if (filtered.length === 0) {
+alert('指定された範囲に問題が見つかりませんでした。');
+return;
 }
-
-function nextQuestion() {
-  currentIndex++;
-  if (currentIndex < currentList.length) {
-    renderQuestion();
-  } else {
-    showResult();
-  }
+} else {
+filtered = questions.filter(q => q.cat === cat);
 }
-
-function showResult() {
-  document.getElementById('quiz-card').style.display = 'none';
-  const resultCard = document.getElementById('result-card');
-  resultCard.style.display = 'block';
-
-  const total = currentList.length;
-  document.getElementById('score-text').textContent = `${score} / ${total}`;
-
-  const rate = Math.round((score / total) * 100);
-  let comment = '';
-  if (rate === 100) comment = 'パーフェクトです！すべての公式・例題を完全にマスターしています。';
-  else if (rate >= 80) comment = '素晴らしい成績です！間違えた問題を復習して完璧にしましょう。';
-  else if (rate >= 50) comment = '基本は身についています。間違えた公式を中心に再確認しましょう。';
-  else comment = 'まずはヒントを活用しながら、公式の形と意味をじっくり確認しましょう。';
-  document.getElementById('score-comment').textContent = comment;
-
-  const retryWrongBtn = document.getElementById('retry-wrong-btn');
-  const reviewList = document.getElementById('review-list');
-  reviewList.innerHTML = '';
-
-  if (wrongQuestions.length > 0) {
-    retryWrongBtn.style.display = 'inline-block';
-    const title = document.createElement('h3');
-    title.textContent = '復習リスト（間違えた問題）';
-    title.style.marginBottom = '10px';
-    title.style.fontSize = '1rem';
-    reviewList.appendChild(title);
-
-    wrongQuestions.forEach(wq => {
-      const item = document.createElement('div');
-      item.className = 'review-item';
-      item.innerHTML = `<div class="badge-ng">【${wq.topic}】</div>
-        <div style="font-weight:bold; margin:4px 0;">${wq.q}</div>
-        <div style="color:#15803d; font-weight:bold;">正解：${wq.options[wq.answer]}</div>
-        <div style="color:#475569; margin-top:4px;">${wq.explanation}</div>`;
-      reviewList.appendChild(item);
-    });
-  } else {
-    retryWrongBtn.style.display = 'none';
-  }
+if (orderVal === 'random') {
+filtered = shuffle(filtered);
 }
-
-function restartQuiz(onlyWrong) {
-  if (onlyWrong && wrongQuestions.length > 0) {
-    currentList = [...wrongQuestions];
-  }
-  currentIndex = 0;
-  score = 0;
-  wrongQuestions = [];
-  document.getElementById('result-card').style.display = 'none';
-  document.getElementById('quiz-card').style.display = 'block';
-  renderQuestion();
+if (countVal !== 'all') {
+filtered = filtered.slice(0, parseInt(countVal));
 }
-
+currentQuiz = filtered;
+}
+currentIndex = 0;
+score = 0;
+wrongQuestions = [];
+document.getElementById('setup-screen').classList.add('hidden');
+document.getElementById('result-screen').classList.add('hidden');
+document.getElementById('quiz-screen').classList.remove('hidden');
 renderQuestion();
-</script>
-</body>
-</html>
+}
+function updateTranslationUI() {
+const q = currentQuiz[currentIndex];
+const transBox = document.getElementById('translation-box');
+if (isTranslationVisible) {
+transBox.className = 'translation-box revealed';
+transBox.textContent = 【和訳】${q.ja};
+} else {
+transBox.className = 'translation-box masked';
+transBox.textContent = '👁️ 日本語訳を表示する（タップで切り替え）';
+}
+}
+function toggleTranslation() {
+isTranslationVisible = !isTranslationVisible;
+updateTranslationUI();
+}
+function renderQuestion() {
+const q = currentQuiz[currentIndex];
+document.getElementById('progress-text').textContent = 第 ${currentIndex + 1} 問 / ${currentQuiz.length} 問;
+document.getElementById('category-tag').textContent = ${q.catName} - No.${q.id};
+document.getElementById('question-text').textContent = q.q;
+// 最初は必ず目隠し状態にする
+isTranslationVisible = false;
+updateTranslationUI();
+document.getElementById('explanation').classList.add('hidden');
+document.getElementById('next-btn').classList.add('hidden');
+const choicesDiv = document.getElementById('choices');
+choicesDiv.innerHTML = '';
+q.choices.forEach((choice, idx) => {
+const btn = document.createElement('button');
+btn.className = 'choice-btn';
+btn.textContent = ${idx + 1}. ${choice};
+btn.onclick = () => selectAnswer(idx, btn);
+choicesDiv.appendChild(btn);
+});
+}
+function selectAnswer(selectedIdx, btn) {
+const q = currentQuiz[currentIndex];
+const buttons = document.querySelectorAll('.choice-btn');
+buttons.forEach(b => b.disabled = true);
+if (selectedIdx === q.ans) {
+btn.classList.add('correct');
+score++;
+} else {
+btn.classList.add('wrong');
+buttons[q.ans].classList.add('correct');
+wrongQuestions.push(q);
+}
+// 回答後は日本語訳も自動で表示する
+isTranslationVisible = true;
+updateTranslationUI();
+const expDiv = document.getElementById('explanation');
+expDiv.innerHTML = <strong>【解説】</strong><br>${q.exp};
+expDiv.classList.remove('hidden');
+const nextBtn = document.getElementById('next-btn');
+nextBtn.textContent = currentIndex + 1 < currentQuiz.length ? '次の問題へ' : '結果を見る';
+nextBtn.classList.remove('hidden');
+}
+function nextQuestion() {
+currentIndex++;
+if (currentIndex < currentQuiz.length) {
+renderQuestion();
+} else {
+showResult();
+}
+}
+function showResult() {
+document.getElementById('quiz-screen').classList.add('hidden');
+document.getElementById('result-screen').classList.remove('hidden');
+document.getElementById('score-box').textContent = ${score} / ${currentQuiz.length};
+const retryBtn = document.getElementById('retry-wrong-btn');
+const reviewSection = document.getElementById('review-section');
+const reviewList = document.getElementById('review-list');
+if (wrongQuestions.length === 0) {
+retryBtn.classList.add('hidden');
+reviewSection.classList.add('hidden');
+} else {
+retryBtn.classList.remove('hidden');
+reviewSection.classList.remove('hidden');
+reviewList.innerHTML = '';
+wrongQuestions.forEach(q => {
+const div = document.createElement('div');
+div.className = 'review-item';
+div.innerHTML = <div class="badge">${q.catName} - No.${q.id}</div> <div style="font-weight:bold; margin-bottom:4px;">${q.q}</div> <div style="font-size:0.9rem; color:#1e3a8a; margin-bottom:6px;">訳：${q.ja}</div> <div style="color:var(--correct); font-weight:bold; margin-bottom:6px;">正解：${q.choices[q.ans]}</div> <div style="font-size:0.9rem; color:var(--muted);">${q.exp}</div>;
+reviewList.appendChild(div);
+});
+}
+}
+function retryWrong() {
+startQuiz(wrongQuestions);
+}
+function resetToSetup() {
+document.getElementById('quiz-screen').classList.add('hidden');
+document.getElementById('result-screen').classList.add('hidden');
+document.getElementById('setup-screen').classList.remove('hidden');
+}
